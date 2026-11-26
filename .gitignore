@@ -1,0 +1,8 @@
+# Godot
+.godot/
+*.translation
+build/
+
+# Sistema y secretos
+.DS_Store
+.env
