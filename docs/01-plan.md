@@ -6,21 +6,25 @@ El proyecto tiene dos etapas. La segunda no empieza hasta cumplir el criterio de
 
 **Objetivo:** definir el juego con suficiente detalle para construirlo y demostrar que el movimiento es satisfactorio por sí solo.
 
-El pitch exige validar la mecánica antes de añadir contenido, y eso no se puede comprobar solo en papel. Por eso esta etapa incluye un **prototipo desechable** (propuesta): código rápido, sin arte, que no pasa a producción.
+El pitch exige validar la mecánica antes de añadir contenido, y eso no se puede comprobar solo en papel. Por eso esta etapa incluye un **prototipo desechable**: código rápido que no pasa a producción. Empieza en gris y recibe una representación artística antes de la fase 1.5.
 
 | Fase | Trabajo | Entregable |
 |---|---|---|
-| 1.1 Mecánica en papel | Definir estados, controles, física y reinicio | [mecanica.md](design/mecanica.md) aprobado |
-| 1.2 Prototipo en gris | Comparar las variantes de movimiento en Godot | Variante elegida y valores de física |
+| 1.1 Mecánica en papel | Definir y comparar hipótesis de interacción, reglas y pruebas | [mecanica.md](design/mecanica.md) aprobado |
+| 1.2 Prototipo en gris | Comparar las hipótesis en Godot | Interacción elegida y valores de física |
 | 1.3 Niveles | Bocetar y probar en gris los cinco desafíos | [niveles.md](design/niveles.md) aprobado |
 | 1.4 Arte y audio | Maqueta de una pantalla y muestras de sonido | [arte-y-audio.md](design/arte-y-audio.md) aprobado |
-| 1.5 Validación | Pruebas con personas | Resultados y decisión: seguir o rediseñar |
+| 1.5 Validación | Pruebas con personas, sobre el prototipo con arte cercano al final | Resultados y decisión: seguir o rediseñar |
 
-### Criterio de salida (propuesta de umbrales)
+### Requisito de la fase 1.5
 
-Prueba con al menos 5 personas que no conozcan el juego:
+El prototipo se prueba con una representación visual suficientemente cercana a la dirección artística final, para comprobar que la estética no dificulta entender la mecánica.
 
-| Criterio del pitch | Cómo se comprueba | Umbral |
+### Criterio de salida
+
+Los umbrales son **hipótesis** y se revisan con los resultados de las pruebas. Punto de partida: 5 personas que no conozcan el juego.
+
+| Criterio del pitch | Cómo se comprueba | Umbral (hipótesis) |
 |---|---|---|
 | Comprensión | Ven 10 segundos de juego y explican la acción principal | 4 de 5 aciertan |
 | Lectura | Antes de soltar, señalan hacia dónde irá la gota | 4 de 5 aciertan la dirección tras unos minutos de juego |

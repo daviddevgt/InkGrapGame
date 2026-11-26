@@ -6,7 +6,7 @@ Videojuego 2D de plataformas y movimiento de precisión, ambientado en un manusc
 
 ## Estado
 
-**Etapa 1: Diseño** (en curso). Todavía no hay código.
+**Etapa 1: Diseño**, fase 1.2 (prototipo en gris).
 
 ## Etapas
 
@@ -21,7 +21,7 @@ Videojuego 2D de plataformas y movimiento de precisión, ambientado en un manusc
 |---|---|
 | [Pitch](docs/00-pitch.md) | Visión original. Fuente de verdad del concepto |
 | [Plan](docs/01-plan.md) | Las dos etapas, entregables y criterios de salida |
-| [Mecánica](docs/design/mecanica.md) | Especificación del movimiento (borrador) |
+| [Mecánica](docs/design/mecanica.md) | Fase 1.1: precisión, hipótesis de interacción y cómo compararlas (aprobada) |
 | [Niveles](docs/design/niveles.md) | Los cinco desafíos (borrador) |
 | [Arte y audio](docs/design/arte-y-audio.md) | Dirección visual y sonora (borrador) |
 | [Decisiones](docs/design/decisiones.md) | Decisiones tomadas y preguntas abiertas |
