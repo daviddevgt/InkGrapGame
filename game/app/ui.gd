@@ -2,9 +2,18 @@ class_name Ui
 extends RefCounted
 ## Estilo común: la interfaz son anotaciones sobre el papel.
 
+## Letra de libro impreso en xilografía, para leer.
+const BODY: FontFile = preload("res://fuentes/ShipporiMincho-Medium-latin.ttf")
+## Pincel, solo para el nombre del juego: no tiene tildes ni eñe.
+const BRUSH: FontFile = preload("res://fuentes/MaShanZheng-latin.ttf")
+
 static func theme() -> Theme:
 	var t := Theme.new()
 	var ink := Palette.of("tinta")
+	# Un carácter que falte se dibuja con la letra del motor.
+	var body := BODY
+	body.fallbacks = [ThemeDB.fallback_font]
+	t.default_font = body
 	t.default_font_size = 19
 	for type in ["Button", "CheckButton"]:
 		for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
@@ -37,6 +46,15 @@ static func label(text: String, size := 19) -> Label:
 	out.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	out.add_theme_font_size_override("font_size", size)
 	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return out
+
+## El nombre del juego, a pincel.
+static func title(text: String, size: int) -> Label:
+	var out := label(text, size)
+	out.add_theme_font_override("font", BRUSH)
+	# Un halo de papel separa el nombre del paisaje.
+	out.add_theme_color_override("font_outline_color", Color(0.94, 0.89, 0.74, 0.85))
+	out.add_theme_constant_override("outline_size", 18)
 	return out
 
 static func button(text: String, action: Callable, name := "") -> Button:

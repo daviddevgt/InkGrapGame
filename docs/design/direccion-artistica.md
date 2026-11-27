@@ -48,6 +48,15 @@ Nombres tradicionales con base documentada; los valores en pantalla son aproxima
 - Las ilustraciones usan pigmentos aguados, con menos contraste que lo jugable.
 - La huella índigo debe revisarse junto a la azurita para que no se confundan.
 
+## Tipografía (propuesta, implementada)
+
+| Uso | Fuente | Razón |
+|---|---|---|
+| Nombre del juego | Ma Shan Zheng | Pincel chino: el título parece escrito sobre la página |
+| Menús, indicaciones y textos | Shippori Mincho Medium | Letra de libro impreso en xilografía; legible a 14 px y con todo el español |
+
+Ambas con licencia SIL OFL 1.1 ([detalle](../../game/fuentes/README.md)). Ma Shan Zheng no tiene tildes: solo sirve para el nombre. Shippori Mincho es de autoría japonesa; el estilo *mincho* procede de la imprenta china de época Ming. No es un logotipo definitivo.
+
 ## Ilustraciones
 
 | Elemento | Papel en la composición |

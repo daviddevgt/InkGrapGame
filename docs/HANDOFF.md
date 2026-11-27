@@ -17,7 +17,7 @@ Videojuego 2D de plataformas de precisión sobre manuscritos japoneses y chinos,
 - Da encargos largos y delega decisiones: quiere cambios reales en el juego y un informe al final.
 - Juega las versiones y su experiencia manda sobre cualquier métrica.
 - Pide separar lo aprobado de las hipótesis y no inventar resultados.
-- **Sin commits ni publicaciones sin autorización expresa.** Solo autorizó los dos primeros commits.
+- **Sin commits ni publicaciones sin autorización expresa.** Autorizó los dos primeros y, el 2026-11-27, guardar el trabajo acumulado; no es un permiso permanente.
 
 ## Historia en breve
 
@@ -31,9 +31,9 @@ Videojuego 2D de plataformas de precisión sobre manuscritos japoneses y chinos,
 
 | Área | Estado |
 |---|---|
-| `game/` | Producción. Tras los nuevos recorridos: 72 de núcleo, 41 de audio y 62 de juego, sin fallos |
+| `game/` | Producción. `probar.sh` sin fallos al último commit |
 | `prototype/`, `prototype-v1/` | Congelados; no modificar |
-| Git | **Casi todo sin commit** (`game/`, prototipos y la mayoría de documentos). Sin remoto |
+| Git | Todo guardado en la rama `produccion` (autorizado el 2026-11-27); `main` conserva solo el diseño inicial. Sin remoto |
 | Contenido | `p1-01`..`p1-03` (4 tramos cada uno) y `c2-01` (travesía, 5). **Nadie ha jugado los tres nuevos.** Estudios archivados en `design/historial/estudios/` |
 | Arte | Generado por código; provisional |
 | Audio | Primera entrega integrada (música adaptativa, efectos, ambientes). **El autor no la ha escuchado**. [Informe](design/audio-informe.md) |
@@ -88,7 +88,7 @@ El autor es el único que ha jugado. En `c2-01` (33 registros):
 1. ¿La cámara ayudó a anticipar o estorbó?
 2. ¿El recorrido parece un manuscrito y tiene ritmo?
 3. ¿Se aprueban saltos largos que solo se logren conservando la velocidad de Corriente?
-4. ¿Se autoriza el commit?
+4. ¿Se lleva `produccion` a `main`? ¿Se configura un remoto de respaldo?
 5. ¿Quién ilustra? ¿Se graban intérpretes y materiales reales?
 8. Audio: ¿se aprueban la tradición musical y P30–P35 tras escuchar?
 6. ¿Se aprueba la premisa de "la página inacabada"? (`direccion-creativa.md`)
@@ -96,7 +96,7 @@ El autor es el único que ha jugado. En `c2-01` (33 registros):
 
 ## Siguiente paso recomendado (propuesta, no aprobado)
 
-1. Pedir autorización para el commit.
+1. Hacer una copia fuera del equipo (no hay remoto).
 2. Recoger la impresión del autor y releer los registros.
 3. Devolver utilidad a **soltar con Corriente**: metas fuera del alcance de Arco que exijan velocidad acumulada. El disparo máximo es 1040 px/s; comprobar si un recorrido puede superarlo con los valores actuales, porque quizá haga falta ajustar la física y justificarlo.
 4. Después: rutas alternativas, peligros y altura en la travesía; arte dirigido.

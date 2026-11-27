@@ -152,7 +152,7 @@ func _show_backdrop() -> void:
 
 func _title() -> void:
 	var started := order.size() > 0 and save.completed(order[0])
-	var items := [Ui.label("INK GRAP", 76), Ui.label(Texts.t("title.tagline"), 20),
+	var items := [Ui.title("Ink Grap", 132), Ui.label(Texts.t("title.tagline"), 22),
 		Ui.button(Texts.t("title.continue" if started else "title.begin"), func(): play(current_index()), "Play"),
 		Ui.button(Texts.t("title.pages"), show_screen.bind("pages"), "Pages"),
 		Ui.button(Texts.t("title.options"), func(): _open_options("title"), "Options"),
@@ -337,11 +337,14 @@ func _credits() -> void:
 	_add(Ui.column([Ui.label(Texts.t("credits.title"), 30), Ui.label(Texts.t("credits.body"), 17),
 		_licence(), Ui.button(Texts.t("back"), show_screen.bind("title"), "Back")]))
 
-## La licencia de Godot exige incluir su texto.
+## Las licencias de Godot y de las fuentes exigen incluir su texto.
 func _licence() -> Control:
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(720, 260)
-	var text := Ui.label(Engine.get_license_text(), 12)
+	var all := ""
+	for file in ["OFL-MaShanZheng.txt", "OFL-ShipporiMincho.txt"]:
+		all += FileAccess.get_file_as_string("res://fuentes/" + file) + "\n\n"
+	var text := Ui.label(all + Engine.get_license_text(), 12)
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(text)
 	return scroll

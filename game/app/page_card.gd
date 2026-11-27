@@ -20,7 +20,7 @@ func _draw() -> void:
 	var area := Rect2(origin, custom_minimum_size - origin * 2.0)
 	draw_rect(area, Color("e6d9b6") if not locked else Color("c9bd9d"))
 	if locked or level.is_empty():
-		draw_string(ThemeDB.fallback_font, Vector2(6, area.size.y * 0.5), Texts.t("pages.locked"),
+		draw_string(Ui.BODY, Vector2(6, area.size.y * 0.5), Texts.t("pages.locked"),
 			HORIZONTAL_ALIGNMENT_CENTER, area.size.x, 15, Palette.of("grafito"))
 		return
 	var size_of: Vector2 = level.size

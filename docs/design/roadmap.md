@@ -8,7 +8,7 @@ Sin fechas, presupuestos ni previsiones de ventas. Cada entrega se cierra con ev
 | 2 | Vertical slice jugable | El autor y 3 personas la completan | Construida, sin validar |
 | 3 | Dirección artística y tinta | Una página final como patrón, aprobada | Primera versión |
 | 4 | Capítulo introductorio | Enseña sin explicación verbal | 3 recorridos, sin validar |
-| 5 | Audio, interfaz y experiencia | Sonido grabado, tipografía, transiciones | Primera entrega de audio sintetizado, sin escuchar |
+| 5 | Audio, interfaz y experiencia | Sonido grabado, tipografía, transiciones | Audio sintetizado y primera tipografía, sin validar |
 | 6 | Pruebas y ajustes | Decisiones pendientes resueltas con datos | Siguiente |
 | 7 | Capítulos y contenido | Contenido completo | Condicionada a 6 |
 | 8 | Optimización, compatibilidad y Steam | Compilaciones, mando, Deck evaluado, página | |
@@ -16,7 +16,7 @@ Sin fechas, presupuestos ni previsiones de ventas. Cada entrega se cierra con ev
 
 ## En paralelo, sin esperar a las pruebas
 
-Compilación y exportación; muestra de arte final de una página; grabación de sonidos; tipografía; prueba en Windows.
+Compilación y exportación; muestra de arte final de una página; grabación de sonidos; logotipo definitivo; prueba en Windows.
 
 ## Espera a las pruebas
 

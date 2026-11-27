@@ -302,6 +302,19 @@ func presentation() -> void:
 		for found in regex.search_all(FileAccess.get_file_as_string(file)):
 			complete = complete and Texts.all().has(found.get_string(1))
 	check(complete, "textos completos en los dos idiomas")
+	var written := FileAccess.get_file_as_string("res://content/texts.json") + FileAccess.get_file_as_string("res://content/chapters.json")
+	for page in Level.order():
+		written += FileAccess.get_file_as_string(Level.file_of(page))
+	var missing := ""
+	for k in written.length():
+		var code := written.unicode_at(k)
+		if code > 31 and not Ui.BODY.has_char(code) and not missing.contains(written[k]):
+			missing += written[k]
+	check(missing == "", "la fuente cubre todos los textos %s" % missing)
+	var brush := true
+	for k in "Ink Grap".length():
+		brush = brush and Ui.BRUSH.has_char("Ink Grap".unicode_at(k))
+	check(brush, "la fuente de pincel cubre el nombre del juego")
 
 func _init() -> void:
 	content()

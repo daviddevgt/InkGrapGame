@@ -51,6 +51,8 @@
 | 2026-11-26 | Arco debe ser esencial, sin bloqueos arbitrarios | Autor |
 | 2026-11-26 | Niveles largos como travesías en un manuscrito, con cámara dinámica y mundo continuo; primero una de calidad | Autor |
 | 2026-11-26 | **Los demás niveles serán también niveles grandes con el estilo de pergamino**: recorrido continuo, cámara y paisaje ilustrado, como *La travesía del río*. Sustituye a P28 como destino de los "Estudios". Implementado el 2026-11-27 | Autor |
+| 2026-11-27 | Cambiar la fuente del menú por una acorde al juego y su arte | Autor |
+| 2026-11-27 | **Autorizado guardar todo el trabajo en commits** | Autor |
 | 2026-11-27 | **Rehacer ya los demás niveles**, sin esperar a las pruebas con personas | Autor |
 | 2026-11-26 | **Producir la identidad sonora del juego**: banda sonora original, música adaptativa, diseño sonoro y sistema de audio, con una primera entrega jugable | Autor |
 
@@ -91,6 +93,7 @@ P19 queda sustituida para el audio por P32.
 | P38 | El primero permite solo Corriente | Un verbo cada vez; evita anclajes involuntarios al empezar |
 | P39 | Algunos tramos exigen soltar por geometría | En los registros casi no se soltaba |
 | P40 | Identificadores nuevos | El progreso y los registros antiguos no se mezclan |
+| P41 | Título en Ma Shan Zheng y textos en Shippori Mincho | Pincel para el nombre, imprenta para leer; licencias abiertas |
 
 ## Evaluación de salida del prototipo
 
