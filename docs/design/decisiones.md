@@ -53,6 +53,9 @@
 | 2026-11-26 | **Los demás niveles serán también niveles grandes con el estilo de pergamino**: recorrido continuo, cámara y paisaje ilustrado, como *La travesía del río*. Sustituye a P28 como destino de los "Estudios". Implementado el 2026-11-27 | Autor |
 | 2026-11-27 | Cambiar la fuente del menú por una acorde al juego y su arte | Autor |
 | 2026-11-27 | **Autorizado guardar todo el trabajo en commits** | Autor |
+| 2026-11-27 | **Rediseñar todos los niveles tomando *El acantilado de las grullas* como modelo, mejorarlos y que sean ocho en total.** Sustituye a R1 (cinco) y a la espera de R5 | Autor |
+| 2026-11-27 | Zoom en juego para ver más lejos, y salida directa al menú principal desde la pausa | Autor |
+| 2026-11-27 | **Rechazado el primer título**: mejores trazos de tinta e ilustración, sin árboles ni montañas desalineados; crear las letras si ninguna fuente sirve | Autor |
 | 2026-11-27 | **Rehacer ya los demás niveles**, sin esperar a las pruebas con personas | Autor |
 | 2026-11-26 | **Producir la identidad sonora del juego**: banda sonora original, música adaptativa, diseño sonoro y sistema de audio, con una primera entrega jugable | Autor |
 
@@ -93,7 +96,44 @@ P19 queda sustituida para el audio por P32.
 | P38 | El primero permite solo Corriente | Un verbo cada vez; evita anclajes involuntarios al empezar |
 | P39 | Algunos tramos exigen soltar por geometría | En los registros casi no se soltaba |
 | P40 | Identificadores nuevos | El progreso y los registros antiguos no se mezclan |
-| P41 | Título en Ma Shan Zheng y textos en Shippori Mincho | Pincel para el nombre, imprenta para leer; licencias abiertas |
+| P41 | Textos en Shippori Mincho. La parte del título (Ma Shan Zheng) quedó rechazada | Imprenta para leer; licencia abierta |
+| P42 | Título pintado con letras propias | Revisadas 15 fuentes de pincel sin la materia buscada |
+| P43 | Arte pintado en un taller propio y cargado como ilustraciones | Sustituye las figuras dibujadas por código en el juego (P19 para el arte) |
+| P44 | **Propuesta, pendiente de aprobación:** portada con montañas en tres planos (inspiradas en *shanshui*), pino y peñasco propios y sello junto al título | El autor veía triángulos superpuestos y un sello suelto sobre un monte. Las páginas no cambian |
+
+## Rediseño de niveles
+
+Aprobado por el autor el 2026-11-27 ([propuesta](rediseno-niveles.md)).
+
+| # | Decisión del autor |
+|---|---|
+| R1 | Cinco recorridos sustituyen a los cuatro actuales, que se archivan sin eliminarse |
+| R2 | Apuntar no cuenta dentro de los 20 s de ejecución |
+| R3 | Modos distintos por tramo, con justificación pedagógica y reglas visibles |
+| R4 | Las manchas entran como obstáculo, coherentes con el manuscrito y comprensibles |
+| R5 | Primero *El acantilado de las grullas*, jugable y con su arte integrado desde el principio. Se espera su aprobación antes de seguir |
+| R6 | Excepción a «no producir capítulos sin pruebas» para este rediseño |
+
+Tomadas por delegación al construirlo (**revisables**):
+
+| # | Decisión | Motivo |
+|---|---|---|
+| P45 | Esperar quieta en un remate tampoco cuenta para los 20 s | Es tiempo de pensar, como apuntar |
+| P46 | Búsqueda guiada para comprobar tramos largos (`verify: "busqueda"`) | El azar no resuelve cadenas de cuatro decisiones |
+| P47 | La fuerza se exige por proporción: tensar a tope acierta como mucho un 15 % de lo que acierta midiendo | Con anclaje libre no se puede impedir del todo |
+| P48 | Cada tramo declara sus trazos propios (`require.own`); los rodeos por trazos vecinos se informan, no se prohíben | Impedirlos exigiría una regla nueva |
+| P49 | Cámara por zonas y vista previa del tramo siguiente tras cada descanso | Composición estable al apuntar y descubrimiento |
+| P50 | Láminas pintadas desde la geometría de cada página | La roca y el alero sostienen exactamente los trazos |
+| P51 | El modo por tramo (R3) se implementará con *La ladera del alba*, que es quien lo necesita | El acantilado usa el modo combinado en todo |
+| P52 | El prototipo se añade como capítulo aparte; nada se archiva todavía | Poder comparar mientras se aprueba |
+
+## Iteración de dirección artística
+
+| Fecha | Decisión | Por |
+|---|---|---|
+| 2026-11-27 | **Aprobado el plan completo de [dirección artística](direccion-artistica-iteracion.md)** para los ocho recorridos, con r2-01 como estándar y sin modificarlo. Sin cambios de geometría, colisiones, mecánicas, recorridos ni cámara; sin commit | Autor |
+
+| 2026-11-27 | La gota colisiona como un círculo; un personaje con cola, patas o estela vale si el cuerpo es compacto y redondeado y lo que sobresale es decorativo. Criterio para las propuestas de personaje | Autor |
 
 ## Evaluación de salida del prototipo
 

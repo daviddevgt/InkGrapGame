@@ -4,6 +4,7 @@
 - Lee `README.md`, `docs/design/roadmap.md` y `docs/design/decisiones.md` antes de trabajar.
 - `game/` es el código de producción: respeta `docs/design/arquitectura.md` y ejecuta `game/probar.sh` tras cada cambio.
 - Los tres recorridos que sustituyeron a los Estudios se autorizaron el 2026-11-27. No produzcas más capítulos hasta que los actuales se prueben con personas.
+- **Ocho recorridos (2026-11-27):** el autor pidió rediseñar todos los niveles tomando *El acantilado de las grullas* (`r2-01`) como modelo, ocho en total (`r1-01` a `r8-01`). Sustituye a la regla de construir uno cada vez. Los anteriores están archivados en `docs/design/historial/`. No añadas más recorridos hasta que el autor juegue estos.
 - Las cifras del jugador de pruebas no prueban diversión ni dificultad; los registros de personas mandan.
 - Tras cambiar contenido o física: `tools/check.gd -- --write` y revisa las capturas.
 - `prototype/` está congelado. `prototype-v1/` es una referencia congelada: no la modifiques.

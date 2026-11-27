@@ -24,6 +24,29 @@ Zoom entre 0,56 y 1. Sigue con un muelle sin rebote, para que un cambio brusco d
 
 El rollo se desenrolla hasta 900 px más allá de la meta actual; al descansar, sigue abriéndose.
 
+## Zoom del jugador (pedido por el autor, sin validar)
+
+| Control | Efecto |
+|---|---|
+| Rueda abajo, `-`, LB | Aleja un paso (15 %) |
+| Rueda arriba, `+`, RB | Vuelve un paso hacia el encuadre automático |
+
+Es un factor entre 0,5 y 1 sobre el encuadre automático o de zona: puede bajar del zoom mínimo de 0,56, pero nunca enseña fuera del manuscrito ni acerca más de lo automático. Se mantiene entre intentos, descansos y páginas hasta cerrar el juego. No afecta a la presentación, la vista previa ni el final. En páginas de una pantalla no hace nada. No cambia la física ni el alcance del disparo. Al alejar, el rollo se despliega hasta donde alcanza la vista.
+
+## Zonas por tramo (rediseño, sin validar)
+
+Una página puede describir en `views`, para cada tramo, zonas de encuadre y una vista previa.
+
+| Pieza | Efecto |
+|---|---|
+| `zones[].area` | La zona manda mientras la gota está dentro |
+| `x`, `y` | Eje fijo; si falta, acompaña a la gota con `lead` y la velocidad |
+| `zoom` | Nunca por debajo del mínimo general |
+| Apuntando | El encuadre de zona no depende del tirón: la vista no se mueve al tensar |
+| `preview` | Tras un descanso, panorámica hasta esa región y vuelta (2,5 s); cualquier pulsación la salta; sin ella con «reducir efectos» |
+
+La regla de precisión no cambia: el tirón se mide en píxeles de pantalla.
+
 ## Comprobado y no comprobado
 
 Comprobado por programa en el recorrido: la gota siempre en pantalla, sin saltos (máximo ≈1100 px/s), la meta siguiente visible desde cada descanso. **No comprobado:** comodidad, mareo y si permite anticipar. Requiere personas.

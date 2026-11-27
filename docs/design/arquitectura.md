@@ -5,6 +5,7 @@ game/
 ├── core/     sim, stroke, level, planner, storage        reglas y datos, sin nodos
 ├── view/     level_view, stroke_view, brush, composition, palette, shaders
 ├── audio/    audio_director, sim_audio, music_mood, datos/, recursos/
+├── arte/     ilustraciones pintadas (se generan en ../arte/produccion/)
 ├── app/      main (navegación), game_screen (partida), input_source,
 │             settings, save_game, telemetry, texts, ui, page_card
 ├── content/  chapters.json, texts.json, pages/*.json
@@ -61,6 +62,25 @@ Guardado: último descanso y lo pintado hasta él.
 5. Jugarla y observar a otras personas.
 
 Formato: `name`, `hint`, `mode`, `composition`, `spawn`, `target {pos, radius}`, `require {strokes, both}`, `strokes [{curve, width, dry}]`, `hazards`, `art`. La condición de victoria es alcanzar la meta; `require` es un criterio de diseño que comprueba la herramienta, **no** una regla del juego.
+
+## Rediseño de niveles
+
+| Pieza | Función |
+|---|---|
+| `core/search.gd` | Búsqueda guiada contacto a contacto y holgura de cada decisión |
+| `tools/verify.gd`, `tools/probe.gd` | Examen por tramo: ruta propuesta, márgenes y búsqueda sin cada capacidad |
+| `verify` en la página | `busqueda`: `check.gd` usa la búsqueda en lugar del azar |
+| `require.own`, `require.force`, `require.ride` | Trazos del tramo; hay que medir la fuerza; hay que recorrer antes de anclar |
+| `views` | Cámara por tramo ([cámara](camara.md)) |
+| `plates` | Láminas de `arte/laminas/`, recortadas al manuscrito; `depth` < 1 da paralaje (solo lo usa `r2-01`; las demás van a 1 para que los planos no se transparenten) |
+
+```bash
+# Un proceso por tramo y después unir las soluciones
+for k in 0 1 2 3 4 5 6 7; do $GODOT --headless --path . -s tools/probe.gd -- r2-01 --segment=$k --plays=14000 --out=/tmp/sol & done; wait
+$GODOT --headless --path . -s tools/probe.gd -- r2-01 --join=/tmp/sol
+```
+
+Que la búsqueda no encuentre una ruta es un indicio, no una demostración.
 
 ## Deuda y límites
 

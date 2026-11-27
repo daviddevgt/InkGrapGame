@@ -1,4 +1,4 @@
-# Traspaso: Ink Grap (estado a 2026-11-26, 22:56)
+# Traspaso: Ink Grap (estado a 2026-11-27, tarde)
 
 Para el agente que continúe el proyecto. Lee esto, luego `CLAUDE.md`.
 
@@ -31,12 +31,13 @@ Videojuego 2D de plataformas de precisión sobre manuscritos japoneses y chinos,
 
 | Área | Estado |
 |---|---|
-| `game/` | Producción. `probar.sh` sin fallos al último commit |
+| `game/` | Producción. `probar.sh` sin fallos el 2026-11-27 con los ocho recorridos (267 comprobaciones) |
 | `prototype/`, `prototype-v1/` | Congelados; no modificar |
-| Git | Todo guardado en la rama `produccion` (autorizado el 2026-11-27); `main` conserva solo el diseño inicial. Sin remoto |
-| Contenido | `p1-01`..`p1-03` (4 tramos cada uno) y `c2-01` (travesía, 5). **Nadie ha jugado los tres nuevos.** Estudios archivados en `design/historial/estudios/` |
-| Arte | Generado por código; provisional |
-| Audio | Primera entrega integrada (música adaptativa, efectos, ambientes). **El autor no la ha escuchado**. [Informe](design/audio-informe.md) |
+| Git | Todo guardado en la rama `produccion` (autorizado el 2026-11-27, por la tarde). Sin remoto; las capturas de `vistas/` van en un commit propio |
+| Contenido | `r1-01`..`r8-01`. Solo `r2-01` se diseñó a mano; los demás los construyó `tools/forge.gd` desde `tools/recetas/`. **No consta que nadie haya jugado los siete generados** |
+| Arte de los recorridos | [Iteración aprobada](design/direccion-artistica-iteracion.md) y ejecutada. **El autor no ha visto aún el resultado** |
+| Arte de menús | Sin cambios. Material para un compañero en `vistas/para-companero/` |
+| Audio | Primera entrega integrada. **El autor no la ha escuchado**. [Informe](design/audio-informe.md) |
 | Rendimiento | Solo medido por software; falta `./game/medir.sh` en la GPU real |
 | Mando | Solo probado con eventos simulados |
 
@@ -50,6 +51,10 @@ Videojuego 2D de plataformas de precisión sobre manuscritos japoneses y chinos,
 ./game/tools/resumen.py          # resumen de partidas
 ./audio/produccion/producir.py   # regenerar el audio (no editar los archivos a mano)
 ./audio/produccion/verificar.py  # medidas de los recursos
+./arte/produccion/pintar.py      # título, portada e ilustraciones sueltas
+./arte/produccion/laminas.py     # láminas de los recorridos (todas menos r2-01; unos 2 min y 6 GB cada una)
+./arte/produccion/laminas.py r4-01
+./game/tools/forjar.sh r3-01     # construir un recorrido que no exista, en 2 núcleos
 ```
 
 Desde `game/`, con `$GODOT`:
@@ -71,6 +76,10 @@ Registros de partidas: `~/.local/share/godot/app_userdata/Ink Grap/registros/` (
 - La entrada se mide en píxeles de pantalla: la cámara no altera la precisión.
 - **Aprobado e implementado:** todos los niveles son grandes y con pergamino.
 - Niveles en JSON (`game/content/pages/`). **El JSON es la fuente de verdad**; los guiones temporales que generaron `c2-01` no se conservan.
+
+**Ocho recorridos (2026-11-27):** construidos según `docs/design/rediseno-niveles.md` y la indicación del autor de usar `r2-01` como modelo. No añadir más hasta que el autor los juegue.
+
+**Regla del arte:** `r2-01` es la referencia y **no se repinta ni se modifica**. Cada otro nivel tiene su composición en `arte/produccion/nivel_rN.py`, sobre `comun.py` y `arquitectura.py`. La composición está escrita sobre las coordenadas de la geometría actual: si un recorrido cambia, hay que revisar su archivo, no basta con repintar.
 
 Detalle: `docs/design/arquitectura.md`, `mecanicas.md`, `camara.md`, `diseno-de-niveles.md`, `decisiones.md`, `entrega-2.md`.
 
@@ -96,10 +105,10 @@ El autor es el único que ha jugado. En `c2-01` (33 registros):
 
 ## Siguiente paso recomendado (propuesta, no aprobado)
 
-1. Hacer una copia fuera del equipo (no hay remoto).
-2. Recoger la impresión del autor y releer los registros.
-3. Devolver utilidad a **soltar con Corriente**: metas fuera del alcance de Arco que exijan velocidad acumulada. El disparo máximo es 1040 px/s; comprobar si un recorrido puede superarlo con los valores actuales, porque quizá haga falta ajustar la física y justificarlo.
-4. Después: rutas alternativas, peligros y altura en la travesía; arte dirigido.
+1. Copia fuera del equipo (no hay remoto).
+2. Que el autor juegue los ocho y opine del arte.
+3. `tools/check.gd` sobre los recorridos generados (no se ejecutó tras construirlos).
+4. Medir en la GPU real.
 
 ## Trampas conocidas
 
@@ -107,6 +116,8 @@ El autor es el único que ha jugado. En `c2-01` (33 registros):
 - Al repetir una solución dentro del juego hay que llamar antes a `game.restart()`; si no, la pulsación inicial se adelanta y diverge.
 - Cambiar física o geometría invalida `tests/solutions/`: regenerar con `check.gd -- --write` y mirar capturas.
 - Validar siempre los JSON: un valor fuera de rango impide abrir la página.
+- El 2026-11-27 hacia las 10:03 un corte de luz dejó vacíos archivos recién escritos y borró `/tmp`. Los scripts y registros que importen no deben vivir ahí.
+- La generación de recorridos satura el equipo si se lanzan varios procesos: usar `tools/forjar.sh`.
 - Las cifras de margen temporal de `evaluacion.md` estaban mal (ya anotado allí).
 - El 2026-11-26 a las 17:37 la máquina se reinició y dejó archivos vacíos. Hacer `sync` tras cambios grandes.
 - No tocar `progreso.json` ni los registros del autor; las pruebas usan rutas `prueba_*`.

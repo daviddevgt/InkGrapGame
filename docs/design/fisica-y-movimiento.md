@@ -24,7 +24,7 @@ Especificación de `game/core/sim.gd` (igual que la versión 2 del prototipo, m�
 | Factor de carga | 0,7 (fino) a 1,3 (grueso) | Grueso dispara más |
 | Pérdida en seco | 65 % | Seco apenas dispara |
 | Reinicio | 0,45 s | Repetición |
-| Duración máxima | 20 s | Corta intentos atascados |
+| Duración máxima | 20 s de vuelo y recorrido por tramo; apuntar y esperar en un remate no cuentan (desde `VERSION` 5) | Corta intentos atascados sin meter prisa |
 
 `carga` va de 0 (6 px) a 1 (30 px). `sequedad` va de 0 a 1 con una rampa en el 4 % de la longitud.
 

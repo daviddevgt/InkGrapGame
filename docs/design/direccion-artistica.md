@@ -52,10 +52,14 @@ Nombres tradicionales con base documentada; los valores en pantalla son aproxima
 
 | Uso | Fuente | Razón |
 |---|---|---|
-| Nombre del juego | Ma Shan Zheng | Pincel chino: el título parece escrito sobre la página |
+| Nombre del juego | Letras propias, pintadas | Ninguna fuente revisada tenía presión, cerdas ni blanco volante |
 | Menús, indicaciones y textos | Shippori Mincho Medium | Letra de libro impreso en xilografía; legible a 14 px y con todo el español |
 
-Ambas con licencia SIL OFL 1.1 ([detalle](../../game/fuentes/README.md)). Ma Shan Zheng no tiene tildes: solo sirve para el nombre. Shippori Mincho es de autoría japonesa; el estilo *mincho* procede de la imprenta china de época Ming. No es un logotipo definitivo.
+Shippori Mincho tiene licencia SIL OFL 1.1 ([detalle](../../game/fuentes/README.md)); es de autoría japonesa y el estilo *mincho* procede de la imprenta china de época Ming.
+
+## Pintura (propuesta, implementada)
+
+Todo el arte sale de un [taller propio](../../game/arte/README.md): pincel de cerdas con presión y pincel seco, aguadas con borde húmedo y granulado. Reglas de composición: cada árbol o edificio **se apoya** en roca, loma u orilla; el plano cercano tapa al lejano; el menú ocupa un vacío reservado; en las páginas el paisaje queda más pálido que lo jugable.
 
 ## Ilustraciones
 
@@ -70,6 +74,10 @@ Ambas con licencia SIL OFL 1.1 ([detalle](../../game/fuentes/README.md)). Ma Sha
 Capas, de atrás adelante: papel → ilustración tenue → huella → trazos y peligros → gota y meta → interfaz.
 
 Producción realista (**propuesta**): una biblioteca pequeña de elementos reutilizables, compuestos de forma distinta en cada página, antes que una ilustración completa por nivel. Está pendiente decidir quién la dibuja.
+
+## Láminas de los recorridos (implementado 2026-11-27)
+
+**Aprobado:** `r2-01` es el estándar; cada recorrido tiene composición propia en el mismo lenguaje ([plan y resultado](direccion-artistica-iteracion.md)). Oficio común: masas que se tapan sin transparentarse, apoyos que nacen del paisaje, textura de pincel según la roca, niebla en reserva, aire alrededor de las manchas y arquitectura bajo el trazo pisable.
 
 ## El rollo (implementado en la travesía)
 
@@ -98,7 +106,7 @@ Referencias: [rollos chinos (Metropolitan Museum)](https://www.metmuseum.org/en/
 
 **Legibilidad:** solo lo jugable usa tinta negra densa. El escenario se pinta con pigmentos aguados y queda por debajo de los trazos. El escenario se pinta una vez en textura.
 
-**Límites:** las figuras se definen por código y coordenadas; son sencillas y repiten formas (montañas muy parecidas, personajes mínimos, sin animales terrestres ni escritura). Es una maqueta de composición, no el arte final. Hace falta ilustración dirigida.
+**Límites:** el paisaje se compone por regla con 21 ilustraciones, así que se repiten; sin animales terrestres, escritura ni animación. Falta la dirección de un ilustrador.
 
 ## La huella como obra (hipótesis importante del autor)
 

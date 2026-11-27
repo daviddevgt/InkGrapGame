@@ -38,6 +38,8 @@ Videojuego 2D de plataformas y movimiento de precisión sobre manuscritos japone
 | [Informe de audio](docs/design/audio-informe.md) | Qué se probó y qué falta |
 | [Inventario de audio](docs/design/audio-inventario.md) | Recursos y procedencia |
 | [Diseño de niveles](docs/design/diseno-de-niveles.md) | Progresión y variedad |
+| [Rediseño de niveles](docs/design/rediseno-niveles.md) | Ocho recorridos construidos; sin probar con personas |
+| [Iteración artística](docs/design/direccion-artistica-iteracion.md) | Aprobada y ejecutada; resultado pendiente de revisión |
 | [Plan de producción](docs/design/roadmap.md) | Camino hasta Steam |
 | [Decisiones](docs/design/decisiones.md) | Qué se decidió, por qué y qué falta |
 | [Guía del prototipo](docs/design/prototipo.md) | Cómo jugarlo y evaluarlo |
@@ -47,5 +49,6 @@ Videojuego 2D de plataformas y movimiento de precisión sobre manuscritos japone
 
 - `game/`: código de producción.
 - `audio/produccion/`: genera la música y los sonidos.
+- `arte/produccion/`: pinta el título, la portada, el paisaje y las láminas de los recorridos.
 - `prototype/`: versión 2 del prototipo, congelada.
 - `prototype-v1/`: primera versión jugada, conservada para comparar.

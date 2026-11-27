@@ -58,7 +58,7 @@ Un tramo se considera combinado si se dispara con Arco **y además** se ha solta
 | Anclaje | Al superar la zona muerta es definitivo en ese trazo | Propuesta |
 | Cancelar | Volver a la zona muerta y soltar: la gota cae sin impulso | Propuesta |
 | Lado de salida | Un disparo no atraviesa el trazo; si apunta hacia dentro, sale rasante | Propuesta |
-| Tiempo al apuntar | Sin límite ni ralentización | Propuesta |
+| Tiempo al apuntar | Sin límite ni ralentización. No cuenta para los 20 s de ejecución, tampoco la espera en un remate | **Aprobada** (2026-11-27) |
 | Final del trazo | En Corriente se sale por la tangente | Propuesta |
 | Reinicio | Automático tras 0,45 s, o con R | Propuesta |
 
