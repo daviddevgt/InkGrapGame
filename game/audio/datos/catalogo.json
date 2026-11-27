@@ -1,0 +1,335 @@
+{
+ "eventos": {
+  "contacto": {
+   "bus": "Efectos",
+   "db": -3,
+   "tono": 0.04,
+   "max": 3,
+   "espera": 0.05,
+   "prioridad": 3,
+   "variantes": {
+    "grueso": [
+     "efectos/contacto_grueso_1.wav",
+     "efectos/contacto_grueso_2.wav",
+     "efectos/contacto_grueso_3.wav"
+    ],
+    "fino": [
+     "efectos/contacto_fino_1.wav",
+     "efectos/contacto_fino_2.wav",
+     "efectos/contacto_fino_3.wav"
+    ],
+    "seco": [
+     "efectos/contacto_seco_1.wav",
+     "efectos/contacto_seco_2.wav",
+     "efectos/contacto_seco_3.wav"
+    ]
+   }
+  },
+  "ancla": {
+   "bus": "Efectos",
+   "db": -4,
+   "tono": 0.04,
+   "max": 2,
+   "espera": 0.04,
+   "prioridad": 3,
+   "archivos": [
+    "efectos/ancla_1.wav",
+    "efectos/ancla_2.wav",
+    "efectos/ancla_3.wav"
+   ]
+  },
+  "tirante": {
+   "bus": "Efectos",
+   "db": -6,
+   "tono": 0.0,
+   "max": 3,
+   "espera": 0.06,
+   "prioridad": 3,
+   "variantes": {
+    "1": [
+     "efectos/tirante_1.wav"
+    ],
+    "2": [
+     "efectos/tirante_2.wav"
+    ],
+    "3": [
+     "efectos/tirante_3.wav"
+    ]
+   }
+  },
+  "disparo": {
+   "bus": "Efectos",
+   "db": -1,
+   "tono": 0.04,
+   "max": 2,
+   "espera": 0.04,
+   "prioridad": 4,
+   "variantes": {
+    "suave": [
+     "efectos/disparo_suave_1.wav",
+     "efectos/disparo_suave_2.wav",
+     "efectos/disparo_suave_3.wav"
+    ],
+    "fuerte": [
+     "efectos/disparo_fuerte_1.wav",
+     "efectos/disparo_fuerte_2.wav",
+     "efectos/disparo_fuerte_3.wav"
+    ]
+   }
+  },
+  "suelta": {
+   "bus": "Efectos",
+   "db": -3,
+   "tono": 0.04,
+   "max": 2,
+   "espera": 0.04,
+   "prioridad": 3,
+   "archivos": [
+    "efectos/suelta_1.wav",
+    "efectos/suelta_2.wav",
+    "efectos/suelta_3.wav"
+   ]
+  },
+  "extremo": {
+   "bus": "Efectos",
+   "db": -3,
+   "tono": 0.04,
+   "max": 2,
+   "espera": 0.04,
+   "prioridad": 2,
+   "archivos": [
+    "efectos/extremo_1.wav",
+    "efectos/extremo_2.wav",
+    "efectos/extremo_3.wav"
+   ]
+  },
+  "cancela": {
+   "bus": "Efectos",
+   "db": -4,
+   "tono": 0.04,
+   "max": 2,
+   "espera": 0.04,
+   "prioridad": 2,
+   "archivos": [
+    "efectos/cancela_1.wav",
+    "efectos/cancela_2.wav"
+   ]
+  },
+  "remate": {
+   "bus": "Efectos",
+   "db": -3,
+   "tono": 0.04,
+   "max": 2,
+   "espera": 0.04,
+   "prioridad": 3,
+   "archivos": [
+    "efectos/remate_1.wav",
+    "efectos/remate_2.wav"
+   ]
+  },
+  "fallo": {
+   "bus": "Efectos",
+   "db": -3,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.2,
+   "prioridad": 4,
+   "variantes": {
+    "fuera": [
+     "efectos/fallo_fuera_1.wav",
+     "efectos/fallo_fuera_2.wav"
+    ],
+    "peligro": [
+     "efectos/fallo_peligro_1.wav",
+     "efectos/fallo_peligro_2.wav"
+    ]
+   }
+  },
+  "sello": {
+   "bus": "Efectos",
+   "db": -1,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.3,
+   "prioridad": 5,
+   "archivos": [
+    "efectos/sello_1.wav",
+    "efectos/sello_2.wav"
+   ]
+  },
+  "pagina": {
+   "bus": "Efectos",
+   "db": -4,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.3,
+   "prioridad": 2,
+   "archivos": [
+    "efectos/pagina_1.wav",
+    "efectos/pagina_2.wav"
+   ]
+  },
+  "llegada": {
+   "bus": "Efectos",
+   "db": -4,
+   "tono": 0.0,
+   "max": 1,
+   "espera": 0.2,
+   "prioridad": 4,
+   "archivos": [
+    "efectos/llegada_1.wav"
+   ]
+  },
+  "ui_foco": {
+   "bus": "Efectos",
+   "db": 0.0,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.05,
+   "prioridad": 0,
+   "archivos": [
+    "efectos/ui_foco_1.wav"
+   ]
+  },
+  "ui_aceptar": {
+   "bus": "Efectos",
+   "db": 0.0,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.08,
+   "prioridad": 1,
+   "archivos": [
+    "efectos/ui_aceptar_1.wav"
+   ]
+  },
+  "ui_volver": {
+   "bus": "Efectos",
+   "db": 0.0,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.08,
+   "prioridad": 1,
+   "archivos": [
+    "efectos/ui_volver_1.wav"
+   ]
+  },
+  "pajaro": {
+   "bus": "Ambiente",
+   "db": -6,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.5,
+   "prioridad": 0,
+   "archivos": [
+    "detalles/pajaro_1.wav",
+    "detalles/pajaro_2.wav",
+    "detalles/pajaro_3.wav",
+    "detalles/pajaro_4.wav"
+   ]
+  },
+  "ave_lejana": {
+   "bus": "Ambiente",
+   "db": -8,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.5,
+   "prioridad": 0,
+   "archivos": [
+    "detalles/ave_lejana_1.wav",
+    "detalles/ave_lejana_2.wav"
+   ]
+  },
+  "cana": {
+   "bus": "Ambiente",
+   "db": -6,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.5,
+   "prioridad": 0,
+   "archivos": [
+    "detalles/cana_1.wav",
+    "detalles/cana_2.wav",
+    "detalles/cana_3.wav"
+   ]
+  },
+  "gota": {
+   "bus": "Ambiente",
+   "db": -8,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.5,
+   "prioridad": 0,
+   "archivos": [
+    "detalles/gota_1.wav",
+    "detalles/gota_2.wav",
+    "detalles/gota_3.wav"
+   ]
+  },
+  "campana": {
+   "bus": "Ambiente",
+   "db": -10,
+   "tono": 0.04,
+   "max": 1,
+   "espera": 0.5,
+   "prioridad": 0,
+   "archivos": [
+    "detalles/campana_1.wav",
+    "detalles/campana_2.wav"
+   ]
+  }
+ },
+ "bucles": {
+  "roce_grueso": {
+   "archivo": "efectos/roce_grueso.ogg",
+   "db": -7,
+   "subida": 18.0,
+   "bajada": 12.0
+  },
+  "roce_fino": {
+   "archivo": "efectos/roce_fino.ogg",
+   "db": -9,
+   "subida": 18.0,
+   "bajada": 12.0
+  },
+  "roce_seco": {
+   "archivo": "efectos/roce_seco.ogg",
+   "db": -8,
+   "subida": 18.0,
+   "bajada": 12.0
+  },
+  "tension": {
+   "archivo": "efectos/tension.ogg",
+   "db": -7,
+   "subida": 18.0,
+   "bajada": 12.0
+  },
+  "vuelo": {
+   "archivo": "efectos/vuelo.ogg",
+   "db": -11,
+   "subida": 18.0,
+   "bajada": 12.0
+  }
+ },
+ "remates": {
+  "apertura": {
+   "archivo": "remates/apertura.wav",
+   "db": -2,
+   "atenua": 3.0
+  },
+  "descubrimiento": {
+   "archivo": "remates/descubrimiento.wav",
+   "db": -2,
+   "atenua": 2.6
+  },
+  "final": {
+   "archivo": "remates/final.wav",
+   "db": 0,
+   "atenua": 5.0
+  },
+  "enlace": {
+   "archivo": "remates/enlace.wav",
+   "db": -5,
+   "atenua": 0.0
+  }
+ }
+}

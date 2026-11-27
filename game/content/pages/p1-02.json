@@ -1,0 +1,548 @@
+{
+ "name": {
+  "es": "La cuerda tensa",
+  "en": "The drawn string"
+ },
+ "hint": {
+  "es": "El sello está más alto. Mantén; al posarte, arrastra hacia el lado contrario y suelta.",
+  "en": "The seal is higher. Hold; once on the ink, drag the opposite way and release."
+ },
+ "mode": "combinado",
+ "composition": "vuelo",
+ "size": [
+  3670.0,
+  1390.0
+ ],
+ "spawn": [
+  390.0,
+  320.0
+ ],
+ "rests": [
+  {
+   "pos": [
+    870.0,
+    380.0
+   ],
+   "radius": 54.0,
+   "floor": 800.0,
+   "hint": {
+    "es": "Recorre primero: ancla donde el tiro sea mejor.",
+    "en": "Ride first: anchor where the shot is best."
+   },
+   "require": {
+    "strokes": 1,
+    "both": false,
+    "release": false
+   }
+  },
+  {
+   "pos": [
+    1550.0,
+    540.0
+   ],
+   "radius": 50.0,
+   "floor": 950.0,
+   "hint": {
+    "es": "La tinta gruesa lanza lejos; la fina, poco.",
+    "en": "Thick ink throws far; thin ink barely does."
+   },
+   "require": {
+    "strokes": 1,
+    "both": false,
+    "release": false
+   }
+  },
+  {
+   "pos": [
+    2170.0,
+    680.0
+   ],
+   "radius": 50.0,
+   "floor": 1110.0,
+   "hint": {
+    "es": "El nudo detiene la gota. Desde ahí, tensa sin prisa.",
+    "en": "The ink knot stops the drop. Draw from there at your own pace."
+   },
+   "require": {
+    "strokes": 1,
+    "both": false,
+    "release": false
+   }
+  }
+ ],
+ "target": {
+  "pos": [
+   2810.0,
+   960.0
+  ],
+  "radius": 50.0,
+  "floor": 1350.0
+ },
+ "require": {
+  "strokes": 1,
+  "both": false,
+  "release": false
+ },
+ "strokes": [
+  {
+   "curve": [
+    [
+     240.0,
+     450.0
+    ],
+    [
+     350.0,
+     560.0
+    ],
+    [
+     500.0,
+     570.0
+    ],
+    [
+     620.0,
+     470.0
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    22.0
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     810.0,
+     510.0
+    ],
+    [
+     950.0,
+     550.0
+    ],
+    [
+     1120.0,
+     710.0
+    ],
+    [
+     1310.0,
+     720.0
+    ]
+   ],
+   "width": [
+    22.0,
+    28.0,
+    24.0
+   ],
+   "motif": "puente"
+  },
+  {
+   "curve": [
+    [
+     1490.0,
+     670.0
+    ],
+    [
+     1580.0,
+     880.0
+    ],
+    [
+     1770.0,
+     750.0
+    ],
+    [
+     1980.0,
+     870.0
+    ]
+   ],
+   "width": [
+    8.0,
+    16.0,
+    30.0
+   ],
+   "motif": "cresta"
+  },
+  {
+   "curve": [
+    [
+     2110.0,
+     810.0
+    ],
+    [
+     2140.0,
+     1030.0
+    ],
+    [
+     2340.0,
+     1120.0
+    ],
+    [
+     2550.0,
+     1020.0
+    ]
+   ],
+   "width": [
+    20.0,
+    28.0,
+    30.0
+   ],
+   "motif": "tejado",
+   "tome": true
+  }
+ ],
+ "hazards": [],
+ "art": [],
+ "scenery": [
+  {
+   "type": "montana",
+   "pos": [
+    -20,
+    487
+   ],
+   "w": 1500,
+   "h": 597,
+   "color": "azurita",
+   "alpha": 0.13,
+   "seed": 11,
+   "flip": false
+  },
+  {
+   "type": "niebla",
+   "pos": [
+    -70,
+    470
+   ],
+   "w": 1700,
+   "h": 400,
+   "color": "tinta",
+   "alpha": 0.7,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    460,
+    715
+   ],
+   "w": 1700,
+   "h": 544,
+   "color": "azurita",
+   "alpha": 0.13,
+   "seed": 18,
+   "flip": true
+  },
+  {
+   "type": "niebla",
+   "pos": [
+    410,
+    620
+   ],
+   "w": 1900,
+   "h": 400,
+   "color": "tinta",
+   "alpha": 0.7,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    1140,
+    908
+   ],
+   "w": 1640,
+   "h": 583,
+   "color": "azurita",
+   "alpha": 0.13,
+   "seed": 25,
+   "flip": false
+  },
+  {
+   "type": "niebla",
+   "pos": [
+    1090,
+    780
+   ],
+   "w": 1840,
+   "h": 400,
+   "color": "tinta",
+   "alpha": 0.7,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    1760,
+    1109
+   ],
+   "w": 1660,
+   "h": 752,
+   "color": "azurita",
+   "alpha": 0.13,
+   "seed": 32,
+   "flip": true
+  },
+  {
+   "type": "niebla",
+   "pos": [
+    1710,
+    1020
+   ],
+   "w": 1860,
+   "h": 400,
+   "color": "tinta",
+   "alpha": 0.7,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    30,
+    1020
+   ],
+   "w": 770,
+   "h": 760,
+   "color": "tinta",
+   "alpha": 0.16,
+   "seed": 31,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    735,
+    960
+   ],
+   "w": 605,
+   "h": 560,
+   "color": "malaquita",
+   "alpha": 0.18,
+   "seed": 41,
+   "flip": true
+  },
+  {
+   "type": "montana",
+   "pos": [
+    690,
+    1150
+   ],
+   "w": 780,
+   "h": 620,
+   "color": "malaquita",
+   "alpha": 0.18,
+   "seed": 22,
+   "flip": false
+  },
+  {
+   "type": "aves",
+   "pos": [
+    460,
+    90
+   ],
+   "w": 480,
+   "h": 180,
+   "color": "tinta",
+   "alpha": 0.36,
+   "seed": 19,
+   "flip": false
+  },
+  {
+   "type": "pino",
+   "pos": [
+    700,
+    950
+   ],
+   "w": 200,
+   "h": 340,
+   "color": "tinta",
+   "alpha": 0.4,
+   "seed": 10,
+   "flip": false
+  },
+  {
+   "type": "pino",
+   "pos": [
+    1790,
+    910
+   ],
+   "w": 200,
+   "h": 260,
+   "color": "tinta",
+   "alpha": 0.36,
+   "seed": 16,
+   "flip": true
+  },
+  {
+   "type": "pabellon",
+   "pos": [
+    1325,
+    930
+   ],
+   "w": 180,
+   "h": 200,
+   "color": "tinta",
+   "alpha": 0.3,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "bambu",
+   "pos": [
+    1350,
+    1150
+   ],
+   "w": 200,
+   "h": 640,
+   "color": "malaquita",
+   "alpha": 0.34,
+   "seed": 14,
+   "flip": false
+  },
+  {
+   "type": "bambu",
+   "pos": [
+    2009,
+    1190
+   ],
+   "w": 200,
+   "h": 520,
+   "color": "malaquita",
+   "alpha": 0.28,
+   "seed": 15,
+   "flip": false
+  },
+  {
+   "type": "bambu",
+   "pos": [
+    2440,
+    1150
+   ],
+   "w": 200,
+   "h": 700,
+   "color": "malaquita",
+   "alpha": 0.38,
+   "seed": 16,
+   "flip": false
+  },
+  {
+   "type": "luna",
+   "pos": [
+    2183,
+    390
+   ],
+   "w": 180,
+   "h": 140,
+   "color": "ocre",
+   "alpha": 0.5,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "agua",
+   "pos": [
+    1910,
+    1240
+   ],
+   "w": 1460,
+   "h": 260,
+   "color": "azurita",
+   "alpha": 0.36,
+   "seed": 9,
+   "flip": false
+  },
+  {
+   "type": "pabellon",
+   "pos": [
+    2842,
+    1310
+   ],
+   "w": 290,
+   "h": 300,
+   "color": "tinta",
+   "alpha": 0.42,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "figura",
+   "pos": [
+    2641,
+    1260
+   ],
+   "w": 200,
+   "h": 76,
+   "color": "tinta",
+   "alpha": 0.52,
+   "seed": 1,
+   "flip": true
+  },
+  {
+   "type": "pino",
+   "pos": [
+    3110,
+    1330
+   ],
+   "w": 200,
+   "h": 330,
+   "color": "tinta",
+   "alpha": 0.38,
+   "seed": 15,
+   "flip": true
+  },
+  {
+   "type": "sello",
+   "pos": [
+    60,
+    90
+   ],
+   "w": 46,
+   "h": 150,
+   "color": "tinta",
+   "alpha": 0.75,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "sello",
+   "pos": [
+    3520,
+    870
+   ],
+   "w": 62,
+   "h": 150,
+   "color": "tinta",
+   "alpha": 0.75,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    3190,
+    1160
+   ],
+   "w": 800,
+   "h": 620,
+   "color": "tinta",
+   "alpha": 0.15,
+   "seed": 51,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    -200,
+    940
+   ],
+   "w": 760,
+   "h": 800,
+   "color": "tinta",
+   "alpha": 0.16,
+   "seed": 3,
+   "flip": false
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "fundido": 3.5,
+ "defecto": "estudio",
+ "regiones": {
+  "estudio": {
+   "detalles": []
+  },
+  "cumbre": {
+   "detalles": [
+    {
+     "sonido": "ave_lejana",
+     "cada": [
+      11,
+      24
+     ],
+     "db": [
+      -6,
+      0
+     ],
+     "tono": [
+      0.92,
+      1.08
+     ]
+    }
+   ]
+  },
+  "pinos": {
+   "detalles": [
+    {
+     "sonido": "pajaro",
+     "cada": [
+      5,
+      13
+     ],
+     "db": [
+      -6,
+      0
+     ],
+     "tono": [
+      0.92,
+      1.08
+     ]
+    },
+    {
+     "sonido": "ave_lejana",
+     "cada": [
+      25,
+      45
+     ],
+     "db": [
+      -6,
+      0
+     ],
+     "tono": [
+      0.92,
+      1.08
+     ]
+    }
+   ]
+  },
+  "rio": {
+   "detalles": [
+    {
+     "sonido": "gota",
+     "cada": [
+      3,
+      8
+     ],
+     "db": [
+      -6,
+      0
+     ],
+     "tono": [
+      0.92,
+      1.08
+     ]
+    },
+    {
+     "sonido": "pajaro",
+     "cada": [
+      14,
+      30
+     ],
+     "db": [
+      -6,
+      0
+     ],
+     "tono": [
+      0.92,
+      1.08
+     ]
+    }
+   ]
+  },
+  "bambu": {
+   "detalles": [
+    {
+     "sonido": "cana",
+     "cada": [
+      4,
+      11
+     ],
+     "db": [
+      -6,
+      0
+     ],
+     "tono": [
+      0.92,
+      1.08
+     ]
+    },
+    {
+     "sonido": "gota",
+     "cada": [
+      12,
+      25
+     ],
+     "db": [
+      -6,
+      0
+     ],
+     "tono": [
+      0.92,
+      1.08
+     ]
+    }
+   ]
+  },
+  "pabellon": {
+   "detalles": [
+    {
+     "sonido": "campana",
+     "cada": [
+      8,
+      19
+     ],
+     "db": [
+      -6,
+      0
+     ],
+     "tono": [
+      0.92,
+      1.08
+     ]
+    },
+    {
+     "sonido": "gota",
+     "cada": [
+      7,
+      15
+     ],
+     "db": [
+      -6,
+      0
+     ],
+     "tono": [
+      0.92,
+      1.08
+     ]
+    }
+   ]
+  }
+ },
+ "paginas": {
+  "c2-01": [
+   "cumbre",
+   "pinos",
+   "rio",
+   "bambu",
+   "pabellon"
+  ],
+  "p1-01": [
+   "estudio",
+   "pinos",
+   "rio",
+   "cumbre"
+  ],
+  "p1-02": [
+   "cumbre",
+   "pinos",
+   "bambu",
+   "pabellon"
+  ],
+  "p1-03": [
+   "rio",
+   "bambu",
+   "pabellon",
+   "cumbre"
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "pistas": {
+  "menu": {
+   "capas": {
+    "menu": "musica/menu.ogg"
+   },
+   "bpm": 72
+  },
+  "travesia": {
+   "bpm": 84,
+   "capas": {
+    "base": "musica/travesia_base.ogg",
+    "corriente": "musica/travesia_corriente.ogg",
+    "pulso": "musica/travesia_pulso.ogg",
+    "arco": "musica/travesia_arco.ogg",
+    "canto": "musica/travesia_canto.ogg"
+   }
+  }
+ },
+ "fundido_pistas": 1.8,
+ "capas": {
+  "base": {
+   "subida": 1.0,
+   "bajada": 2.0,
+   "al_pulso": false
+  },
+  "corriente": {
+   "subida": 0.5,
+   "bajada": 2.5,
+   "al_pulso": false
+  },
+  "pulso": {
+   "subida": 0.7,
+   "bajada": 3.5,
+   "al_pulso": true
+  },
+  "arco": {
+   "subida": 0.35,
+   "bajada": 0.9,
+   "al_pulso": false
+  },
+  "canto": {
+   "subida": 1.2,
+   "bajada": 3.0,
+   "al_pulso": false
+  }
+ },
+ "tramos": {
+  "c2-01": [
+   0.0,
+   0.08,
+   0.16,
+   0.22,
+   0.3
+  ],
+  "p1-01": [
+   0.0,
+   0.0,
+   0.08,
+   0.14
+  ],
+  "p1-02": [
+   0.0,
+   0.06,
+   0.12,
+   0.18
+  ],
+  "p1-03": [
+   0.08,
+   0.16,
+   0.22,
+   0.3
+  ]
+ }
+}

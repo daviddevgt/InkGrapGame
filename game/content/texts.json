@@ -1,0 +1,166 @@
+{
+ "title.tagline": {
+  "es": "El manuscrito está vivo",
+  "en": "The manuscript is alive"
+ },
+ "title.continue": {
+  "es": "Continuar",
+  "en": "Continue"
+ },
+ "title.begin": {
+  "es": "Comenzar",
+  "en": "Begin"
+ },
+ "title.pages": {
+  "es": "Páginas",
+  "en": "Pages"
+ },
+ "title.options": {
+  "es": "Opciones",
+  "en": "Options"
+ },
+ "title.credits": {
+  "es": "Créditos",
+  "en": "Credits"
+ },
+ "title.quit": {
+  "es": "Salir",
+  "en": "Quit"
+ },
+ "pages.title": {
+  "es": "Páginas",
+  "en": "Pages"
+ },
+ "pages.locked": {
+  "es": "Cerrada",
+  "en": "Locked"
+ },
+ "back": {
+  "es": "Volver",
+  "en": "Back"
+ },
+ "pause.title": {
+  "es": "Pausa",
+  "en": "Paused"
+ },
+ "pause.resume": {
+  "es": "Seguir",
+  "en": "Resume"
+ },
+ "pause.restart": {
+  "es": "Reintentar desde el descanso",
+  "en": "Retry from the last rest"
+ },
+ "pause.note": {
+  "es": "Al seguir, el intento empieza de nuevo.",
+  "en": "Resuming starts the attempt again."
+ },
+ "result.title": {
+  "es": "Página completada",
+  "en": "Page complete"
+ },
+ "result.next": {
+  "es": "Siguiente página",
+  "en": "Next page"
+ },
+ "result.repeat": {
+  "es": "Pintar otra vez",
+  "en": "Paint it again"
+ },
+ "result.end": {
+  "es": "Fin del capítulo",
+  "en": "End of chapter"
+ },
+ "hud.attempts": {
+  "es": "Intentos",
+  "en": "Attempts"
+ },
+ "options.title": {
+  "es": "Opciones",
+  "en": "Options"
+ },
+ "options.volume": {
+  "es": "Efectos",
+  "en": "Effects"
+ },
+ "options.fullscreen": {
+  "es": "Pantalla completa",
+  "en": "Fullscreen"
+ },
+ "options.toggle": {
+  "es": "Agarre: pulsar para alternar (en vez de mantener)",
+  "en": "Grip: press to toggle (instead of hold)"
+ },
+ "options.sensitivity": {
+  "es": "Sensibilidad del tirón",
+  "en": "Pull sensitivity"
+ },
+ "options.effects": {
+  "es": "Reducir efectos y movimiento",
+  "en": "Reduce effects and motion"
+ },
+ "options.contrast": {
+  "es": "Alto contraste",
+  "en": "High contrast"
+ },
+ "options.language": {
+  "es": "Idioma: Español",
+  "en": "Language: English"
+ },
+ "options.records": {
+  "es": "Guardar registro de partidas (solo en este equipo)",
+  "en": "Keep play records (this computer only)"
+ },
+ "options.bind.grip": {
+  "es": "Agarrar",
+  "en": "Grip"
+ },
+ "options.bind.restart": {
+  "es": "Reiniciar",
+  "en": "Restart"
+ },
+ "options.bind.wait": {
+  "es": "Pulsa una tecla o botón (Esc cancela)",
+  "en": "Press a key or button (Esc cancels)"
+ },
+ "options.defaults": {
+  "es": "Restaurar valores",
+  "en": "Restore defaults"
+ },
+ "credits.title": {
+  "es": "Créditos",
+  "en": "Credits"
+ },
+ "credits.body": {
+  "es": "Ink Grap, en desarrollo.\nDirección y diseño: autor del proyecto.\nCódigo, composición, música y sonido sintetizados: con asistencia de IA (Claude).\nHecho con Godot Engine.",
+  "en": "Ink Grap, in development.\nDirection and design: project author.\nCode, composition, synthesised music and sound: AI-assisted (Claude).\nMade with Godot Engine."
+ },
+ "error.page": {
+  "es": "No se puede abrir esta página",
+  "en": "This page cannot be opened"
+ },
+ "pause.page": {
+  "es": "Empezar la página de nuevo",
+  "en": "Start the page over"
+ },
+ "hud.segment": {
+  "es": "Tramo",
+  "en": "Section"
+ },
+ "hud.skip": {
+  "es": "pulsa para empezar",
+  "en": "press to begin"
+ },
+ "options.master": {
+  "es": "Volumen general",
+  "en": "Master volume"
+ },
+ "options.music": {
+  "es": "Música",
+  "en": "Music"
+ },
+ "options.ambience": {
+  "es": "Ambiente",
+  "en": "Ambience"
+ }
+}
