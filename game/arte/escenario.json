@@ -1,0 +1,212 @@
+{
+ "montana_tinta_1": {
+  "ancla": [
+   60.0,
+   620.0
+  ],
+  "referencia": [
+   1000.0,
+   560.0
+  ]
+ },
+ "montana_tinta_2": {
+  "ancla": [
+   60.0,
+   620.0
+  ],
+  "referencia": [
+   1000.0,
+   560.0
+  ]
+ },
+ "montana_azurita_1": {
+  "ancla": [
+   60.0,
+   620.0
+  ],
+  "referencia": [
+   1000.0,
+   560.0
+  ]
+ },
+ "montana_azurita_2": {
+  "ancla": [
+   60.0,
+   620.0
+  ],
+  "referencia": [
+   1000.0,
+   560.0
+  ]
+ },
+ "montana_malaquita_1": {
+  "ancla": [
+   60.0,
+   620.0
+  ],
+  "referencia": [
+   1000.0,
+   560.0
+  ]
+ },
+ "montana_malaquita_2": {
+  "ancla": [
+   60.0,
+   620.0
+  ],
+  "referencia": [
+   1000.0,
+   560.0
+  ]
+ },
+ "montana_ocre_1": {
+  "ancla": [
+   60.0,
+   620.0
+  ],
+  "referencia": [
+   1000.0,
+   560.0
+  ]
+ },
+ "montana_ocre_2": {
+  "ancla": [
+   60.0,
+   620.0
+  ],
+  "referencia": [
+   1000.0,
+   560.0
+  ]
+ },
+ "pino_1": {
+  "ancla": [
+   262.4,
+   480.0
+  ],
+  "referencia": [
+   482.0,
+   420.0
+  ]
+ },
+ "pino_2": {
+  "ancla": [
+   262.4,
+   480.0
+  ],
+  "referencia": [
+   482.0,
+   420.0
+  ]
+ },
+ "bambu_1": {
+  "ancla": [
+   188.8,
+   580.0
+  ],
+  "referencia": [
+   225.4,
+   520.0
+  ]
+ },
+ "bambu_2": {
+  "ancla": [
+   178.8,
+   540.0
+  ],
+  "referencia": [
+   207.9,
+   480.0
+  ]
+ },
+ "pabellon_1": {
+  "ancla": [
+   220.0,
+   390.0
+  ],
+  "referencia": [
+   320.0,
+   330.0
+  ]
+ },
+ "agua_1": {
+  "ancla": [
+   60.0,
+   60.0
+  ],
+  "referencia": [
+   1000.0,
+   220.0
+  ]
+ },
+ "agua_2": {
+  "ancla": [
+   60.0,
+   60.0
+  ],
+  "referencia": [
+   1000.0,
+   220.0
+  ]
+ },
+ "barca_1": {
+  "ancla": [
+   230.0,
+   207.0
+  ],
+  "referencia": [
+   340.0,
+   210.0
+  ]
+ },
+ "puente_1": {
+  "ancla": [
+   60.0,
+   210.0
+  ],
+  "referencia": [
+   560.0,
+   120.0
+  ]
+ },
+ "figura_1": {
+  "ancla": [
+   170.0,
+   200.0
+  ],
+  "referencia": [
+   140.0,
+   140.0
+  ]
+ },
+ "aves_1": {
+  "ancla": [
+   60.0,
+   60.0
+  ],
+  "referencia": [
+   480.0,
+   170.0
+  ]
+ },
+ "aves_2": {
+  "ancla": [
+   60.0,
+   60.0
+  ],
+  "referencia": [
+   480.0,
+   170.0
+  ]
+ },
+ "luna_1": {
+  "ancla": [
+   155.0,
+   155.0
+  ],
+  "referencia": [
+   190.0,
+   190.0
+  ]
+ }
+}
