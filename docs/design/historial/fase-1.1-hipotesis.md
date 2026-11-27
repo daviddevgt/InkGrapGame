@@ -1,3 +1,5 @@
+> **Documento histórico.** Sustituido por [mecanicas.md](../mecanicas.md). H-C (Presión) fue descartada.
+
 # Fase 1.1: Mecánica en papel
 
 **Estado:** fase cerrada y aprobada el 2026-11-26. Las reglas de juego son **experimentales**: se revisan con lo que muestre el prototipo. El pitch es una primera visión: si una mecánica mejor lo contradice, se modifica el concepto.

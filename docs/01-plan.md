@@ -1,6 +1,10 @@
 # Plan del proyecto
 
-El proyecto tiene dos etapas. La segunda no empieza hasta cumplir el criterio de salida de la primera.
+> El plan vigente y su estado están en el [plan de producción](design/roadmap.md). Esta página conserva la definición original de las etapas.
+
+El proyecto tiene dos etapas. El detalle hasta el lanzamiento está en la [hoja de ruta](design/roadmap.md).
+
+ La segunda no empieza hasta cumplir el criterio de salida de la primera.
 
 ## Etapa 1: Diseño
 
@@ -10,10 +14,10 @@ El pitch exige validar la mecánica antes de añadir contenido, y eso no se pued
 
 | Fase | Trabajo | Entregable |
 |---|---|---|
-| 1.1 Mecánica en papel | Definir y comparar hipótesis de interacción, reglas y pruebas | [mecanica.md](design/mecanica.md) aprobado |
+| 1.1 Mecánica en papel | Definir y comparar hipótesis de interacción, reglas y pruebas | [mecanicas.md](design/mecanicas.md) aprobado |
 | 1.2 Prototipo en gris | Comparar las hipótesis en Godot | Interacción elegida y valores de física |
-| 1.3 Niveles | Bocetar y probar en gris los cinco desafíos | [niveles.md](design/niveles.md) aprobado |
-| 1.4 Arte y audio | Maqueta de una pantalla y muestras de sonido | [arte-y-audio.md](design/arte-y-audio.md) aprobado |
+| 1.3 Niveles | Bocetar y probar en gris los cinco desafíos | [diseno-de-niveles.md](design/diseno-de-niveles.md) aprobado |
+| 1.4 Arte y audio | Maqueta de una pantalla y muestras de sonido | [direccion-artistica.md](design/direccion-artistica.md) aprobado |
 | 1.5 Validación | Pruebas con personas, sobre el prototipo con arte cercano al final | Resultados y decisión: seguir o rediseñar |
 
 ### Requisito de la fase 1.5

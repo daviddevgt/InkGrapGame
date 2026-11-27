@@ -2,26 +2,50 @@
 
 > **El manuscrito está vivo. Cada trazo es un camino. Cada movimiento es una decisión.**
 
-Videojuego 2D de plataformas y movimiento de precisión, ambientado en un manuscrito japonés vivo. PC, Godot 4.
+Videojuego 2D de plataformas y movimiento de precisión sobre manuscritos japoneses y chinos. PC (Steam), Godot 4.
 
 ## Estado
 
-**Etapa 1: Diseño**, fase 1.2 (prototipo en gris).
+**En producción.** Cuatro recorridos grandes sobre pergamino: tres que enseñan (*El primer trazo*, *La cuerda tensa*, *El jardín de tinta*) y *La travesía del río*. Música y sonido integrados. Comprobado por programa; **pendiente de pruebas con personas** ([diseño de niveles](docs/design/diseno-de-niveles.md)).
 
-## Etapas
-
-| Etapa | Objetivo | Estado |
-|---|---|---|
-| 1. Diseño | Definir el juego y demostrar que el movimiento es satisfactorio | En curso |
-| 2. Desarrollo a producción | Construir, probar y publicar | Bloqueada hasta cerrar la etapa 1 |
+```bash
+./game/jugar.sh            # el juego
+./game/probar.sh           # todas las comprobaciones
+./game/editor.sh p1-01     # editor de páginas
+./game/medir.sh            # rendimiento en tu pantalla
+./game/tools/resumen.py    # resumen de partidas
+```
 
 ## Documentos
 
 | Documento | Contenido |
 |---|---|
-| [Pitch](docs/00-pitch.md) | Visión original. Fuente de verdad del concepto |
-| [Plan](docs/01-plan.md) | Las dos etapas, entregables y criterios de salida |
-| [Mecánica](docs/design/mecanica.md) | Fase 1.1: precisión, hipótesis de interacción y cómo compararlas (aprobada) |
-| [Niveles](docs/design/niveles.md) | Los cinco desafíos (borrador) |
-| [Arte y audio](docs/design/arte-y-audio.md) | Dirección visual y sonora (borrador) |
-| [Decisiones](docs/design/decisiones.md) | Decisiones tomadas y preguntas abiertas |
+| [Entrega 2](docs/design/entrega-2.md) | Travesía, cámara, Arco: qué cambió y qué falta |
+| [Entrega 1](docs/design/entrega-1.md) | Diagnóstico inicial de producción |
+| [Cámara](docs/design/camara.md) | Cómo encuadra y por qué no altera la precisión |
+| [Criterios de calidad](docs/design/calidad.md) | Qué significa que algo esté terminado |
+| [Pitch](docs/00-pitch.md) | Visión original |
+| [Plan](docs/01-plan.md) | Etapas y fases |
+| [Evaluación](docs/design/evaluacion.md) | Qué está demostrado y qué falta |
+| [Dirección creativa](docs/design/direccion-creativa.md) | La identidad del juego |
+| [Arquitectura](docs/design/arquitectura.md) | Cómo está construido |
+| [Mecánicas](docs/design/mecanicas.md) | Arco, Corriente y cómo conviven |
+| [Física y movimiento](docs/design/fisica-y-movimiento.md) | Parámetros, fórmulas y validación |
+| [Tinta y materiales](docs/design/tinta-y-materiales.md) | Propiedades de la tinta y su representación |
+| [Dirección artística](docs/design/direccion-artistica.md) | Papel, pigmentos, ilustración |
+| [Audio](docs/design/audio.md) | Diseño sonoro, sistema y mezcla |
+| [Dirección musical](docs/design/audio-direccion.md) | Música e instrumentos (propuesta) |
+| [Informe de audio](docs/design/audio-informe.md) | Qué se probó y qué falta |
+| [Inventario de audio](docs/design/audio-inventario.md) | Recursos y procedencia |
+| [Diseño de niveles](docs/design/diseno-de-niveles.md) | Progresión y variedad |
+| [Plan de producción](docs/design/roadmap.md) | Camino hasta Steam |
+| [Decisiones](docs/design/decisiones.md) | Qué se decidió, por qué y qué falta |
+| [Guía del prototipo](docs/design/prototipo.md) | Cómo jugarlo y evaluarlo |
+| [Historial](docs/design/historial/) | Fase 1.1 y primera versión |
+
+## Carpetas
+
+- `game/`: código de producción.
+- `audio/produccion/`: genera la música y los sonidos.
+- `prototype/`: versión 2 del prototipo, congelada.
+- `prototype-v1/`: primera versión jugada, conservada para comparar.
