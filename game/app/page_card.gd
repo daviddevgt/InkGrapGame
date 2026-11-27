@@ -11,10 +11,6 @@ var locked := false
 func _init() -> void:
 	custom_minimum_size = Vector2(Sim.PAGE.size.x * SCALE + 12, Sim.PAGE.size.y * SCALE + 12)
 
-## Los recorridos largos ocupan una franja del ancho del capítulo.
-func widen() -> void:
-	custom_minimum_size.x = custom_minimum_size.x * 2.0 + 24.0
-
 func _draw() -> void:
 	var origin := Vector2(6, 6)
 	var area := Rect2(origin, custom_minimum_size - origin * 2.0)

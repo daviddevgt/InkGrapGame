@@ -1,0 +1,537 @@
+{
+ "name": {
+  "es": "La ladera del alba",
+  "en": "The dawn slope"
+ },
+ "hint": {
+  "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+  "en": "Hold to glide, release when you point at the seal."
+ },
+ "mode": "combinado",
+ "composition": "tinta",
+ "theme": "alba",
+ "verify": "busqueda",
+ "size": [
+  5867.0,
+  3037.0
+ ],
+ "spawn": [
+  539.0,
+  560.0
+ ],
+ "rests": [
+  {
+   "pos": [
+    1167.0,
+    964.0
+   ],
+   "radius": 60.0,
+   "floor": 1294.0,
+   "mode": "corriente",
+   "require": {
+    "strokes": 1,
+    "own": [
+     0
+    ]
+   },
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "pos": [
+    1651.0,
+    1404.0
+   ],
+   "radius": 58.0,
+   "floor": 1734.0,
+   "mode": "corriente",
+   "require": {
+    "strokes": 1,
+    "own": [
+     1
+    ]
+   },
+   "hint": {
+    "es": "Suelta, vuelve a mantener y deja que el segundo trazo te lleve.",
+    "en": "Release, hold again and let the next stroke carry you."
+   }
+  },
+  {
+   "pos": [
+    2707.0,
+    1976.0
+   ],
+   "radius": 57.0,
+   "floor": 2306.0,
+   "mode": "corriente",
+   "require": {
+    "strokes": 2,
+    "own": [
+     2,
+     3
+    ]
+   },
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  },
+  {
+   "pos": [
+    3631.0,
+    2328.0
+   ],
+   "radius": 56.0,
+   "floor": 2724.0,
+   "mode": "corriente",
+   "require": {
+    "strokes": 1,
+    "own": [
+     4
+    ]
+   },
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "pos": [
+    3939.0,
+    2152.0
+   ],
+   "radius": 58.0,
+   "floor": 2867.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 1,
+    "own": [
+     5
+    ]
+   },
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "pos": [
+    4291.0,
+    2064.0
+   ],
+   "radius": 56.0,
+   "floor": 2709.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 1,
+    "own": [
+     6
+    ]
+   },
+   "hint": {
+    "es": "Recorre el valle y tensa donde la tinta engorda.",
+    "en": "Ride the valley and draw where the ink is thick."
+   }
+  },
+  {
+   "pos": [
+    4951.0,
+    2020.0
+   ],
+   "radius": 56.0,
+   "floor": 2679.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 1,
+    "own": [
+     7
+    ],
+    "ride": true
+   },
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  }
+ ],
+ "strokes": [
+  {
+   "curve": [
+    [
+     520.15,
+     671.73
+    ],
+    [
+     672.83,
+     946.94
+    ],
+    [
+     876.42,
+     1005.18
+    ],
+    [
+     1029.1,
+     817.33
+    ]
+   ],
+   "width": [
+    21.4,
+    21.4,
+    21.4
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     1107.48,
+     1103.95
+    ],
+    [
+     1242.25,
+     1326.56
+    ],
+    [
+     1421.94,
+     1352.02
+    ],
+    [
+     1556.71,
+     1167.59
+    ]
+   ],
+   "width": [
+    21.9,
+    21.9,
+    21.9
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     1639.91,
+     1537.42
+    ],
+    [
+     1753.04,
+     1761.55
+    ],
+    [
+     1903.89,
+     1814.37
+    ],
+    [
+     2017.02,
+     1669.47
+    ]
+   ],
+   "width": [
+    20.5,
+    20.5,
+    20.5
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     2196.32,
+     1765.19
+    ],
+    [
+     2303.49,
+     2004.06
+    ],
+    [
+     2446.38,
+     2044.2
+    ],
+    [
+     2553.55,
+     1865.55
+    ]
+   ],
+   "width": [
+    19.8,
+    19.8,
+    19.8
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     2642.98,
+     2084.94
+    ],
+    [
+     2850.28,
+     2387.69
+    ],
+    [
+     3126.69,
+     2477.82
+    ],
+    [
+     3333.99,
+     2310.26
+    ]
+   ],
+   "width": [
+    13.0,
+    13.0,
+    13.0
+   ],
+   "motif": "rama",
+   "dry": [
+    [
+     0.05,
+     0.95
+    ]
+   ]
+  },
+  {
+   "curve": [
+    [
+     3516.62,
+     2494.38
+    ],
+    [
+     3619.11,
+     2554.66
+    ],
+    [
+     3755.76,
+     2551.43
+    ],
+    [
+     3858.25,
+     2486.31
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     3768.78,
+     2330.85
+    ],
+    [
+     3860.08,
+     2402.67
+    ],
+    [
+     3981.81,
+     2393.4
+    ],
+    [
+     4073.12,
+     2307.67
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     4172.02,
+     2212.36
+    ],
+    [
+     4361.16,
+     2384.13
+    ],
+    [
+     4613.34,
+     2395.54
+    ],
+    [
+     4802.47,
+     2240.87
+    ]
+   ],
+   "width": [
+    14.0,
+    30.0,
+    18.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     4832.83,
+     2143.93
+    ],
+    [
+     4938.32,
+     2241.05
+    ],
+    [
+     5078.99,
+     2247.99
+    ],
+    [
+     5184.49,
+     2161.29
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  }
+ ],
+ "hazards": [
+  {
+   "pos": [
+    3667.0,
+    2155.0
+   ],
+   "radius": 55.0
+  },
+  {
+   "pos": [
+    4598.0,
+    2124.0
+   ],
+   "radius": 62.0
+  }
+ ],
+ "art": [],
+ "scenery": [],
+ "views": [
+  {
+   "preview": [
+    350.0,
+    390.0,
+    987.0,
+    744.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    937.0,
+    794.0,
+    884.0,
+    780.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    1470.0,
+    1234.0,
+    1407.0,
+    912.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    2473.0,
+    1806.0,
+    1328.0,
+    758.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    3347.0,
+    1982.0,
+    762.0,
+    725.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    3599.0,
+    1894.0,
+    862.0,
+    655.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    4002.0,
+    1850.0,
+    1119.0,
+    669.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    4663.0,
+    1762.0,
+    854.0,
+    630.0
+   ],
+   "zones": []
+  }
+ ],
+ "plates": [
+  {
+   "file": "r1-01/lejos",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 2.380952,
+   "depth": 1.0
+  },
+  {
+   "file": "r1-01/cerca-00",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 1.333333,
+   "depth": 1.0
+  },
+  {
+   "file": "r1-01/cerca-01",
+   "pos": [
+    2933.333,
+    0.0
+   ],
+   "scale": 1.333333,
+   "depth": 1.0
+  }
+ ],
+ "target": {
+  "pos": [
+   5347.0,
+   1932.0
+  ],
+  "radius": 56.0,
+  "floor": 2552.0,
+  "mode": "combinado"
+ },
+ "require": {
+  "strokes": 1,
+  "own": [
+   8
+  ]
+ }
+}

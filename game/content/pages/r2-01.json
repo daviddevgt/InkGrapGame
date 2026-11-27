@@ -1,0 +1,786 @@
+{
+ "name": {
+  "es": "El acantilado de las grullas",
+  "en": "The crane cliff"
+ },
+ "hint": {
+  "es": "Tensa hacia abajo y a la izquierda: el sello está arriba.",
+  "en": "Draw down and to the left: the seal is above."
+ },
+ "mode": "combinado",
+ "composition": "tinta",
+ "verify": "busqueda",
+ "size": [
+  3800,
+  4000
+ ],
+ "spawn": [
+  360,
+  3370
+ ],
+ "rests": [
+  {
+   "pos": [
+    920,
+    3150
+   ],
+   "radius": 56,
+   "floor": 3740,
+   "require": {
+    "strokes": 1,
+    "own": [
+     0,
+     1
+    ]
+   },
+   "hint": {
+    "es": "Dos repisas, una tras otra: cada tiro sube un poco más.",
+    "en": "Two ledges, one after the other: each shot climbs higher."
+   }
+  },
+  {
+   "pos": [
+    1340,
+    2800
+   ],
+   "radius": 54,
+   "floor": 3410,
+   "require": {
+    "strokes": 2,
+    "own": [
+     1,
+     2
+    ]
+   },
+   "hint": {
+    "es": "Entre las manchas, la fuerza importa tanto como el ángulo.",
+    "en": "Between the blots, strength matters as much as angle."
+   }
+  },
+  {
+   "pos": [
+    1690,
+    2780
+   ],
+   "radius": 40,
+   "floor": 3050,
+   "require": {
+    "strokes": 1,
+    "force": true,
+    "own": [
+     3
+    ]
+   },
+   "hint": {
+    "es": "La tinta fina lanza poco. Recorre hasta donde engorda.",
+    "en": "Thin ink throws weakly. Ride to where it thickens."
+   }
+  },
+  {
+   "pos": [
+    2500,
+    2600
+   ],
+   "radius": 52,
+   "floor": 3030,
+   "require": {
+    "strokes": 1,
+    "ride": true,
+    "own": [
+     4
+    ]
+   },
+   "hint": {
+    "es": "De pared a pared: cada tiro gana altura.",
+    "en": "Wall to wall: every shot gains height."
+   }
+  },
+  {
+   "pos": [
+    2560,
+    1770
+   ],
+   "radius": 58,
+   "floor": 2800,
+   "require": {
+    "strokes": 3,
+    "own": [
+     5,
+     6,
+     7
+    ]
+   },
+   "hint": {
+    "es": "El nudo te detiene. Mira lo que has subido.",
+    "en": "The knot holds you. See how far you have climbed."
+   }
+  },
+  {
+   "pos": [
+    1650,
+    1670
+   ],
+   "radius": 60,
+   "floor": 2060,
+   "require": {
+    "strokes": 1,
+    "own": [
+     8,
+     9
+    ]
+   },
+   "hint": {
+    "es": "Mantén al volar hacia el alero: también se agarra por debajo.",
+    "en": "Keep holding toward the eave: its underside holds too."
+   }
+  },
+  {
+   "pos": [
+    890,
+    1560
+   ],
+   "radius": 50,
+   "floor": 1900,
+   "require": {
+    "strokes": 2,
+    "own": [
+     9,
+     10
+    ]
+   },
+   "hint": {
+    "es": "Hasta el nido: ningún tiro se parece al anterior.",
+    "en": "To the nest: no shot is like the one before."
+   }
+  }
+ ],
+ "target": {
+  "pos": [
+   2370,
+   850
+  ],
+  "radius": 52,
+  "floor": 1870
+ },
+ "require": {
+  "strokes": 3,
+  "own": [
+   11,
+   10,
+   12,
+   13
+  ]
+ },
+ "strokes": [
+  {
+   "curve": [
+    [
+     240,
+     3470
+    ],
+    [
+     340,
+     3530
+    ],
+    [
+     500,
+     3540
+    ],
+    [
+     640,
+     3480
+    ]
+   ],
+   "width": [
+    26,
+    30,
+    24
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     790,
+     3250
+    ],
+    [
+     880,
+     3300
+    ],
+    [
+     1020,
+     3310
+    ],
+    [
+     1120,
+     3260
+    ]
+   ],
+   "width": [
+    24,
+    28,
+    24
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     1330,
+     3190
+    ],
+    [
+     1410,
+     3240
+    ],
+    [
+     1550,
+     3240
+    ],
+    [
+     1640,
+     3180
+    ]
+   ],
+   "width": [
+    24,
+    28,
+    24
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     1280,
+     2965
+    ],
+    [
+     1330,
+     3000
+    ],
+    [
+     1430,
+     3005
+    ],
+    [
+     1480,
+     2970
+    ]
+   ],
+   "width": [
+    26,
+    30,
+    26
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     1668,
+     2852
+    ],
+    [
+     1810,
+     2880
+    ],
+    [
+     2045,
+     2965
+    ],
+    [
+     2290,
+     2982
+    ]
+   ],
+   "width": [
+    7,
+    11,
+    30
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     2440,
+     2690
+    ],
+    [
+     2500,
+     2735
+    ],
+    [
+     2620,
+     2740
+    ],
+    [
+     2700,
+     2695
+    ]
+   ],
+   "width": [
+    24,
+    28,
+    24
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     3090,
+     1660
+    ],
+    [
+     3130,
+     1950
+    ],
+    [
+     3130,
+     2300
+    ],
+    [
+     3090,
+     2600
+    ]
+   ],
+   "width": [
+    26,
+    30,
+    26
+   ],
+   "motif": "pared"
+  },
+  {
+   "curve": [
+    [
+     2770,
+     1930
+    ],
+    [
+     2735,
+     2060
+    ],
+    [
+     2735,
+     2220
+    ],
+    [
+     2770,
+     2360
+    ]
+   ],
+   "width": [
+    26,
+    30,
+    26
+   ],
+   "motif": "pared"
+  },
+  {
+   "curve": [
+    [
+     2630,
+     1860
+    ],
+    [
+     2520,
+     1980
+    ],
+    [
+     2320,
+     1980
+    ],
+    [
+     2160,
+     1850
+    ]
+   ],
+   "width": [
+    16,
+    24,
+    28
+   ],
+   "motif": "repisa",
+   "tome": true
+  },
+  {
+   "curve": [
+    [
+     1520,
+     1770
+    ],
+    [
+     1610,
+     1820
+    ],
+    [
+     1720,
+     1820
+    ],
+    [
+     1790,
+     1770
+    ]
+   ],
+   "width": [
+    26,
+    30,
+    26
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     1100,
+     1440
+    ],
+    [
+     1190,
+     1350
+    ],
+    [
+     1340,
+     1350
+    ],
+    [
+     1440,
+     1440
+    ]
+   ],
+   "width": [
+    22,
+    28,
+    22
+   ],
+   "motif": "alero"
+  },
+  {
+   "curve": [
+    [
+     780,
+     1640
+    ],
+    [
+     860,
+     1690
+    ],
+    [
+     970,
+     1690
+    ],
+    [
+     1050,
+     1640
+    ]
+   ],
+   "width": [
+    26,
+    30,
+    26
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     1480,
+     1250
+    ],
+    [
+     1540,
+     1330
+    ],
+    [
+     1680,
+     1340
+    ],
+    [
+     1770,
+     1260
+    ]
+   ],
+   "width": [
+    18,
+    24,
+    28
+   ],
+   "motif": "repisa",
+   "tome": true
+  },
+  {
+   "curve": [
+    [
+     1950,
+     1060
+    ],
+    [
+     2020,
+     1120
+    ],
+    [
+     2130,
+     1120
+    ],
+    [
+     2220,
+     1060
+    ]
+   ],
+   "width": [
+    20,
+    24,
+    20
+   ],
+   "motif": "repisa"
+  }
+ ],
+ "hazards": [
+  {
+   "pos": [
+    1688,
+    2555
+   ],
+   "radius": 100
+  },
+  {
+   "pos": [
+    1578,
+    2830
+   ],
+   "radius": 42
+  }
+ ],
+ "art": [],
+ "scenery": [],
+ "views": [
+  {
+   "preview": [
+    100,
+    2900,
+    1200,
+    750
+   ],
+   "zones": [
+    {
+     "area": [
+      -600,
+      -250,
+      5400,
+      4600
+     ],
+     "zoom": 1.0,
+     "lead": [
+      210,
+      -130
+     ]
+    }
+   ]
+  },
+  {
+   "preview": [
+    700,
+    2630,
+    1150,
+    760
+   ],
+   "zones": [
+    {
+     "area": [
+      -600,
+      -250,
+      5400,
+      4600
+     ],
+     "zoom": 0.92,
+     "lead": [
+      110,
+      -150
+     ]
+    }
+   ]
+  },
+  {
+   "preview": [
+    1100,
+    2370,
+    900,
+    760
+   ],
+   "zones": [
+    {
+     "area": [
+      -600,
+      -250,
+      5400,
+      4600
+     ],
+     "zoom": 0.95,
+     "lead": [
+      0,
+      0
+     ],
+     "x": 1600,
+     "y": 2760
+    }
+   ]
+  },
+  {
+   "preview": [
+    1500,
+    2390,
+    1150,
+    720
+   ],
+   "zones": [
+    {
+     "area": [
+      -600,
+      -250,
+      5400,
+      4600
+     ],
+     "zoom": 0.95,
+     "lead": [
+      220,
+      -110
+     ]
+    }
+   ]
+  },
+  {
+   "preview": [
+    2250,
+    1600,
+    1100,
+    1220
+   ],
+   "zones": [
+    {
+     "area": [
+      2200,
+      2390,
+      900,
+      700
+     ],
+     "zoom": 0.66,
+     "lead": [
+      0,
+      0
+     ],
+     "x": 2850,
+     "y": 2190
+    },
+    {
+     "area": [
+      2200,
+      1150,
+      1300,
+      1240
+     ],
+     "zoom": 0.82,
+     "lead": [
+      0,
+      -150
+     ],
+     "x": 2850
+    }
+   ]
+  },
+  {
+   "preview": [
+    1400,
+    1400,
+    1400,
+    750
+   ],
+   "zones": [
+    {
+     "area": [
+      -600,
+      -250,
+      5400,
+      4600
+     ],
+     "zoom": 0.74,
+     "lead": [
+      -260,
+      -60
+     ]
+    }
+   ]
+  },
+  {
+   "preview": [
+    700,
+    1200,
+    1250,
+    780
+   ],
+   "zones": [
+    {
+     "area": [
+      -600,
+      -250,
+      5400,
+      4600
+     ],
+     "zoom": 0.88,
+     "lead": [
+      0,
+      0
+     ],
+     "x": 1340,
+     "y": 1630
+    }
+   ]
+  },
+  {
+   "preview": [
+    700,
+    650,
+    1900,
+    1200
+   ],
+   "zones": [
+    {
+     "area": [
+      -600,
+      -250,
+      5400,
+      4600
+     ],
+     "zoom": 0.66,
+     "lead": [
+      560,
+      -300
+     ]
+    }
+   ]
+  }
+ ],
+ "plates": [
+  {
+   "file": "r2-01/lejos",
+   "pos": [
+    -420,
+    -420
+   ],
+   "scale": 2.941176,
+   "depth": 0.9
+  },
+  {
+   "file": "r2-01/cerca",
+   "pos": [
+    -0.0,
+    -0.0
+   ],
+   "scale": 1.612903,
+   "depth": 1.0
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "name": {
+  "es": "La torre de la luna",
+  "en": "The moon tower"
+ },
+ "theme": "luna",
+ "composition": "vuelo",
+ "segments": [
+  {
+   "kind": "escalera",
+   "dir": 1,
+   "hard": 0.5,
+   "blots": 1,
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "kind": "chimenea",
+   "dir": 1,
+   "hard": 0.5,
+   "blots": 0,
+   "hint": {
+    "es": "De pared a pared: cada tiro gana altura.",
+    "en": "Wall to wall: every shot gains height."
+   }
+  },
+  {
+   "kind": "alero",
+   "dir": -1,
+   "hard": 0.55,
+   "blots": 1,
+   "hint": {
+    "es": "Mantén al volar hacia el alero: también se agarra por debajo.",
+    "en": "Keep holding toward the eave: its underside holds too."
+   }
+  },
+  {
+   "kind": "remate",
+   "dir": -1,
+   "hard": 0.55,
+   "blots": 1,
+   "hint": {
+    "es": "El nudo te detiene. Tensa desde él sin prisa.",
+    "en": "The knot holds you. Draw from it without hurry."
+   }
+  },
+  {
+   "kind": "fuerza",
+   "dir": -1,
+   "hard": 0.55,
+   "blots": 3,
+   "hint": {
+    "es": "Entre las manchas, la fuerza importa tanto como el ángulo.",
+    "en": "Between the blots, strength matters as much as angle."
+   }
+  },
+  {
+   "kind": "triple",
+   "dir": 1,
+   "hard": 0.6,
+   "blots": 1,
+   "hint": {
+    "es": "Tres repisas, tres tiros: mira dónde caes antes de tensar.",
+    "en": "Three ledges, three shots: see where you land."
+   }
+  },
+  {
+   "kind": "chimenea",
+   "dir": 1,
+   "hard": 0.6,
+   "blots": 0,
+   "hint": {
+    "es": "De pared a pared: cada tiro gana altura.",
+    "en": "Wall to wall: every shot gains height."
+   }
+  },
+  {
+   "kind": "grosor",
+   "dir": 1,
+   "hard": 0.6,
+   "blots": 2,
+   "hint": {
+    "es": "La tinta fina lanza poco. Recorre hasta donde engorda.",
+    "en": "Thin ink throws weakly. Ride to where it thickens."
+   }
+  },
+  {
+   "kind": "salto",
+   "dir": 1,
+   "hard": 0.6,
+   "blots": 2,
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  }
+ ],
+ "pool": [
+  {
+   "kind": "escalera",
+   "blots": 1,
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "kind": "chimenea",
+   "blots": 0,
+   "hint": {
+    "es": "De pared a pared: cada tiro gana altura.",
+    "en": "Wall to wall: every shot gains height."
+   }
+  },
+  {
+   "kind": "alero",
+   "blots": 1,
+   "hint": {
+    "es": "Mantén al volar hacia el alero: también se agarra por debajo.",
+    "en": "Keep holding toward the eave: its underside holds too."
+   }
+  },
+  {
+   "kind": "remate",
+   "blots": 1,
+   "hint": {
+    "es": "El nudo te detiene. Tensa desde él sin prisa.",
+    "en": "The knot holds you. Draw from it without hurry."
+   }
+  },
+  {
+   "kind": "fuerza",
+   "blots": 3,
+   "hint": {
+    "es": "Entre las manchas, la fuerza importa tanto como el ángulo.",
+    "en": "Between the blots, strength matters as much as angle."
+   }
+  },
+  {
+   "kind": "triple",
+   "blots": 1,
+   "hint": {
+    "es": "Tres repisas, tres tiros: mira dónde caes antes de tensar.",
+    "en": "Three ledges, three shots: see where you land."
+   }
+  },
+  {
+   "kind": "grosor",
+   "blots": 2,
+   "hint": {
+    "es": "La tinta fina lanza poco. Recorre hasta donde engorda.",
+    "en": "Thin ink throws weakly. Ride to where it thickens."
+   }
+  },
+  {
+   "kind": "salto",
+   "blots": 2,
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "kind": "tobogan",
+   "blots": 1,
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "kind": "disparo_tobogan",
+   "blots": 1,
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  }
+ ]
+}

@@ -4,8 +4,9 @@ extends RefCounted
 
 ## Letra de libro impreso en xilografía, para leer.
 const BODY: FontFile = preload("res://fuentes/ShipporiMincho-Medium-latin.ttf")
-## Pincel, solo para el nombre del juego: no tiene tildes ni eñe.
-const BRUSH: FontFile = preload("res://fuentes/MaShanZheng-latin.ttf")
+## Pinceladas pintadas para el menú de la portada.
+const STROKE_IDLE: Texture2D = preload("res://arte/trazo_reposo.png")
+const STROKE_FOCUS: Texture2D = preload("res://arte/trazo_foco.png")
 
 static func theme() -> Theme:
 	var t := Theme.new()
@@ -48,13 +49,35 @@ static func label(text: String, size := 19) -> Label:
 	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return out
 
-## El nombre del juego, a pincel.
-static func title(text: String, size: int) -> Label:
-	var out := label(text, size)
-	out.add_theme_font_override("font", BRUSH)
-	# Un halo de papel separa el nombre del paisaje.
-	out.add_theme_color_override("font_outline_color", Color(0.94, 0.89, 0.74, 0.85))
-	out.add_theme_constant_override("outline_size", 18)
+## Halo de papel para leer sobre el paisaje.
+static func halo(label_node: Label) -> void:
+	label_node.add_theme_color_override("font_outline_color", Color(0.94, 0.89, 0.74, 0.9))
+	label_node.add_theme_constant_override("outline_size", 8)
+
+static func _painted(texture: Texture2D) -> StyleBoxTexture:
+	var box := StyleBoxTexture.new()
+	box.texture = texture
+	return box
+
+static func _dip(target: Button, chosen: bool) -> void:
+	target.add_theme_stylebox_override("normal", _painted(STROKE_FOCUS if chosen else STROKE_IDLE))
+	target.add_theme_color_override("font_color", Palette.of("gofun" if chosen else "tinta"))
+
+## Opción de la portada: texto sobre una pincelada; la elegida va en bermellón.
+static func brush_button(text: String, action: Callable, name := "") -> Button:
+	var out := button(text, action, name)
+	out.custom_minimum_size = STROKE_IDLE.get_size()
+	out.add_theme_font_size_override("font_size", 25)
+	out.add_theme_stylebox_override("normal", _painted(STROKE_IDLE))
+	for state in ["hover", "pressed", "hover_pressed"]:
+		out.add_theme_stylebox_override(state, _painted(STROKE_FOCUS))
+	for state in ["font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		out.add_theme_color_override(state, Palette.of("gofun"))
+	# El marco de foco taparía la pincelada: se cambia la pincelada misma.
+	out.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	out.focus_entered.connect(_dip.bind(out, true))
+	out.focus_exited.connect(_dip.bind(out, false))
+	out.mouse_entered.connect(out.grab_focus)
 	return out
 
 static func button(text: String, action: Callable, name := "") -> Button:

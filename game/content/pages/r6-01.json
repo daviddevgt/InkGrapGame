@@ -1,0 +1,709 @@
+{
+ "name": {
+  "es": "Los faroles de la niebla",
+  "en": "Lanterns in the mist"
+ },
+ "hint": {
+  "es": "Mantén al volar hacia el alero: también se agarra por debajo.",
+  "en": "Keep holding toward the eave: its underside holds too."
+ },
+ "mode": "combinado",
+ "composition": "vuelo",
+ "theme": "faroles",
+ "verify": "busqueda",
+ "size": [
+  6196.0,
+  2617.0
+ ],
+ "spawn": [
+  5107.0,
+  773.0
+ ],
+ "rests": [
+  {
+   "pos": [
+    4415.0,
+    737.0
+   ],
+   "radius": 52.0,
+   "floor": 1353.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     0,
+     1
+    ]
+   },
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "pos": [
+    3975.0,
+    1133.0
+   ],
+   "radius": 52.0,
+   "floor": 1463.0,
+   "mode": "corriente",
+   "require": {
+    "strokes": 1,
+    "own": [
+     2
+    ]
+   },
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "pos": [
+    3579.0,
+    869.0
+   ],
+   "radius": 51.0,
+   "floor": 1687.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     3,
+     4
+    ]
+   },
+   "hint": {
+    "es": "Mantén al volar hacia el alero: también se agarra por debajo.",
+    "en": "Keep holding toward the eave: its underside holds too."
+   }
+  },
+  {
+   "pos": [
+    2787.0,
+    825.0
+   ],
+   "radius": 51.0,
+   "floor": 1440.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     5,
+     6
+    ]
+   },
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  },
+  {
+   "pos": [
+    1951.0,
+    1133.0
+   ],
+   "radius": 51.0,
+   "floor": 1463.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     7,
+     8
+    ]
+   },
+   "hint": {
+    "es": "Mantén al volar hacia el alero: también se agarra por debajo.",
+    "en": "Keep holding toward the eave: its underside holds too."
+   }
+  },
+  {
+   "pos": [
+    1203.0,
+    1001.0
+   ],
+   "radius": 51.0,
+   "floor": 1700.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     9,
+     10
+    ]
+   },
+   "hint": {
+    "es": "Entre las manchas, la fuerza importa tanto como el ángulo.",
+    "en": "Between the blots, strength matters as much as angle."
+   }
+  },
+  {
+   "pos": [
+    1423.0,
+    1353.0
+   ],
+   "radius": 50.0,
+   "floor": 1683.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 1,
+    "own": [
+     11
+    ],
+    "force": true
+   },
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  }
+ ],
+ "strokes": [
+  {
+   "curve": [
+    [
+     4935.93,
+     967.92
+    ],
+    [
+     5026.66,
+     1041.92
+    ],
+    [
+     5147.62,
+     1041.03
+    ],
+    [
+     5238.34,
+     965.7
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     4967.0,
+     687.72
+    ],
+    [
+     4865.0,
+     596.15
+    ],
+    [
+     4729.0,
+     596.15
+    ],
+    [
+     4627.0,
+     687.72
+    ]
+   ],
+   "width": [
+    22.0,
+    28.0,
+    22.0
+   ],
+   "motif": "alero"
+  },
+  {
+   "curve": [
+    [
+     4475.53,
+     847.76
+    ],
+    [
+     4333.84,
+     1018.79
+    ],
+    [
+     4144.93,
+     1050.94
+    ],
+    [
+     4003.24,
+     928.14
+    ]
+   ],
+   "width": [
+    21.2,
+    21.2,
+    21.2
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     3803.52,
+     1312.26
+    ],
+    [
+     3897.29,
+     1374.45
+    ],
+    [
+     4022.32,
+     1372.07
+    ],
+    [
+     4116.09,
+     1306.3
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     3463.95,
+     1191.02
+    ],
+    [
+     3554.34,
+     1260.36
+    ],
+    [
+     3674.87,
+     1252.85
+    ],
+    [
+     3765.26,
+     1172.26
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     3422.25,
+     1054.12
+    ],
+    [
+     3523.03,
+     1128.08
+    ],
+    [
+     3657.4,
+     1128.02
+    ],
+    [
+     3758.18,
+     1053.99
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     3420.84,
+     835.26
+    ],
+    [
+     3318.84,
+     750.46
+    ],
+    [
+     3182.84,
+     750.46
+    ],
+    [
+     3080.84,
+     835.26
+    ]
+   ],
+   "width": [
+    22.0,
+    28.0,
+    22.0
+   ],
+   "motif": "alero"
+  },
+  {
+   "curve": [
+    [
+     2599.36,
+     951.74
+    ],
+    [
+     2691.56,
+     1039.9
+    ],
+    [
+     2814.49,
+     1044.97
+    ],
+    [
+     2906.69,
+     964.41
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     2542.3,
+     889.32
+    ],
+    [
+     2404.65,
+     1092.33
+    ],
+    [
+     2221.11,
+     1114.09
+    ],
+    [
+     2083.46,
+     943.71
+    ]
+   ],
+   "width": [
+    17.2,
+    17.2,
+    17.2
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     1751.81,
+     1315.18
+    ],
+    [
+     1846.54,
+     1391.52
+    ],
+    [
+     1972.84,
+     1387.91
+    ],
+    [
+     2067.57,
+     1306.14
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     1812.29,
+     1016.95
+    ],
+    [
+     1710.29,
+     937.7
+    ],
+    [
+     1574.29,
+     937.7
+    ],
+    [
+     1472.29,
+     1016.95
+    ]
+   ],
+   "width": [
+    22.0,
+    28.0,
+    22.0
+   ],
+   "motif": "alero"
+  },
+  {
+   "curve": [
+    [
+     1087.32,
+     1178.47
+    ],
+    [
+     1156.05,
+     1228.92
+    ],
+    [
+     1247.69,
+     1219.07
+    ],
+    [
+     1316.42,
+     1153.83
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     1478.61,
+     1494.19
+    ],
+    [
+     1329.55,
+     1738.93
+    ],
+    [
+     1130.8,
+     1766.46
+    ],
+    [
+     981.75,
+     1563.03
+    ]
+   ],
+   "width": [
+    17.2,
+    17.2,
+    17.2
+   ],
+   "motif": "rama"
+  }
+ ],
+ "hazards": [
+  {
+   "pos": [
+    5605.0,
+    988.0
+   ],
+   "radius": 71.0
+  },
+  {
+   "pos": [
+    4264.0,
+    1125.0
+   ],
+   "radius": 60.0
+  },
+  {
+   "pos": [
+    4258.0,
+    1419.0
+   ],
+   "radius": 63.0
+  },
+  {
+   "pos": [
+    3468.0,
+    1351.0
+   ],
+   "radius": 74.0
+  },
+  {
+   "pos": [
+    4224.0,
+    1183.0
+   ],
+   "radius": 50.0
+  },
+  {
+   "pos": [
+    3420.0,
+    630.0
+   ],
+   "radius": 70.0
+  },
+  {
+   "pos": [
+    2526.0,
+    1432.0
+   ],
+   "radius": 42.0
+  },
+  {
+   "pos": [
+    2213.0,
+    1175.0
+   ],
+   "radius": 68.0
+  },
+  {
+   "pos": [
+    1277.0,
+    781.0
+   ],
+   "radius": 40.0
+  },
+  {
+   "pos": [
+    1502.0,
+    1180.0
+   ],
+   "radius": 46.0
+  },
+  {
+   "pos": [
+    569.0,
+    2068.0
+   ],
+   "radius": 49.0
+  },
+  {
+   "pos": [
+    856.0,
+    1524.0
+   ],
+   "radius": 73.0
+  }
+ ],
+ "art": [],
+ "scenery": [],
+ "views": [
+  {
+   "preview": [
+    4245.0,
+    449.0,
+    1163.0,
+    744.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    3805.0,
+    567.0,
+    841.0,
+    736.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    3294.0,
+    699.0,
+    992.0,
+    828.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    2617.0,
+    602.0,
+    1311.0,
+    678.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    1781.0,
+    655.0,
+    1296.0,
+    648.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    1033.0,
+    788.0,
+    1205.0,
+    752.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    917.0,
+    831.0,
+    676.0,
+    692.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    681.0,
+    1183.0,
+    968.0,
+    736.0
+   ],
+   "zones": []
+  }
+ ],
+ "plates": [
+  {
+   "file": "r6-01/lejos",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 2.380952,
+   "depth": 1.0
+  },
+  {
+   "file": "r6-01/cerca-00",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 1.333333,
+   "depth": 1.0
+  },
+  {
+   "file": "r6-01/cerca-01",
+   "pos": [
+    3097.333,
+    0.0
+   ],
+   "scale": 1.333333,
+   "depth": 1.0
+  }
+ ],
+ "target": {
+  "pos": [
+   851.0,
+   1749.0
+  ],
+  "radius": 50.0,
+  "floor": 2079.0,
+  "mode": "corriente"
+ },
+ "require": {
+  "strokes": 1,
+  "own": [
+   12
+  ]
+ }
+}

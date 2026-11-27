@@ -1,0 +1,148 @@
+{
+ "name": {
+  "es": "La ladera del alba",
+  "en": "The dawn slope"
+ },
+ "theme": "alba",
+ "composition": "tinta",
+ "segments": [
+  {
+   "kind": "tobogan",
+   "dir": 1,
+   "hard": 0.0,
+   "blots": 0,
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "kind": "tobogan",
+   "dir": 1,
+   "hard": 0.1,
+   "blots": 0,
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "kind": "cadena",
+   "dir": 1,
+   "hard": 0.15,
+   "blots": 0,
+   "hint": {
+    "es": "Suelta, vuelve a mantener y deja que el segundo trazo te lleve.",
+    "en": "Release, hold again and let the next stroke carry you."
+   }
+  },
+  {
+   "kind": "seco",
+   "dir": 1,
+   "hard": 0.2,
+   "blots": 0,
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  },
+  {
+   "kind": "salto",
+   "dir": 1,
+   "hard": 0.1,
+   "blots": 0,
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "kind": "cadena",
+   "dir": 1,
+   "hard": 0.25,
+   "blots": 1,
+   "hint": {
+    "es": "Suelta, vuelve a mantener y deja que el segundo trazo te lleve.",
+    "en": "Release, hold again and let the next stroke carry you."
+   }
+  },
+  {
+   "kind": "valle",
+   "dir": 1,
+   "hard": 0.25,
+   "blots": 0,
+   "hint": {
+    "es": "Recorre el valle y tensa donde la tinta engorda.",
+    "en": "Ride the valley and draw where the ink is thick."
+   }
+  },
+  {
+   "kind": "salto",
+   "dir": 1,
+   "hard": 0.25,
+   "blots": 1,
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  }
+ ],
+ "pool": [
+  {
+   "kind": "tobogan",
+   "blots": 0,
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "kind": "cadena",
+   "blots": 1,
+   "hint": {
+    "es": "Suelta, vuelve a mantener y deja que el segundo trazo te lleve.",
+    "en": "Release, hold again and let the next stroke carry you."
+   }
+  },
+  {
+   "kind": "seco",
+   "blots": 0,
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  },
+  {
+   "kind": "salto",
+   "blots": 1,
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "kind": "valle",
+   "blots": 0,
+   "hint": {
+    "es": "Recorre el valle y tensa donde la tinta engorda.",
+    "en": "Ride the valley and draw where the ink is thick."
+   }
+  },
+  {
+   "kind": "escalera",
+   "blots": 1,
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "kind": "disparo_tobogan",
+   "blots": 1,
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  }
+ ]
+}

@@ -27,7 +27,7 @@ static func solution(id: String) -> Array:
 ## Ejecuta el plan; si faltan decisiones y rng no es nulo, las genera.
 ## Devuelve {"win", "plan", "inputs", "touched", "both", "closest"}.
 static func play(sim: Sim, plan: Array, rng: RandomNumberGenerator = null, style := Style.ANY,
-		path: Array = []) -> Dictionary:
+		path: Array = [], limit := LIMIT, max_contacts := 1000) -> Dictionary:
 	sim.reset()
 	var used: Array = plan.duplicate()
 	var inputs: Array = []
@@ -37,7 +37,8 @@ static func play(sim: Sim, plan: Array, rng: RandomNumberGenerator = null, style
 	var held := false
 	var mouse := HOME
 	var flying := 0
-	while not sim.is_over() and sim.tick < LIMIT and inputs.size() < LIMIT + 5:
+	while not sim.is_over() and sim.moving < limit and inputs.size() < limit * 2 + 5 \
+			and sim.touched <= max_contacts:
 		match sim.state:
 			Sim.State.WAITING:
 				held = not held

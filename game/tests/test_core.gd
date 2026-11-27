@@ -38,7 +38,7 @@ func put(path: String, text: String) -> void:
 
 func content() -> void:
 	var order := Level.order()
-	check(order.size() >= 4, "hay %d páginas" % order.size())
+	check(order.size() == 8, "hay %d páginas" % order.size())
 	var without_ink := 0
 	var worst_load := 0.0
 	for id in order:
@@ -53,8 +53,11 @@ func content() -> void:
 		check(valid and level.hint.es != "" or id == "", "%s: válida y con indicación en dos idiomas" % id)
 		check(a.state == Sim.State.SUCCESS and a.segment == level.rests.size(), "%s: la solución completa la página" % id)
 		check(a.pos == b.pos and str(a.events) == str(b.events), "%s: determinista" % id)
-		check(valid and level.size.x > Sim.PAGE.size.x * 2.0 and level.rests.size() >= 3 and level.scenery.size() >= 10,
+		check(valid and level.size.x > Sim.PAGE.size.x * 2.0 and level.rests.size() >= 3
+			and (level.scenery.size() >= 10 or level.plates.size() >= 1),
 			"%s: recorrido grande, con descansos y paisaje" % id)
+		var plates: bool = valid and level.plates.all(func(p): return ResourceLoader.exists(LevelView.PLATES + p.file + ".png"))
+		check(plates, "%s: sus láminas existen" % id)
 		check(valid and crossing(level) == "", "%s: ninguna pincelada pisa a otra %s" % [id, crossing(level) if valid else ""])
 		var plain := replay(id, true)
 		if plain.state != Sim.State.SUCCESS:
@@ -84,7 +87,9 @@ func validation() -> void:
 		"target": [3, {"pos": [5000, 1], "radius": 20}, {"pos": [50, 50], "radius": 0}],
 		"hazards": [[1], "x"], "spawn": [["a", "b"], null, [1]], "mode": [7, "otro"], "name": ["x", {"es": "x"}],
 		"art": [[3], [{"color": "rosa"}]], "require": [3, {"strokes": "dos"}, {"both": 1}], "composition": [4],
-		"size": [[10, 10], "x"], "rests": [[3], [{"pos": [50, 50]}]], "scenery": [[{"type": "dragon"}], [4]]}
+		"size": [[10, 10], "x"], "rests": [[3], [{"pos": [50, 50]}]], "scenery": [[{"type": "dragon"}], [4]],
+		"verify": ["magia", 3], "plates": [[3], [{"file": "../x", "pos": [0, 0]}], [{"file": "a", "pos": [0, 0], "depth": 0.1}]],
+		"views": [[3], [{"zones": 2}], [{"zones": [{"area": [0, 0, -1, 5]}]}], [{"zones": []}, {"zones": []}]]}
 	var rejected := 0
 	var total := 0
 	for key in cases:
@@ -123,12 +128,12 @@ func physics() -> void:
 					previous = sim.pos
 					speed = sim.vel.length()
 	check(worst <= 14.0, "contacto sin saltos (peor exceso por paso: %.1f px)" % worst)
-	var arc := make("p1-02", Sim.Mode.ARC)
+	var arc := make("r2-01", Sim.Mode.ARC)
 	catch(arc)
 	check(arc.state == Sim.State.ANCHORED, "arco: al tocar queda anclada")
 	arc.step(false, M + Vector2(10, 0))
 	check(arc.state == Sim.State.FLYING and arc.vel == Vector2.ZERO, "arco: la zona muerta cancela")
-	var both := make("p1-03", Sim.Mode.BOTH)
+	var both := make("r2-01", Sim.Mode.BOTH)
 	catch(both)
 	check(both.state == Sim.State.RIDING, "combinado: recorre si no se arrastra")
 	both.step(true, M + Vector2(80, 0))
@@ -200,9 +205,12 @@ func framing(id: String) -> void:
 	var hidden := 0.0
 	var fastest := 0.0
 	var steps := 0
+	rig.zones = level.views[0].zones if not level.views.is_empty() else []
 	for input in Planner.solution(id):
 		var segment := sim.segment
 		sim.step(input[0], Vector2(input[1], input[2]))
+		if sim.segment < level.views.size():
+			rig.zones = level.views[sim.segment].zones
 		if sim.segment != segment:
 			rests.append(sim.pos)
 		var before := rig.center
@@ -219,7 +227,15 @@ func framing(id: String) -> void:
 		var s := make(id)
 		s.start_segment(k)
 		rig.snap(s.pos, s.target)
-		shown = shown and rig.visible_rect().grow(-20.0).has_point(s.target)
+		rig.zones = level.views[k].zones if k < level.views.size() else []
+		rig.snap(s.pos, s.target)
+		var seen := rig.visible_rect().grow(-20.0).has_point(s.target)
+		if k < level.views.size():
+			var preview := rig.framing(level.views[k].preview)
+			var half: Vector2 = CameraRig.VIEW * 0.5 / preview[1]
+			seen = seen or Rect2(preview[0] - half, half * 2.0).grow(-20.0).has_point(s.target)
+		shown = shown and seen
+		# Desde el descanso se ve la meta, o la vista previa del tramo la enseña.
 		var upward: bool = s.target.y + s.target_radius + Sim.RADIUS < s.spawn.y
 		if upward:
 			print("      tramo %d: la meta está más alta que la salida (Corriente sola no puede, por energía)" % (k + 1))
@@ -228,7 +244,7 @@ func framing(id: String) -> void:
 func journey() -> void:
 	for page in Level.order():
 		framing(page)
-	var id := "c2-01"
+	var id := "r7-01"
 	var level := Level.load_level(id)
 	var fixed := CameraRig.new()
 	fixed.setup(Sim.PAGE.size)
@@ -255,19 +271,19 @@ func journey() -> void:
 	resumed.start_segment(1)
 	check(resumed.pos == s.pos and resumed.target == s.target, "descanso: empezar desde un guardado es equivalente")
 
-	var knot := make(id)
-	knot.start_segment(3)
-	var tome := -1
-	for i in knot.strokes.size():
-		if knot.strokes[i].tome and tome < 0:
-			tome = i
+	# La regla del remate se prueba en una sala propia: no depende de cómo salga un nivel.
+	var curve := [Vector2(200, 300), Vector2(333, 400), Vector2(466, 500), Vector2(600, 600)]
+	var knot := Sim.new()
+	knot.setup(Sim.Mode.BOTH, {"strokes": [{"ctrl": curve, "w": [24.0, 24.0, 24.0], "dry": [], "tome": true}],
+		"spawn": Vector2(300, 320), "target": Vector2(2000, 100), "target_radius": 20.0, "hazards": [],
+		"size": Vector2(2560, 1600)})
 	knot.step(false, M)
 	knot.step(true, M)
 	for i in 900:
 		knot.step(true, M)
 		if knot.is_over():
 			break
-	check(knot.state == Sim.State.RIDING and knot.stroke_id == tome and knot.s == knot.strokes[tome].total and knot.speed == 0.0, "remate: el nudo detiene la gota mientras se mantiene")
+	check(knot.state == Sim.State.RIDING and knot.stroke_id == 0 and knot.s == knot.strokes[0].total and knot.speed == 0.0, "remate: el nudo detiene la gota mientras se mantiene")
 	knot.step(true, M + Vector2(0, 90))
 	check(knot.state == Sim.State.ANCHORED and knot.positioned == 1, "remate: desde el nudo se puede tensar, y cuenta como combinar")
 
@@ -280,8 +296,87 @@ func journey() -> void:
 	check(loaded.unlocked(PackedStringArray(["a", "b", "c"]), 2, PackedStringArray(["c"])), "la primera página de un capítulo está abierta")
 	Storage.remove(TMP)
 
+func segment_modes() -> void:
+	var line := {"ctrl": [Vector2(100, 400), Vector2(200, 400), Vector2(300, 400), Vector2(400, 400)], "w": [20.0, 20.0, 20.0], "dry": []}
+	var room := {"strokes": [line], "spawn": Vector2(200, 300), "target": Vector2(900, 100), "target_radius": 20.0, "hazards": [],
+		"size": Vector2(1280, 800), "rests": [{"pos": Vector2(200, 300), "radius": 20.0, "floor": 800.0, "mode": Sim.Mode.FLOW}]}
+	var sim := Sim.new()
+	sim.setup(Sim.Mode.BOTH, room)
+	check(sim.mode == Sim.Mode.FLOW, "un tramo puede fijar su modo")
+	sim.start_segment(1)
+	check(sim.mode == Sim.Mode.BOTH, "sin modo propio, manda el de la página")
+
+## Reglas del rediseño: tiempo de apuntado, manchas, búsqueda guiada y encuadres.
+func redesign() -> void:
+	var line := func(a: Vector2, b: Vector2, tome := false) -> Dictionary:
+		return {"ctrl": [a, a.lerp(b, 0.33), a.lerp(b, 0.66), b], "w": [24.0, 24.0, 24.0], "dry": [], "tome": tome}
+	var room := {"strokes": [line.call(Vector2(200, 500), Vector2(600, 500))], "spawn": Vector2(400, 420),
+		"target": Vector2(2000, 100), "target_radius": 20.0, "hazards": [], "size": Vector2(2560, 1600)}
+	var sim := Sim.new()
+	sim.setup(Sim.Mode.BOTH, room)
+	sim.step(false, M)
+	sim.step(true, M)
+	for i in Sim.MAX_TICKS + 600:
+		sim.step(true, M + Vector2(0, 100))
+	check(sim.state == Sim.State.ANCHORED and sim.tick > Sim.MAX_TICKS, "apuntar no tiene límite de tiempo")
+	check(sim.moving < 200, "el tiempo apuntando no cuenta como ejecución")
+	sim.step(false, M + Vector2(0, 100))
+	for i in 600:
+		sim.step(false, M)
+		if sim.is_over():
+			break
+	check(sim.is_over() and sim.cause != "tiempo", "tras apuntar mucho, el disparo vuela con normalidad")
+	var knot: Dictionary = room.duplicate()
+	knot.strokes = [line.call(Vector2(200, 300), Vector2(600, 600), true)]
+	knot.spawn = Vector2(300, 320)
+	sim.setup(Sim.Mode.BOTH, knot)
+	sim.step(false, M)
+	for i in Sim.MAX_TICKS + 900:
+		sim.step(true, M)
+		if sim.is_over():
+			break
+	check(sim.state == Sim.State.RIDING and sim.is_resting(), "esperar en un remate tampoco cuenta")
+	var loop: Dictionary = room.duplicate()
+	loop.strokes = [{"ctrl": [Vector2(200, 300), Vector2(300, 700), Vector2(500, 700), Vector2(600, 300)], "w": [10.0, 10.0, 10.0], "dry": [[0.0, 1.0]]}]
+	loop.spawn = Vector2(260, 330)
+	sim.setup(Sim.Mode.FLOW, loop)
+	sim.moving = 0
+	sim.step(false, M)
+	sim.step(true, M)
+	sim.moving = Sim.MAX_TICKS - 5
+	for i in 20:
+		sim.step(true, M)
+	check(sim.state == Sim.State.FAILED and sim.cause == "tiempo", "recorrer sin fin sigue teniendo límite")
+	var blot: Dictionary = room.duplicate()
+	blot.hazards = [[Vector2(400, 460), 20.0]]
+	sim.setup(Sim.Mode.BOTH, blot)
+	sim.step(false, M)
+	for i in 200:
+		sim.step(true, M)
+		if sim.is_over():
+			break
+	check(sim.cause == "peligro" and sim.pos.distance_to(Vector2(400, 460)) <= 20.0 + Sim.RADIUS, "una mancha detiene la gota al tocar su borde")
+	var level := Level.load_level("r2-01")
+	var found := Search.run(level, 0, {"plays": 3000, "seed": 4, "want": 1})
+	check(not found.wins.is_empty(), "la búsqueda guiada resuelve un tramo de varias decisiones")
+	if not found.wins.is_empty():
+		var again := Search.make(level, 0)
+		var r := Planner.play(again, found.wins[0].plan, null, Planner.Style.ANY, [], Search.LIMIT)
+		check(r.win, "lo que encuentra se repite igual")
+	var rig := CameraRig.new()
+	rig.setup(level.size)
+	rig.zones = level.views[4].zones
+	var low: Vector2 = level.rests[3].pos
+	var calm := rig.desired(low, Vector2.ZERO, level.rests[4].pos)
+	var aiming := rig.desired(low, Vector2.ZERO, level.rests[4].pos, Vector2(0, 150))
+	check(calm == aiming, "cámara: en un encuadre compuesto, tensar no mueve la vista")
+	var bottom: Vector2 = rig.desired(Vector2(2800, 2500), Vector2.ZERO, level.rests[4].pos)[0]
+	var higher: Vector2 = rig.desired(Vector2(2900, 1850), Vector2.ZERO, level.rests[4].pos)[0]
+	check(higher.y < bottom.y - 200.0, "cámara: en la chimenea acompaña la subida")
+
 func presentation() -> void:
-	for id in ["p1-01", "c2-01", "p1-02"]:
+	# «tinta» solo dibuja la línea y los apoyos; los demás estilos añaden adornos.
+	for id in ["r1-01", "r3-01", "r4-01", "r6-01"]:
 		var level := Level.load_level(id)
 		var path: Array = []
 		replay(id, false, path)
@@ -292,7 +387,7 @@ func presentation() -> void:
 		var follows := true
 		for p in a[0].points:
 			follows = follows and work.path.has(p)
-		check(a.size() > 5 and str(a) == str(b) and follows, "%s: la composición '%s' sigue la trayectoria y es estable" % [id, level.composition])
+		check(a.size() > (0 if level.composition == "tinta" else 5) and str(a) == str(b) and follows, "%s: la composición '%s' sigue la trayectoria y es estable" % [id, level.composition])
 	var complete := true
 	for key in Texts.all():
 		for language in Texts.LANGUAGES:
@@ -311,10 +406,15 @@ func presentation() -> void:
 		if code > 31 and not Ui.BODY.has_char(code) and not missing.contains(written[k]):
 			missing += written[k]
 	check(missing == "", "la fuente cubre todos los textos %s" % missing)
-	var brush := true
-	for k in "Ink Grap".length():
-		brush = brush and Ui.BRUSH.has_char("Ink Grap".unicode_at(k))
-	check(brush, "la fuente de pincel cubre el nombre del juego")
+	var painted := true
+	for page in Level.order():
+		for item in Level.load_level(page).scenery:
+			if not item.type in ["niebla", "sello"]:
+				var art := Scenery.art_name(item)
+				painted = painted and Scenery.index().has(art) and ResourceLoader.exists(Scenery.ART + art + ".png")
+	for art in Scenery.index():
+		painted = painted and ResourceLoader.exists(Scenery.ART + art + ".png")
+	check(painted, "cada elemento del paisaje tiene su ilustración")
 
 func _init() -> void:
 	content()
@@ -324,5 +424,7 @@ func _init() -> void:
 	input()
 	presentation()
 	journey()
+	redesign()
+	segment_modes()
 	print("fallos: ", failures)
 	quit(1 if failures > 0 else 0)

@@ -162,30 +162,89 @@
   }
  },
  "paginas": {
-  "c2-01": [
-   "cumbre",
+  "r1-01": [
    "pinos",
-   "rio",
-   "bambu",
-   "pabellon"
-  ],
-  "p1-01": [
+   "pinos",
    "estudio",
-   "pinos",
+   "estudio",
    "rio",
-   "cumbre"
+   "rio",
+   "pinos",
+   "pinos"
   ],
-  "p1-02": [
+  "r2-01": [
+   "rio",
+   "pinos",
    "cumbre",
    "pinos",
-   "bambu",
-   "pabellon"
-  ],
-  "p1-03": [
    "rio",
-   "bambu",
+   "estudio",
    "pabellon",
    "cumbre"
+  ],
+  "r3-01": [
+   "rio",
+   "rio",
+   "cumbre",
+   "cumbre",
+   "rio",
+   "rio",
+   "bambu",
+   "bambu"
+  ],
+  "r4-01": [
+   "bambu",
+   "bambu",
+   "pinos",
+   "pinos",
+   "bambu",
+   "bambu",
+   "rio",
+   "rio"
+  ],
+  "r5-01": [
+   "pabellon",
+   "pabellon",
+   "pabellon",
+   "rio",
+   "rio",
+   "pinos",
+   "pinos",
+   "pabellon",
+   "pabellon"
+  ],
+  "r6-01": [
+   "estudio",
+   "estudio",
+   "pabellon",
+   "pabellon",
+   "rio",
+   "rio",
+   "estudio",
+   "estudio"
+  ],
+  "r7-01": [
+   "pabellon",
+   "pabellon",
+   "pabellon",
+   "cumbre",
+   "cumbre",
+   "estudio",
+   "estudio",
+   "cumbre",
+   "cumbre"
+  ],
+  "r8-01": [
+   "rio",
+   "rio",
+   "pinos",
+   "pinos",
+   "bambu",
+   "bambu",
+   "cumbre",
+   "cumbre",
+   "pabellon",
+   "pabellon"
   ]
  }
 }

@@ -14,8 +14,7 @@ var order := PackedStringArray()
 var openers := PackedStringArray()
 var index := 0
 
-var _backdrop := LevelView.new()
-var _backdrop_sim := Sim.new()
+var _backdrop := Node2D.new()
 var _layer := CanvasLayer.new()
 var _root := Control.new()
 var _hud: Label
@@ -29,6 +28,7 @@ func _ready() -> void:
 	save = SaveGame.new(save_path)
 	order = Level.order()
 	openers = Level.openers()
+	_build_backdrop()
 	add_child(_backdrop)
 	audio = AudioDirector.new()
 	add_child(audio)
@@ -44,6 +44,10 @@ func _ready() -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_root)
 	show_screen("title")
+	# ./jugar.sh -- --pagina=ID abre una página directamente, para probarla.
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--pagina="):
+			play(order.find(a.get_slice("=", 1)))
 
 ## Cierra dando un instante a la mezcla para soltar lo que suena.
 func quit() -> void:
@@ -83,7 +87,6 @@ func show_screen(name: String) -> void:
 	game.set_paused(name != "playing" and name != "result")
 	_backdrop.visible = not in_page
 	if not in_page:
-		_show_backdrop()
 		audio.stop_stingers()
 		audio.music("menu")
 		audio.ambience("estudio")
@@ -130,41 +133,62 @@ func _first_button(node: Node) -> Button:
 			return found
 	return null
 
-## Fondo de los menús: la última página pintada, o la primera.
-func _show_backdrop() -> void:
-	if _backdrop.sim != null or order.is_empty():
-		return
-	var level := Level.load_level(order[0])
-	if level.has("errors"):
-		return
-	_backdrop.reduce_effects = true
-	_backdrop_sim.setup(level.mode, level)
-	_backdrop_sim.goals = []
-	_backdrop_sim.target = Vector2(-900, -900)
-	_backdrop_sim.spawn = Vector2(-900, -900)
-	_backdrop_sim.reset()
-	level.strokes = []
-	_backdrop_sim.strokes.clear()
-	_backdrop_sim.hazards = []
-	_backdrop.setup(_backdrop_sim, level)
-	if _backdrop.journey:
-		_backdrop.still(level.size * Vector2(0.3, 0.55), 0.6)
+## Fondo de los menús: la portada pintada sobre el papel.
+func _build_backdrop() -> void:
+	var paper := ColorRect.new()
+	paper.size = Sim.PAGE.size
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://view/shaders/paper.gdshader")
+	material.set_shader_parameter("size", Sim.PAGE.size)
+	paper.material = material
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_backdrop.add_child(paper)
+	var cover := Sprite2D.new()
+	cover.texture = preload("res://arte/portada.png")
+	cover.centered = false
+	_backdrop.add_child(cover)
 
+## El título y el menú ocupan el vacío que la portada les reserva a la izquierda.
 func _title() -> void:
 	var started := order.size() > 0 and save.completed(order[0])
-	var items := [Ui.title("Ink Grap", 132), Ui.label(Texts.t("title.tagline"), 22),
-		Ui.button(Texts.t("title.continue" if started else "title.begin"), func(): play(current_index()), "Play"),
-		Ui.button(Texts.t("title.pages"), show_screen.bind("pages"), "Pages"),
-		Ui.button(Texts.t("title.options"), func(): _open_options("title"), "Options"),
-		Ui.button(Texts.t("title.credits"), show_screen.bind("credits"), "Credits"),
-		Ui.button(Texts.t("title.quit"), quit, "Quit")]
-	_add(Ui.column(items, "", false))
+	var name_art := TextureRect.new()
+	name_art.name = "Title"
+	name_art.texture = preload("res://arte/titulo.png")
+	name_art.position = Vector2(40, 36)
+	name_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tagline := Ui.label(Texts.t("title.tagline"), 24)
+	tagline.position = Vector2(70, 312)
+	tagline.size = Vector2(460, 34)
+	Ui.halo(tagline)
+	var items := [Ui.brush_button(Texts.t("title.continue" if started else "title.begin"), func(): play(current_index()), "Play"),
+		Ui.brush_button(Texts.t("title.pages"), show_screen.bind("pages"), "Pages"),
+		Ui.brush_button(Texts.t("title.options"), func(): _open_options("title"), "Options"),
+		Ui.brush_button(Texts.t("title.credits"), show_screen.bind("credits"), "Credits"),
+		Ui.brush_button(Texts.t("title.quit"), quit, "Quit")]
+	var menu := VBoxContainer.new()
+	menu.position = Vector2(130, 372)
+	menu.add_theme_constant_override("separation", 6)
+	for item in items:
+		menu.add_child(item)
+	var screen_root := Control.new()
+	screen_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for part in [name_art, tagline, menu]:
+		screen_root.add_child(part)
+	_add(screen_root)
 
 func _pages() -> void:
 	var items: Array = [Ui.label(Texts.t("pages.title"), 34)]
 	var n := 0
+	# Los capítulos van de dos en dos para que los ocho recorridos quepan sin desplazar.
+	var chapters := GridContainer.new()
+	chapters.columns = 2
+	chapters.add_theme_constant_override("h_separation", 40)
+	chapters.add_theme_constant_override("v_separation", 14)
+	chapters.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	items.append(chapters)
 	for chapter in Level.chapters():
-		items.append(Ui.label(Texts.pick(chapter.get("name", {})), 22))
+		var block := VBoxContainer.new()
+		block.add_child(Ui.label(Texts.pick(chapter.get("name", {})), 22))
 		var grid := GridContainer.new()
 		grid.columns = 2
 		grid.add_theme_constant_override("h_separation", 12)
@@ -176,19 +200,18 @@ func _pages() -> void:
 			card.locked = not save.unlocked(order, n, openers)
 			card.disabled = card.locked
 			var level := Level.load_level(id)
-			if not level.has("errors") and level.size.x > Sim.PAGE.size.x:
-				card.widen()
 			var caption := "%d" % (n + 1)
 			if not card.locked and not level.has("errors"):
 				card.level = level
 				card.work = SaveGame.unpack(save.entry(id).work)
-				caption = "%d · %s  (%s: %d)" % [n + 1, Texts.pick(level.name), Texts.t("hud.attempts"), save.entry(id).attempts]
+				caption = "%d · %s\n%s: %d" % [n + 1, Texts.pick(level.name), Texts.t("hud.attempts"), save.entry(id).attempts]
 			card.pressed.connect(play.bind(n))
 			cell.add_child(card)
-			cell.add_child(Ui.label(caption, 14))
+			cell.add_child(Ui.label(caption, 13))
 			grid.add_child(cell)
 			n += 1
-		items.append(grid)
+		block.add_child(grid)
+		chapters.add_child(block)
 	items.append(Ui.button(Texts.t("back"), show_screen.bind("title"), "Back"))
 	_add(Ui.column(items))
 
@@ -216,7 +239,10 @@ func _paused() -> void:
 		Ui.button(Texts.t("title.options"), func(): _open_options("paused"), "Options"),
 		Ui.button(Texts.t("title.pages"), func():
 			game.abandon()
-			show_screen("pages"), "Pages")]))
+			show_screen("pages"), "Pages"),
+		Ui.button(Texts.t("pause.menu"), func():
+			game.abandon()
+			show_screen("title"), "MainMenu")]))
 
 func resume() -> void:
 	# Reanudar a media maniobra provocaría una suelta involuntaria.
@@ -323,7 +349,6 @@ func close_options() -> void:
 		play(index)
 		show_screen("paused")
 	else:
-		_backdrop.sim = null
 		show_screen("title")
 
 func _start_rebind(action: String) -> void:
@@ -342,7 +367,7 @@ func _licence() -> Control:
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(720, 260)
 	var all := ""
-	for file in ["OFL-MaShanZheng.txt", "OFL-ShipporiMincho.txt"]:
+	for file in ["OFL-ShipporiMincho.txt"]:
 		all += FileAccess.get_file_as_string("res://fuentes/" + file) + "\n\n"
 	var text := Ui.label(all + Engine.get_license_text(), 12)
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -396,6 +421,11 @@ func _process(_delta: float) -> void:
 			part = "    %s %d/%d" % [Texts.t("hud.segment"), game.sim.segment + 1, game.level.rests.size() + 1]
 		_hud.text = "%s%s    %s: %d" % [Texts.pick(game.level.name), part, Texts.t("hud.attempts"),
 			save.entry(order[index]).attempts]
+		if game.view.journey:
+			_hud.text += "    ·    " + Texts.t("hud.zoom")
 		_hint.text = "" if game.view.in_intro() or game.sim.state == Sim.State.SUCCESS else Texts.pick(game.hint())
+		# Si el sello queda arriba, la indicación se aparta.
+		var seal: Vector2 = game.view.transform * game.sim.target
+		_hint.modulate.a = 0.25 if seal.y < 100.0 and absf(seal.x - 640.0) < 420.0 else 1.0
 		if game.view.in_intro():
 			_hud.text = "%s    ·    %s" % [Texts.pick(game.level.name), Texts.t("hud.skip")]

@@ -113,6 +113,15 @@ func _rested() -> void:
 	input.reset()
 	save.checkpoint(id, sim.segment, view.progress_work())
 
+## El zoom solo cambia lo que se ve: el tirón se sigue midiendo en píxeles de pantalla.
+func _unhandled_input(event: InputEvent) -> void:
+	if paused or id == "":
+		return
+	for pair in [["zoom_out", -1], ["zoom_in", 1]]:
+		if event.is_action_pressed(pair[0]):
+			view.camera.zoom_by(pair[1])
+			get_viewport().set_input_as_handled()
+
 func _physics_process(delta: float) -> void:
 	if paused or id == "":
 		return

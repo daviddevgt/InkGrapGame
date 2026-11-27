@@ -1,0 +1,224 @@
+{
+ "name": {
+  "es": "La montaña interior",
+  "en": "The inner mountain"
+ },
+ "theme": "montana",
+ "composition": "tinta",
+ "segments": [
+  {
+   "kind": "valle",
+   "dir": 1,
+   "hard": 0.55,
+   "blots": 1,
+   "hint": {
+    "es": "Recorre el valle y tensa donde la tinta engorda.",
+    "en": "Ride the valley and draw where the ink is thick."
+   }
+  },
+  {
+   "kind": "impulso",
+   "dir": 1,
+   "hard": 0.6,
+   "blots": 1,
+   "hint": {
+    "es": "Suelta hacia el segundo trazo y tensa desde él.",
+    "en": "Release toward the second stroke, then draw from it."
+   }
+  },
+  {
+   "kind": "fuerza",
+   "dir": 1,
+   "hard": 0.6,
+   "blots": 3,
+   "hint": {
+    "es": "Entre las manchas, la fuerza importa tanto como el ángulo.",
+    "en": "Between the blots, strength matters as much as angle."
+   }
+  },
+  {
+   "kind": "chimenea",
+   "dir": 1,
+   "hard": 0.65,
+   "blots": 0,
+   "hint": {
+    "es": "De pared a pared: cada tiro gana altura.",
+    "en": "Wall to wall: every shot gains height."
+   }
+  },
+  {
+   "kind": "remate",
+   "dir": 1,
+   "hard": 0.65,
+   "blots": 2,
+   "hint": {
+    "es": "El nudo te detiene. Tensa desde él sin prisa.",
+    "en": "The knot holds you. Draw from it without hurry."
+   }
+  },
+  {
+   "kind": "triple",
+   "dir": -1,
+   "hard": 0.7,
+   "blots": 1,
+   "hint": {
+    "es": "Tres repisas, tres tiros: mira dónde caes antes de tensar.",
+    "en": "Three ledges, three shots: see where you land."
+   }
+  },
+  {
+   "kind": "seco",
+   "dir": 1,
+   "hard": 0.7,
+   "blots": 2,
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  },
+  {
+   "kind": "cascada",
+   "dir": 1,
+   "hard": 0.7,
+   "blots": 2,
+   "hint": {
+    "es": "Tres trazos seguidos: suelta a tiempo en cada uno.",
+    "en": "Three strokes in a row: release in time on each."
+   }
+  },
+  {
+   "kind": "vuelta",
+   "dir": 1,
+   "hard": 0.75,
+   "blots": 1,
+   "hint": {
+    "es": "Baja soltando y dispara hacia atrás.",
+    "en": "Glide down, release, then shoot back."
+   }
+  },
+  {
+   "kind": "alero",
+   "dir": 1,
+   "hard": 0.75,
+   "blots": 2,
+   "hint": {
+    "es": "Mantén al volar hacia el alero: también se agarra por debajo.",
+    "en": "Keep holding toward the eave: its underside holds too."
+   }
+  }
+ ],
+ "pool": [
+  {
+   "kind": "valle",
+   "blots": 1,
+   "hint": {
+    "es": "Recorre el valle y tensa donde la tinta engorda.",
+    "en": "Ride the valley and draw where the ink is thick."
+   }
+  },
+  {
+   "kind": "impulso",
+   "blots": 1,
+   "hint": {
+    "es": "Suelta hacia el segundo trazo y tensa desde él.",
+    "en": "Release toward the second stroke, then draw from it."
+   }
+  },
+  {
+   "kind": "fuerza",
+   "blots": 3,
+   "hint": {
+    "es": "Entre las manchas, la fuerza importa tanto como el ángulo.",
+    "en": "Between the blots, strength matters as much as angle."
+   }
+  },
+  {
+   "kind": "chimenea",
+   "blots": 0,
+   "hint": {
+    "es": "De pared a pared: cada tiro gana altura.",
+    "en": "Wall to wall: every shot gains height."
+   }
+  },
+  {
+   "kind": "remate",
+   "blots": 2,
+   "hint": {
+    "es": "El nudo te detiene. Tensa desde él sin prisa.",
+    "en": "The knot holds you. Draw from it without hurry."
+   }
+  },
+  {
+   "kind": "triple",
+   "blots": 1,
+   "hint": {
+    "es": "Tres repisas, tres tiros: mira dónde caes antes de tensar.",
+    "en": "Three ledges, three shots: see where you land."
+   }
+  },
+  {
+   "kind": "seco",
+   "blots": 2,
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  },
+  {
+   "kind": "cascada",
+   "blots": 2,
+   "hint": {
+    "es": "Tres trazos seguidos: suelta a tiempo en cada uno.",
+    "en": "Three strokes in a row: release in time on each."
+   }
+  },
+  {
+   "kind": "vuelta",
+   "blots": 1,
+   "hint": {
+    "es": "Baja soltando y dispara hacia atrás.",
+    "en": "Glide down, release, then shoot back."
+   }
+  },
+  {
+   "kind": "alero",
+   "blots": 2,
+   "hint": {
+    "es": "Mantén al volar hacia el alero: también se agarra por debajo.",
+    "en": "Keep holding toward the eave: its underside holds too."
+   }
+  },
+  {
+   "kind": "salto",
+   "blots": 1,
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "kind": "escalera",
+   "blots": 1,
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "kind": "tobogan",
+   "blots": 1,
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "kind": "disparo_tobogan",
+   "blots": 1,
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  }
+ ]
+}

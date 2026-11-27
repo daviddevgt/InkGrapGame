@@ -41,6 +41,14 @@ func mouse_button(pressed: bool) -> void:
 	e.position = Vector2(640, 400)
 	send(e)
 
+func wheel(button: int) -> void:
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = button
+		e.pressed = pressed
+		e.position = Vector2(640, 400)
+		send(e)
+
 func pad(button: int, pressed: bool) -> void:
 	var e := InputEventJoypadButton.new()
 	e.button_index = button
@@ -108,6 +116,43 @@ func journey_checkpoint(game) -> void:
 	check(game.sim.segment == 0 and main.save.entry(main.order[0]).segment == 0, "empezar la página de nuevo vuelve al principio")
 	game.view.skip_intro()
 
+## Tras un descanso, el recorrido enseña el reto siguiente; pulsar solo lo salta.
+func preview_check(game) -> void:
+	var page: int = main.order.find("r2-01")
+	# En este punto sigue cerrada: se abre solo mientras dura la comprobación.
+	var entry: Dictionary = main.save.entry("r2-01")
+	var was: bool = entry.completed
+	entry.completed = true
+	check(main.play(page, false), "la página de la vista previa se abre")
+	await frames(5)
+	game.view.skip_intro()
+	game.restart()
+	var data = JSON.parse_string(FileAccess.get_file_as_string("res://tests/solutions/r2-01.json"))
+	var queue: Array = data.segments[0].duplicate()
+	game.input_provider = func(_s):
+		if queue.is_empty():
+			return [false, Vector2.ZERO]
+		var v: Array = queue.pop_front()
+		return [v[0], Vector2(v[1], v[2])]
+	var guard := 0
+	while game.sim.segment == 0 and guard < 3000:
+		await physics_frame
+		guard += 1
+	game.input_provider = Callable()
+	check(game.sim.segment == 1 and game.view.in_intro(), "tras un descanso se enseña el tramo siguiente")
+	mouse_button(true)
+	await frames(6)
+	check(not game.view.in_intro() and game.sim.state == Sim.State.WAITING, "una pulsación salta la vista previa sin jugar")
+	mouse_button(false)
+	await frames(2)
+	mouse_button(true)
+	await frames(3)
+	check(game.sim.state != Sim.State.WAITING, "la pulsación siguiente ya empieza el intento")
+	mouse_button(false)
+	entry.completed = was
+	mouse_button(false)
+	main.save.checkpoint("r2-01", 0, {})
+
 func _run() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
@@ -149,18 +194,42 @@ func _run() -> void:
 	await shot("02-pausa")
 	await key(KEY_ESCAPE)
 	check(main.screen == "playing" and game.sim.state == Sim.State.WAITING, "al seguir, el intento empieza de nuevo")
+	await frames(60)
+	var framed: float = game.view.camera.zoom
+	for i in 3:
+		wheel(MOUSE_BUTTON_WHEEL_DOWN)
+		await frames(2)
+	await frames(90)
+	check(game.view.camera.zoom < framed - 0.05 and game.sim.state == Sim.State.WAITING, "la rueda aleja la cámara sin empezar el intento")
+	await shot("02-zoom")
+	for i in 8:
+		wheel(MOUSE_BUTTON_WHEEL_UP)
+		await frames(2)
+	check(game.view.camera.user_zoom == 1.0, "la rueda vuelve al encuadre automático y no pasa de él")
+	await key(KEY_MINUS)
+	check(game.view.camera.user_zoom < 1.0, "la tecla - también aleja")
+	await key(KEY_PLUS)
+	await key(KEY_ESCAPE)
+	var pause_menu := main.find_child("MainMenu", true, false) as Button
+	check(pause_menu.get_global_rect().end.y <= 800.0, "la pausa cabe en la pantalla")
+	await press("MainMenu")
+	check(main.screen == "title" and not game.visible, "desde la pausa se sale al menú principal")
+	await press("Play")
+	game.view.skip_intro()
+	await frames(3)
 	main.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	await frames(2)
 	check(main.screen == "paused", "perder el foco pausa")
 	await press("Pages")
-	check(main.screen == "pages" and not main.find_child("Page3", true, false).disabled and main.find_child("Page1", true, false).disabled, "abre cada capítulo por su primera página y cierra el resto")
-	check(not main.play(2), "no se puede abrir una página cerrada")
+	check(main.screen == "pages" and not main.find_child("Page2", true, false).disabled and main.find_child("Page1", true, false).disabled, "abre cada capítulo por su primera página y cierra el resto")
+	check(not main.play(1), "no se puede abrir una página cerrada")
 	var pages_back := main.find_child("Back", true, false) as Button
 	check(pages_back.get_global_rect().position.y >= 0.0 and pages_back.get_global_rect().end.y <= 800.0, "la selección de páginas cabe en la pantalla")
-	await press("Page3")
+	await press("Page2")
 
 	# Descanso guardado: se juega un tramo, se sale y se continúa.
 	await journey_checkpoint(game)
+	await preview_check(game)
 	var total: int = main.order.size()
 	for i in total:
 		var id: String = main.order[i]

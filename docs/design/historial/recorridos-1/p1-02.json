@@ -196,104 +196,156 @@
   {
    "type": "montana",
    "pos": [
-    -20,
-    487
+    -30,
+    670
    ],
-   "w": 1500,
-   "h": 597,
+   "w": 1320,
+   "h": 516,
    "color": "azurita",
-   "alpha": 0.13,
-   "seed": 11,
-   "flip": false
-  },
-  {
-   "type": "niebla",
-   "pos": [
-    -70,
-    470
-   ],
-   "w": 1700,
-   "h": 400,
-   "color": "tinta",
-   "alpha": 0.7,
+   "alpha": 0.095,
    "seed": 1,
    "flip": false
   },
   {
    "type": "montana",
    "pos": [
-    460,
-    715
+    573,
+    760
    ],
-   "w": 1700,
-   "h": 544,
-   "color": "azurita",
-   "alpha": 0.13,
-   "seed": 18,
+   "w": 634,
+   "h": 540,
+   "color": "tinta",
+   "alpha": 0.14,
+   "seed": 2,
    "flip": true
   },
   {
-   "type": "niebla",
-   "pos": [
-    410,
-    620
-   ],
-   "w": 1900,
-   "h": 400,
-   "color": "tinta",
-   "alpha": 0.7,
-   "seed": 1,
-   "flip": false
-  },
-  {
    "type": "montana",
    "pos": [
-    1140,
-    908
+    450,
+    820
    ],
-   "w": 1640,
-   "h": 583,
+   "w": 1520,
+   "h": 446,
    "color": "azurita",
-   "alpha": 0.13,
-   "seed": 25,
-   "flip": false
-  },
-  {
-   "type": "niebla",
-   "pos": [
-    1090,
-    780
-   ],
-   "w": 1840,
-   "h": 400,
-   "color": "tinta",
-   "alpha": 0.7,
-   "seed": 1,
-   "flip": false
-  },
-  {
-   "type": "montana",
-   "pos": [
-    1760,
-    1109
-   ],
-   "w": 1660,
-   "h": 752,
-   "color": "azurita",
-   "alpha": 0.13,
-   "seed": 32,
+   "alpha": 0.095,
+   "seed": 3,
    "flip": true
   },
   {
+   "type": "montana",
+   "pos": [
+    1137,
+    910
+   ],
+   "w": 766,
+   "h": 320,
+   "color": "malaquita",
+   "alpha": 0.14,
+   "seed": 4,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    1130,
+    980
+   ],
+   "w": 1460,
+   "h": 477,
+   "color": "azurita",
+   "alpha": 0.095,
+   "seed": 5,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    1792,
+    1070
+   ],
+   "w": 726,
+   "h": 320,
+   "color": "malaquita",
+   "alpha": 0.14,
+   "seed": 6,
+   "flip": true
+  },
+  {
+   "type": "montana",
+   "pos": [
+    1750,
+    1220
+   ],
+   "w": 1480,
+   "h": 428,
+   "color": "azurita",
+   "alpha": 0.095,
+   "seed": 7,
+   "flip": true
+  },
+  {
+   "type": "montana",
+   "pos": [
+    2420,
+    1310
+   ],
+   "w": 739,
+   "h": 320,
+   "color": "ocre",
+   "alpha": 0.14,
+   "seed": 8,
+   "flip": false
+  },
+  {
    "type": "niebla",
    "pos": [
-    1710,
-    1020
+    -130,
+    530
    ],
-   "w": 1860,
-   "h": 400,
+   "w": 1560,
+   "h": 300,
    "color": "tinta",
-   "alpha": 0.7,
+   "alpha": 0.6,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "niebla",
+   "pos": [
+    350,
+    680
+   ],
+   "w": 1760,
+   "h": 300,
+   "color": "tinta",
+   "alpha": 0.6,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "niebla",
+   "pos": [
+    1030,
+    840
+   ],
+   "w": 1700,
+   "h": 300,
+   "color": "tinta",
+   "alpha": 0.6,
+   "seed": 1,
+   "flip": false
+  },
+  {
+   "type": "niebla",
+   "pos": [
+    1650,
+    1080
+   ],
+   "w": 1720,
+   "h": 300,
+   "color": "tinta",
+   "alpha": 0.6,
    "seed": 1,
    "flip": false
   },
@@ -301,140 +353,166 @@
    "type": "montana",
    "pos": [
     30,
-    1020
+    870
    ],
-   "w": 770,
-   "h": 760,
-   "color": "tinta",
-   "alpha": 0.16,
-   "seed": 31,
-   "flip": false
-  },
-  {
-   "type": "montana",
-   "pos": [
-    735,
-    960
-   ],
-   "w": 605,
-   "h": 560,
-   "color": "malaquita",
-   "alpha": 0.18,
-   "seed": 41,
+   "w": 672,
+   "h": 170,
+   "color": "ocre",
+   "alpha": 0.15,
+   "seed": 3,
    "flip": true
   },
   {
    "type": "montana",
    "pos": [
-    690,
-    1150
+    592,
+    885
    ],
-   "w": 780,
-   "h": 620,
+   "w": 672,
+   "h": 160,
    "color": "malaquita",
-   "alpha": 0.18,
-   "seed": 22,
+   "alpha": 0.13,
+   "seed": 4,
    "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    510,
+    1020
+   ],
+   "w": 812,
+   "h": 170,
+   "color": "ocre",
+   "alpha": 0.15,
+   "seed": 5,
+   "flip": false
+  },
+  {
+   "type": "montana",
+   "pos": [
+    1160,
+    1035
+   ],
+   "w": 812,
+   "h": 160,
+   "color": "malaquita",
+   "alpha": 0.13,
+   "seed": 6,
+   "flip": true
+  },
+  {
+   "type": "montana",
+   "pos": [
+    1190,
+    1180
+   ],
+   "w": 770,
+   "h": 170,
+   "color": "ocre",
+   "alpha": 0.15,
+   "seed": 7,
+   "flip": true
+  },
+  {
+   "type": "montana",
+   "pos": [
+    1814,
+    1195
+   ],
+   "w": 770,
+   "h": 160,
+   "color": "malaquita",
+   "alpha": 0.13,
+   "seed": 8,
+   "flip": false
+  },
+  {
+   "type": "agua",
+   "pos": [
+    1750,
+    1290
+   ],
+   "w": 1520,
+   "h": 200,
+   "color": "azurita",
+   "alpha": 0.32,
+   "seed": 6,
+   "flip": false
+  },
+  {
+   "type": "pino",
+   "pos": [
+    957,
+    780
+   ],
+   "w": 300,
+   "h": 290,
+   "color": "tinta",
+   "alpha": 0.36,
+   "seed": 2,
+   "flip": true
   },
   {
    "type": "aves",
    "pos": [
-    460,
-    90
+    410,
+    100
    ],
    "w": 480,
    "h": 180,
    "color": "tinta",
-   "alpha": 0.36,
-   "seed": 19,
+   "alpha": 0.4,
+   "seed": 2,
    "flip": false
   },
   {
    "type": "pino",
    "pos": [
-    700,
-    950
+    1770,
+    930
    ],
-   "w": 200,
-   "h": 340,
+   "w": 300,
+   "h": 330,
    "color": "tinta",
    "alpha": 0.4,
-   "seed": 10,
-   "flip": false
-  },
-  {
-   "type": "pino",
-   "pos": [
-    1790,
-    910
-   ],
-   "w": 200,
-   "h": 260,
-   "color": "tinta",
-   "alpha": 0.36,
-   "seed": 16,
+   "seed": 1,
    "flip": true
   },
   {
-   "type": "pabellon",
+   "type": "bambu",
    "pos": [
-    1325,
-    930
+    1410,
+    1090
    ],
-   "w": 180,
-   "h": 200,
-   "color": "tinta",
-   "alpha": 0.3,
+   "w": 200,
+   "h": 480,
+   "color": "malaquita",
+   "alpha": 0.38,
    "seed": 1,
    "flip": false
   },
   {
    "type": "bambu",
    "pos": [
-    1350,
-    1150
+    2370,
+    1090
    ],
    "w": 200,
-   "h": 640,
-   "color": "malaquita",
-   "alpha": 0.34,
-   "seed": 14,
-   "flip": false
-  },
-  {
-   "type": "bambu",
-   "pos": [
-    2009,
-    1190
-   ],
-   "w": 200,
-   "h": 520,
-   "color": "malaquita",
-   "alpha": 0.28,
-   "seed": 15,
-   "flip": false
-  },
-  {
-   "type": "bambu",
-   "pos": [
-    2440,
-    1150
-   ],
-   "w": 200,
-   "h": 700,
+   "h": 540,
    "color": "malaquita",
    "alpha": 0.38,
-   "seed": 16,
-   "flip": false
+   "seed": 1,
+   "flip": true
   },
   {
    "type": "luna",
    "pos": [
-    2183,
-    390
+    2122,
+    370
    ],
-   "w": 180,
-   "h": 140,
+   "w": 170,
+   "h": 150,
    "color": "ocre",
    "alpha": 0.5,
    "seed": 1,
@@ -443,53 +521,40 @@
   {
    "type": "agua",
    "pos": [
-    1910,
-    1240
+    1830,
+    1260
    ],
-   "w": 1460,
-   "h": 260,
+   "w": 1380,
+   "h": 190,
    "color": "azurita",
-   "alpha": 0.36,
-   "seed": 9,
+   "alpha": 0.34,
+   "seed": 2,
    "flip": false
   },
   {
    "type": "pabellon",
    "pos": [
-    2842,
-    1310
+    2756,
+    1330
    ],
-   "w": 290,
-   "h": 300,
+   "w": 300,
+   "h": 310,
    "color": "tinta",
-   "alpha": 0.42,
+   "alpha": 0.44,
    "seed": 1,
    "flip": false
   },
   {
-   "type": "figura",
+   "type": "bambu",
    "pos": [
-    2641,
-    1260
-   ],
-   "w": 200,
-   "h": 76,
-   "color": "tinta",
-   "alpha": 0.52,
-   "seed": 1,
-   "flip": true
-  },
-  {
-   "type": "pino",
-   "pos": [
-    3110,
+    3070,
     1330
    ],
-   "w": 200,
-   "h": 330,
-   "color": "tinta",
-   "alpha": 0.38,
-   "seed": 15,
+   "w": 160,
+   "h": 340,
+   "color": "malaquita",
+   "alpha": 0.3,
+   "seed": 2,
    "flip": true
   },
   {
@@ -501,7 +566,7 @@
    "w": 46,
    "h": 150,
    "color": "tinta",
-   "alpha": 0.75,
+   "alpha": 0.7,
    "seed": 1,
    "flip": false
   },
@@ -514,34 +579,21 @@
    "w": 62,
    "h": 150,
    "color": "tinta",
-   "alpha": 0.75,
+   "alpha": 0.7,
    "seed": 1,
    "flip": false
   },
   {
    "type": "montana",
    "pos": [
-    3190,
-    1160
+    3050,
+    1350
    ],
-   "w": 800,
-   "h": 620,
+   "w": 900,
+   "h": 520,
    "color": "tinta",
    "alpha": 0.15,
-   "seed": 51,
-   "flip": false
-  },
-  {
-   "type": "montana",
-   "pos": [
-    -200,
-    940
-   ],
-   "w": 760,
-   "h": 800,
-   "color": "tinta",
-   "alpha": 0.16,
-   "seed": 3,
+   "seed": 5,
    "flip": false
   }
  ]

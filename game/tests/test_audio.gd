@@ -195,8 +195,8 @@ func replays() -> void:
 						or audio.clock - audio._last.get(name, -9.0) < audio.catalog.eventos[name].espera)
 			segments[audio.region] = true
 		check(sim.state == Sim.State.SUCCESS and on_time, "%s: cada suceso suena en su paso, una vez" % id)
-		if id == "c2-01":
-			check(data != null and segments.size() == 5, "la travesía recorre sus cinco paisajes")
+		if id == "r2-01":
+			check(data != null and segments.size() == 5, "el acantilado recorre sus cinco paisajes")
 		for i in 90:
 			sound.tick_after(sim, STEP)
 			audio.advance(STEP)

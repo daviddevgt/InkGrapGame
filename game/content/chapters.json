@@ -1,24 +1,6 @@
 [
- {
-  "id": "p1",
-  "name": {
-   "es": "Los primeros trazos",
-   "en": "First strokes"
-  },
-  "pages": [
-   "p1-01",
-   "p1-02",
-   "p1-03"
-  ]
- },
- {
-  "id": "c2",
-  "name": {
-   "es": "La travesía",
-   "en": "The journey"
-  },
-  "pages": [
-   "c2-01"
-  ]
- }
+ {"id": "laderas", "name": {"es": "Las primeras laderas", "en": "The first slopes"}, "pages": ["r1-01", "r2-01"]},
+ {"id": "agua", "name": {"es": "Seda y bambú", "en": "Silk and bamboo"}, "pages": ["r3-01", "r4-01"]},
+ {"id": "noche", "name": {"es": "Puentes y faroles", "en": "Bridges and lanterns"}, "pages": ["r5-01", "r6-01"]},
+ {"id": "cumbres", "name": {"es": "Las alturas", "en": "The heights"}, "pages": ["r7-01", "r8-01"]}
 ]

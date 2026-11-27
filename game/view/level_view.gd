@@ -9,6 +9,12 @@ const INTRO_SHOW := 1.6      # la obra entera mientras se desenrolla
 const INTRO_TRAVEL := 1.5    # recorrido hasta el punto de partida
 const FINALE_TIME := 2.6     # alejamiento final para ver la obra
 const SILK := 34.0           # montura del rollo, arriba y abajo
+const TOUR_GO := 0.9         # panorámica hasta el reto siguiente
+const TOUR_HOLD := 0.9
+const TOUR_BACK := 0.7
+const PLATES := "res://arte/laminas/"
+const BLOT: Texture2D = preload("res://arte/mancha.png")
+const BLOT_BODY := 0.7       # radio del cuerpo respecto a medio lado de la textura
 
 var sim: Sim
 var pointer := Vector2.ZERO
@@ -21,6 +27,10 @@ var journey := false         # recorrido mayor que una pantalla
 var _from := []              # encuadre de partida de una transición
 var _intro := -1.0
 var _finale := -1.0
+var _tour := -1.0            # vista previa del tramo siguiente
+var _tour_to: Array = []
+var _views_by_segment: Array = []
+var _plates: Array = []      # {"node", "home", "depth"}
 var _revealed := 0.0         # hasta dónde se ha desplegado el rollo
 var _reveal_goal := 0.0
 var _segment := 0
@@ -28,6 +38,7 @@ var _goals: Array = []
 
 var _static := Node2D.new()   # papel y escenario
 var _baked := BakedCanvas.new()
+var _art := Control.new()     # láminas pintadas, recortadas al manuscrito
 var _done := Node2D.new()    # pinceladas de los tramos ya logrados
 var _paint := Node2D.new()
 var _ink := Node2D.new()
@@ -48,11 +59,12 @@ var _squash := 0.0
 var _squash_speed := 0.0
 var _twang := {}                # vibración del trazo recién soltado
 var _splats: Array = []         # {"p", "age", "spread", "seed"}
+var _since_fail := 0.0
 var last_work := {}
 var _total := {}
 
 func _ready() -> void:
-	for node in [_static, _baked, _done, _paint, _ink, _top]:
+	for node in [_static, _baked, _art, _done, _paint, _ink, _top]:
 		add_child(node)
 	_top.draw.connect(_draw_top)
 
@@ -63,9 +75,13 @@ func setup(simulation: Sim, level: Dictionary) -> void:
 	journey = sim.size.x > CameraRig.VIEW.x or sim.size.y > CameraRig.VIEW.y
 	_goals = sim.goals
 	_baked.clear()
-	for group in [_static, _done, _paint, _ink]:
+	for group in [_static, _art, _done, _paint, _ink]:
 		for child in group.get_children():
 			child.free()
+	_hang_plates(level)
+	_views_by_segment = level.get("views", [])
+	_frame_segment(sim.segment)
+	_tour = -1.0
 	var content := _paint_static(level)
 	if manual:
 		for node in content:
@@ -99,9 +115,49 @@ func setup(simulation: Sim, level: Dictionary) -> void:
 ## La cámara se mueve a mano (editor).
 var manual := false
 
+## Láminas pintadas de la página.
+func _hang_plates(level: Dictionary) -> void:
+	_plates = []
+	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art.clip_contents = true
+	_art.size = sim.size
+	for p in level.get("plates", []):
+		var path: String = PLATES + p.file + ".png"
+		if not ResourceLoader.exists(path):
+			push_error("arte: falta la lámina " + p.file)
+			continue
+		var sprite := Sprite2D.new()
+		sprite.texture = load(path)
+		sprite.centered = false
+		sprite.position = p.pos
+		sprite.scale = Vector2.ONE * p.scale
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		sprite.modulate.a = 0.45 if high_contrast else 1.0
+		_art.add_child(sprite)
+		_plates.append({"node": sprite, "home": p.pos, "depth": p.depth})
+
+## Lo lejano acompaña a la cámara: en el centro de la obra no hay desplazamiento.
+func _shift_plates() -> void:
+	for p in _plates:
+		if p.depth < 1.0:
+			var away: Vector2 = Vector2.ZERO if reduce_effects else (camera.center - sim.size * 0.5) * (1.0 - p.depth)
+			p.node.position = p.home + away
+
+func _frame_segment(index: int) -> void:
+	camera.zones = _views_by_segment[index].zones if index < _views_by_segment.size() else []
+
+## Tras un descanso, mira el reto siguiente y vuelve. Cualquier pulsación lo salta.
+func _start_tour(index: int) -> void:
+	if reduce_effects or index >= _views_by_segment.size() or not _views_by_segment[index].preview.has_area():
+		return
+	_tour = 0.0
+	_from = [camera.center, camera.zoom]
+	_tour_to = camera.framing(_views_by_segment[index].preview)
+
 ## Llamar tras reiniciar la simulación.
 func restart() -> void:
 	_finale = -1.0
+	_tour = -1.0
 	camera.hurry()
 	if _path.size() > 1 and _stamp < 0.0:
 		_ghost = _path
@@ -146,7 +202,7 @@ func _paint_static(level: Dictionary) -> Array:
 	for k in sim.strokes.size():
 		var kind: String = level.strokes[k].get("motif", "") if k < level.strokes.size() else ""
 		if kind != "":
-			Scenery.motif(scenery, sim.strokes[k], kind, strength, k)
+			Scenery.motif(scenery, sim.strokes[k], kind, strength)
 	var i := 0
 	for item in level.art:
 		var view := StrokeView.new()
@@ -164,6 +220,8 @@ func _react(e: Dictionary) -> void:
 			show_work({"path": _path.duplicate(), "speeds": _speeds.duplicate(), "contacts": _contacts.duplicate()}, true)
 			_segment = sim.segment
 			_reveal_goal = maxf(_reveal_goal, _reveal_for(sim.segment))
+			_frame_segment(sim.segment)
+			_start_tour(sim.segment)
 			_path = PackedVector2Array()
 			_speeds = PackedFloat32Array()
 			_contacts = PackedVector2Array()
@@ -188,6 +246,7 @@ func _react(e: Dictionary) -> void:
 			_squash_speed -= 5.0
 			_splat(sim.pos, 0.6)
 		"peligro", "fuera", "tiempo":
+			_since_fail = 0.0
 			_splat(sim.pos.clamp(Vector2(8, 8), sim.size - Vector2(8, 8)), 1.8)
 			_miss = [sim.closest_pos, sim.target]
 		"meta":
@@ -245,7 +304,8 @@ func restore_work(work: Dictionary) -> void:
 
 ## Hasta dónde debe estar desplegado el rollo para leer el tramo entero.
 func _reveal_for(segment: int) -> float:
-	if not journey or segment >= _goals.size() - 1:
+	# Un recorrido pintado puede volver sobre sí mismo: no se cubre por la derecha.
+	if not journey or segment >= _goals.size() - 1 or not _plates.is_empty():
 		return sim.size.x
 	return minf(sim.size.x, _goals[segment].pos.x + 900.0)
 
@@ -268,10 +328,17 @@ func start_intro() -> void:
 	camera.center = sim.size * 0.5
 	_apply_camera()
 
+## Presentación o vista previa en curso: la entrada solo sirve para saltarla.
 func in_intro() -> bool:
-	return _intro >= 0.0
+	return _intro >= 0.0 or _tour >= 0.0
 
 func skip_intro() -> void:
+	if _tour >= 0.0:
+		_tour = -1.0
+		_revealed = _reveal_goal
+		camera.snap(sim.pos, sim.target)
+		_apply_camera()
+		return
 	if _intro < 0.0:
 		return
 	_intro = -1.0
@@ -283,6 +350,7 @@ func _apply_camera() -> void:
 	var t := camera.transform()
 	position = t.origin
 	scale = t.get_scale()
+	_shift_plates()
 
 func _move_camera(delta: float) -> void:
 	if manual:
@@ -297,6 +365,16 @@ func _move_camera(delta: float) -> void:
 		camera.zoom = lerpf(whole[1], start[1], k)
 		if _intro >= INTRO_SHOW + INTRO_TRAVEL:
 			skip_intro()
+	elif _tour >= 0.0:
+		_tour += delta
+		_revealed = move_toward(_revealed, _reveal_goal, delta * 2400.0)
+		var home := camera.desired(sim.pos, Vector2.ZERO, sim.target)
+		var go := smoothstep(0.15, TOUR_GO, _tour)
+		var back := smoothstep(TOUR_GO + TOUR_HOLD, TOUR_GO + TOUR_HOLD + TOUR_BACK, _tour)
+		camera.center = (_from[0] as Vector2).lerp(_tour_to[0], go).lerp(home[0], back)
+		camera.zoom = lerpf(lerpf(_from[1], _tour_to[1], go), home[1], back)
+		if _tour >= TOUR_GO + TOUR_HOLD + TOUR_BACK:
+			skip_intro()
 	elif _finale >= 0.0:
 		_finale += delta
 		var k := 1.0 if reduce_effects else smoothstep(0.4, FINALE_TIME, _finale)
@@ -304,7 +382,11 @@ func _move_camera(delta: float) -> void:
 		camera.zoom = lerpf(_from[1], camera.overview_zoom(), k)
 		_revealed = sim.size.x
 	else:
-		_revealed = move_toward(_revealed, _reveal_goal, delta * (100000.0 if reduce_effects else 1100.0))
+		# Al alejar, el rollo se despliega hasta donde alcanza la vista.
+		var wanted := _reveal_goal
+		if camera.user_zoom < 1.0:
+			wanted = maxf(wanted, minf(sim.size.x, camera.visible_rect().end.x + 120.0))
+		_revealed = move_toward(_revealed, wanted, delta * (100000.0 if reduce_effects else 1100.0))
 		if sim.state != Sim.State.SUCCESS and sim.state != Sim.State.FAILED:
 			camera.update(delta, drop_position(), sim.vel, sim.target, sim.state == Sim.State.ANCHORED, sim.pull)
 	_apply_camera()
@@ -319,6 +401,7 @@ func _process(delta: float) -> void:
 	if sim == null:
 		return
 	_age += delta
+	_since_fail += delta
 	_move_camera(delta)
 	if _stamp >= 0.0:
 		_stamp += delta
@@ -443,17 +526,21 @@ func _draw_roll() -> void:
 	for y in [-34.0, sim.size.y + 10.0]:
 		_top.draw_rect(Rect2(edge + 12.0, y, 52.0, 24.0), Color("5b3a22"))
 
+## Mancha: tinta viva. El cuerpo pintado llega justo al radio de colisión (la gota
+## muere al tocarlo); lo que salpica fuera es pequeño y pálido.
 func _draw_blot(c: Vector2, r: float) -> void:
-	var ink := Palette.of("tinta")
-	var pts := PackedVector2Array()
-	for k in 36:
-		var h := fposmod(sin(c.x + k * 7.31) * 4375.85, 1.0)
-		# Puntas agudas alternas: se distingue de un trazo por la forma.
-		pts.append(c + Vector2.from_angle(TAU * k / 36.0) * r * (1.28 + 0.2 * h if k % 3 == 0 else 0.78 + 0.18 * h))
-	_top.draw_colored_polygon(pts, ink)
-	for k in 7:
-		var h := fposmod(sin(c.y + k * 3.7) * 4375.85, 1.0)
-		_top.draw_circle(c + Vector2.from_angle(k * 0.97 + h) * r * (1.55 + h * 0.5), 1.5 + 2.5 * h, ink)
+	var breathe := 0.0 if reduce_effects else sin(_age * 1.6 + c.x) * 0.012
+	# Al tragarse la gota, la mancha se estremece.
+	var bite := 0.0
+	if sim.state == Sim.State.FAILED and sim.cause == "peligro" and sim.pos.distance_to(c) <= r + Sim.RADIUS + 2.0:
+		bite = 0.12 * exp(-_since_fail * 7.0) * sin(_since_fail * 40.0)
+	var turn := fposmod(c.x * 0.013 + c.y * 0.007, TAU)
+	var half := r / BLOT_BODY * (1.0 + breathe + bite)
+	_top.draw_set_transform(c, turn)
+	_top.draw_texture_rect(BLOT, Rect2(-Vector2.ONE * half, Vector2.ONE * half * 2.0), false)
+	_top.draw_set_transform(Vector2.ZERO)
+	if high_contrast:
+		_top.draw_arc(c, r, 0, TAU, 64, Palette.of("bermellon"), 2.0, true)
 
 func _draw_seal(red: Color) -> void:
 	var t := sim.target

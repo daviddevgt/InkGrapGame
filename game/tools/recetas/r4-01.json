@@ -1,0 +1,148 @@
+{
+ "name": {
+  "es": "El bosque de bambú",
+  "en": "The bamboo grove"
+ },
+ "theme": "bambu",
+ "composition": "rama",
+ "segments": [
+  {
+   "kind": "salto",
+   "dir": 1,
+   "hard": 0.3,
+   "blots": 1,
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "kind": "disparo_tobogan",
+   "dir": 1,
+   "hard": 0.35,
+   "blots": 0,
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  },
+  {
+   "kind": "escalera",
+   "dir": 1,
+   "hard": 0.35,
+   "blots": 1,
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "kind": "grosor",
+   "dir": 1,
+   "hard": 0.35,
+   "blots": 1,
+   "hint": {
+    "es": "La tinta fina lanza poco. Recorre hasta donde engorda.",
+    "en": "Thin ink throws weakly. Ride to where it thickens."
+   }
+  },
+  {
+   "kind": "fuerza",
+   "dir": 1,
+   "hard": 0.4,
+   "blots": 3,
+   "hint": {
+    "es": "Entre las manchas, la fuerza importa tanto como el ángulo.",
+    "en": "Between the blots, strength matters as much as angle."
+   }
+  },
+  {
+   "kind": "chimenea",
+   "dir": 1,
+   "hard": 0.4,
+   "blots": 0,
+   "hint": {
+    "es": "De pared a pared: cada tiro gana altura.",
+    "en": "Wall to wall: every shot gains height."
+   }
+  },
+  {
+   "kind": "disparo_tobogan",
+   "dir": -1,
+   "hard": 0.4,
+   "blots": 1,
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  },
+  {
+   "kind": "escalera",
+   "dir": -1,
+   "hard": 0.45,
+   "blots": 2,
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  }
+ ],
+ "pool": [
+  {
+   "kind": "salto",
+   "blots": 1,
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "kind": "disparo_tobogan",
+   "blots": 1,
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  },
+  {
+   "kind": "escalera",
+   "blots": 2,
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "kind": "grosor",
+   "blots": 1,
+   "hint": {
+    "es": "La tinta fina lanza poco. Recorre hasta donde engorda.",
+    "en": "Thin ink throws weakly. Ride to where it thickens."
+   }
+  },
+  {
+   "kind": "fuerza",
+   "blots": 3,
+   "hint": {
+    "es": "Entre las manchas, la fuerza importa tanto como el ángulo.",
+    "en": "Between the blots, strength matters as much as angle."
+   }
+  },
+  {
+   "kind": "chimenea",
+   "blots": 0,
+   "hint": {
+    "es": "De pared a pared: cada tiro gana altura.",
+    "en": "Wall to wall: every shot gains height."
+   }
+  },
+  {
+   "kind": "tobogan",
+   "blots": 1,
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  }
+ ]
+}

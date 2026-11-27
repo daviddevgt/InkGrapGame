@@ -6,6 +6,7 @@ extends SceneTree
 ## declara soltar, anclando casi no se llega.
 ## Son comprobaciones de programa: no dicen nada de diversión ni de dificultad humana.
 
+const GUIDED_PLAYS := 14000   # presupuesto mínimo de la búsqueda guiada
 const MIN_WINDOW_MS := 50.0
 const MIN_TOLERANCE_PX := 3.0
 const MAX_SHORTCUTS := 0.05
@@ -31,6 +32,17 @@ func _init() -> void:
 			continue
 		var solutions: Array = []
 		var count: int = level.rests.size() + 1
+		if level.verify == "busqueda":
+			# Tramos largos: el jugador al azar casi no los resuelve.
+			for segment in count:
+				var r := Verify.segment(level, segment, maxi(n, GUIDED_PLAYS), hash(id) + segment)
+				print(id, " ", r.report)
+				failed = failed or not r.problems.is_empty()
+				if r.solution != null:
+					solutions.append(r.solution)
+			if write and solutions.size() == count:
+				Verify.save(id, solutions)
+			continue
 		for segment in count:
 			var goal: Dictionary = level.rests[segment] if segment < level.rests.size() else level
 			var attempts := n * (1 if count == 1 else 2)

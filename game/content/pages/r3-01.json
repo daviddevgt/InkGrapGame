@@ -1,0 +1,652 @@
+{
+ "name": {
+  "es": "La garganta de seda",
+  "en": "The silk gorge"
+ },
+ "hint": {
+  "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+  "en": "Hold to glide, release when you point at the seal."
+ },
+ "mode": "combinado",
+ "composition": "agua",
+ "theme": "garganta",
+ "verify": "busqueda",
+ "size": [
+  6260.0,
+  3129.0
+ ],
+ "spawn": [
+  569.0,
+  560.0
+ ],
+ "rests": [
+  {
+   "pos": [
+    1065.0,
+    964.0
+   ],
+   "radius": 56.0,
+   "floor": 1294.0,
+   "mode": "corriente",
+   "require": {
+    "strokes": 1,
+    "own": [
+     0
+    ]
+   },
+   "hint": {
+    "es": "Suelta, vuelve a mantener y deja que el segundo trazo te lleve.",
+    "en": "Release, hold again and let the next stroke carry you."
+   }
+  },
+  {
+   "pos": [
+    2253.0,
+    1624.0
+   ],
+   "radius": 56.0,
+   "floor": 1954.0,
+   "mode": "corriente",
+   "require": {
+    "strokes": 2,
+    "own": [
+     1,
+     2
+    ]
+   },
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  },
+  {
+   "pos": [
+    3265.0,
+    2064.0
+   ],
+   "radius": 55.0,
+   "floor": 2435.0,
+   "mode": "corriente",
+   "require": {
+    "strokes": 1,
+    "own": [
+     3
+    ]
+   },
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "pos": [
+    4101.0,
+    1844.0
+   ],
+   "radius": 54.0,
+   "floor": 2612.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     4,
+     5
+    ]
+   },
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "pos": [
+    4541.0,
+    1756.0
+   ],
+   "radius": 54.0,
+   "floor": 2394.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 1,
+    "own": [
+     6
+    ]
+   },
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "pos": [
+    4937.0,
+    1668.0
+   ],
+   "radius": 53.0,
+   "floor": 2304.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 1,
+    "own": [
+     7
+    ]
+   },
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  },
+  {
+   "pos": [
+    5685.0,
+    2020.0
+   ],
+   "radius": 53.0,
+   "floor": 2350.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     8,
+     9
+    ]
+   },
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  }
+ ],
+ "strokes": [
+  {
+   "curve": [
+    [
+     520.06,
+     724.05
+    ],
+    [
+     646.48,
+     917.41
+    ],
+    [
+     815.04,
+     947.82
+    ],
+    [
+     941.46,
+     800.06
+    ]
+   ],
+   "width": [
+    18.6,
+    18.6,
+    18.6
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     1027.76,
+     1131.36
+    ],
+    [
+     1137.54,
+     1320.89
+    ],
+    [
+     1283.92,
+     1375.8
+    ],
+    [
+     1393.7,
+     1268.62
+    ]
+   ],
+   "width": [
+    15.3,
+    15.3,
+    15.3
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     1596.29,
+     1343.91
+    ],
+    [
+     1720.42,
+     1560.9
+    ],
+    [
+     1885.92,
+     1621.69
+    ],
+    [
+     2010.04,
+     1495.88
+    ]
+   ],
+   "width": [
+    22.3,
+    22.3,
+    22.3
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     2183.59,
+     1717.2
+    ],
+    [
+     2367.92,
+     2077.52
+    ],
+    [
+     2613.68,
+     2201.73
+    ],
+    [
+     2798.01,
+     2027.72
+    ]
+   ],
+   "width": [
+    15.3,
+    15.3,
+    15.3
+   ],
+   "motif": "rama",
+   "dry": [
+    [
+     0.05,
+     0.95
+    ]
+   ]
+  },
+  {
+   "curve": [
+    [
+     3156.92,
+     2236.48
+    ],
+    [
+     3248.86,
+     2300.35
+    ],
+    [
+     3371.46,
+     2297.17
+    ],
+    [
+     3463.4,
+     2228.51
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     3652.97,
+     2158.85
+    ],
+    [
+     3728.03,
+     2237.25
+    ],
+    [
+     3828.11,
+     2237.99
+    ],
+    [
+     3903.18,
+     2160.7
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     3999.76,
+     2007.23
+    ],
+    [
+     4099.7,
+     2085.83
+    ],
+    [
+     4232.95,
+     2082.9
+    ],
+    [
+     4332.89,
+     1999.89
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     4395.08,
+     1908.16
+    ],
+    [
+     4491.7,
+     1994.66
+    ],
+    [
+     4620.53,
+     1996.26
+    ],
+    [
+     4717.16,
+     1912.18
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     4768.16,
+     1799.68
+    ],
+    [
+     4868.82,
+     1879.56
+    ],
+    [
+     5003.04,
+     1887.34
+    ],
+    [
+     5103.71,
+     1819.15
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     5168.49,
+     1763.65
+    ],
+    [
+     5294.38,
+     1965.65
+    ],
+    [
+     5462.24,
+     1994.64
+    ],
+    [
+     5588.13,
+     1836.13
+    ]
+   ],
+   "width": [
+    18.6,
+    18.6,
+    18.6
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     5739.91,
+     2123.21
+    ],
+    [
+     5530.42,
+     2418.33
+    ],
+    [
+     5251.09,
+     2507.94
+    ],
+    [
+     5041.6,
+     2347.25
+    ]
+   ],
+   "width": [
+    12.1,
+    12.1,
+    12.1
+   ],
+   "motif": "rama",
+   "dry": [
+    [
+     0.05,
+     0.95
+    ]
+   ]
+  }
+ ],
+ "hazards": [
+  {
+   "pos": [
+    770.0,
+    1013.0
+   ],
+   "radius": 57.0
+  },
+  {
+   "pos": [
+    2245.0,
+    1470.0
+   ],
+   "radius": 47.0
+  },
+  {
+   "pos": [
+    2528.0,
+    2240.0
+   ],
+   "radius": 76.0
+  },
+  {
+   "pos": [
+    3070.0,
+    2552.0
+   ],
+   "radius": 77.0
+  },
+  {
+   "pos": [
+    3525.0,
+    2104.0
+   ],
+   "radius": 70.0
+  },
+  {
+   "pos": [
+    3790.0,
+    1969.0
+   ],
+   "radius": 68.0
+  },
+  {
+   "pos": [
+    5156.0,
+    2145.0
+   ],
+   "radius": 75.0
+  },
+  {
+   "pos": [
+    5686.0,
+    1877.0
+   ],
+   "radius": 38.0
+  },
+  {
+   "pos": [
+    5448.0,
+    2527.0
+   ],
+   "radius": 75.0
+  },
+  {
+   "pos": [
+    5227.0,
+    2545.0
+   ],
+   "radius": 56.0
+  }
+ ],
+ "art": [],
+ "scenery": [],
+ "views": [
+  {
+   "preview": [
+    350.0,
+    390.0,
+    885.0,
+    744.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    858.0,
+    794.0,
+    1565.0,
+    1000.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    2014.0,
+    1454.0,
+    1421.0,
+    821.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    2987.0,
+    1674.0,
+    1284.0,
+    778.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    3830.0,
+    1586.0,
+    881.0,
+    648.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    4225.0,
+    1498.0,
+    882.0,
+    646.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    4598.0,
+    1498.0,
+    1257.0,
+    692.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    4679.0,
+    1850.0,
+    1231.0,
+    746.0
+   ],
+   "zones": []
+  }
+ ],
+ "plates": [
+  {
+   "file": "r3-01/lejos",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 2.380952,
+   "depth": 1.0
+  },
+  {
+   "file": "r3-01/cerca-00",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 1.333333,
+   "depth": 1.0
+  },
+  {
+   "file": "r3-01/cerca-01",
+   "pos": [
+    3129.333,
+    0.0
+   ],
+   "scale": 1.333333,
+   "depth": 1.0
+  }
+ ],
+ "target": {
+  "pos": [
+   4849.0,
+   2328.0
+  ],
+  "radius": 52.0,
+  "floor": 2756.0,
+  "mode": "corriente"
+ },
+ "require": {
+  "strokes": 1,
+  "own": [
+   10
+  ]
+ }
+}

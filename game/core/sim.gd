@@ -12,11 +12,13 @@ extends RefCounted
 enum Mode { ARC, FLOW, BOTH }
 enum State { WAITING, FLYING, RIDING, ANCHORED, SUCCESS, FAILED }
 
-const VERSION := 4
+const VERSION := 6
 const DT := 1.0 / 120.0
 const GRAVITY := 1100.0
 const RADIUS := 9.0
 const PAGE := Rect2(0, 0, 1280, 800)
+## Tiempo de ejecución por tramo. Apuntar anclada, o esperar quieta en un remate,
+## no cuenta: el límite es para volar y recorrer, no para pensar.
 const MAX_TICKS := 120 * 20
 const BLEND := 0.75         # parte del desajuste de contacto que queda en el paso siguiente
 const POSITIONED_TICKS := 12 # recorrer más que esto antes de anclar es colocarse con Corriente
@@ -32,7 +34,8 @@ const LOAD_BASE := 0.7      # fuerza con trazo fino
 const LOAD_GAIN := 0.6      # fuerza añadida con trazo grueso
 const DRY_LOSS := 0.65      # fuerza perdida en pincel seco
 
-var mode: Mode
+var mode: Mode             # modo del tramo en curso
+var _page_mode: Mode
 var strokes: Array = []
 var target := Vector2.ZERO
 var target_radius := 22.0
@@ -49,6 +52,7 @@ var state := State.WAITING
 var pos := Vector2.ZERO
 var vel := Vector2.ZERO
 var tick := 0
+var moving := 0             # pasos que cuentan para MAX_TICKS
 var stroke_id := -1
 var last_id := -1
 var s := 0.0
@@ -71,6 +75,7 @@ var _mouse := Vector2.ZERO
 
 ## level: ver Level.parse().
 func setup(m: Mode, room: Dictionary, generic := false) -> void:
+	_page_mode = m
 	mode = m
 	strokes.clear()
 	for d in room.strokes:
@@ -79,7 +84,8 @@ func setup(m: Mode, room: Dictionary, generic := false) -> void:
 	goals = []
 	for r in room.get("rests", []):
 		goals.append(r)
-	goals.append({"pos": room.target, "radius": room.target_radius, "floor": room.get("floor", size.y)})
+	goals.append({"pos": room.target, "radius": room.target_radius, "floor": room.get("floor", size.y),
+		"mode": room.get("target_mode")})
 	hazards = room.hazards
 	_start = room.spawn
 	segment = 0
@@ -100,13 +106,21 @@ func reset() -> void:
 		target = goals[segment].pos
 		target_radius = goals[segment].radius
 	events = []
+	_apply_mode()
 	_enter()
+
+## Un descanso puede fijar el modo de su tramo; si no, manda el de la página.
+func _apply_mode() -> void:
+	mode = _page_mode
+	if segment < goals.size() and goals[segment].get("mode") != null:
+		mode = goals[segment].mode
 
 func _enter() -> void:
 	state = State.WAITING
 	pos = spawn
 	vel = Vector2.ZERO
 	tick = 0
+	moving = 0
 	stroke_id = -1
 	last_id = -1
 	speed = 0.0
@@ -151,7 +165,16 @@ func step(held: bool, mouse: Vector2) -> void:
 	if state == State.WAITING:
 		return
 	tick += 1
+	if not is_resting():
+		moving += 1
 	_check_world()
+
+## Anclada apuntando o detenida en un remate: el jugador decide sin prisa.
+func is_resting() -> bool:
+	if state == State.ANCHORED:
+		return true
+	return state == State.RIDING and speed == 0.0 and strokes[stroke_id].tome \
+		and s >= strokes[stroke_id].total - 0.001
 
 func _fly(held: bool) -> void:
 	var prev := pos
@@ -189,7 +212,7 @@ func _attach(i: int, at: float, prev: Vector2) -> void:
 	# Alineación: 1 = llega paralelo al trazo (conserva impulso), 0 = de frente.
 	var align := absf(vel.normalized().dot(t))
 	_log("contacto", {"trazo": i, "u": snappedf(s / st.total, 0.001),
-		"vel": snappedf(vel.length(), 0.1), "alineacion": snappedf(align, 0.01)})
+		"vel": snappedf(vel.length(), 0.1), "alineacion": snappedf(align, 0.01), "lado": side})
 	speed = vel.dot(t) * KEEP_SPEED
 	state = State.RIDING
 	# La gota no salta al raíl: parte de donde llegó y converge.
@@ -326,7 +349,7 @@ func _check_world() -> void:
 			return
 	if pos.x < -30.0 or pos.x > size.x + 30.0 or pos.y < -400.0 or pos.y > floor_line() + 30.0:
 		_finish(State.FAILED, "fuera")
-	elif tick >= MAX_TICKS:
+	elif moving >= MAX_TICKS:
 		_finish(State.FAILED, "tiempo")
 
 ## La gota descansa en el sello: ahí empieza el tramo siguiente.
@@ -337,6 +360,7 @@ func _rest() -> void:
 	spawn = goals[segment - 1].pos
 	target = goals[segment].pos
 	target_radius = goals[segment].radius
+	_apply_mode()
 	_enter()
 
 func _finish(result: State, why: String) -> void:

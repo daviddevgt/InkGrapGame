@@ -40,7 +40,7 @@ func _run() -> void:
 				marks.append([float(Engine.get_physics_frames() - start) / 120.0, id])
 				heard[id] = main.audio.played[id])
 	await wait(14.0)
-	main.play(main.order.find("c2-01"), false)
+	main.play(main.order.find("r2-01"), false)
 	await wait(6.0)
 	var game: GameScreen = main.game
 	game.view.skip_intro()

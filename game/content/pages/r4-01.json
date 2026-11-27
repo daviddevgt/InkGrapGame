@@ -1,0 +1,622 @@
+{
+ "name": {
+  "es": "El bosque de bambú",
+  "en": "The bamboo grove"
+ },
+ "hint": {
+  "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+  "en": "Land and draw back: the seal is above."
+ },
+ "mode": "combinado",
+ "composition": "rama",
+ "theme": "bambu",
+ "verify": "busqueda",
+ "size": [
+  5601.0,
+  2211.0
+ ],
+ "spawn": [
+  845.0,
+  1036.0
+ ],
+ "rests": [
+  {
+   "pos": [
+    1165.0,
+    868.0
+   ],
+   "radius": 55.0,
+   "floor": 1570.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 1,
+    "own": [
+     0
+    ]
+   },
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  },
+  {
+   "pos": [
+    2133.0,
+    1088.0
+   ],
+   "radius": 54.0,
+   "floor": 1514.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     1,
+     2
+    ]
+   },
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "pos": [
+    3057.0,
+    912.0
+   ],
+   "radius": 54.0,
+   "floor": 1612.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     3,
+     4
+    ]
+   },
+   "hint": {
+    "es": "La tinta fina lanza poco. Recorre hasta donde engorda.",
+    "en": "Thin ink throws weakly. Ride to where it thickens."
+   }
+  },
+  {
+   "pos": [
+    3629.0,
+    736.0
+   ],
+   "radius": 54.0,
+   "floor": 1571.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 1,
+    "own": [
+     5
+    ],
+    "ride": true
+   },
+   "hint": {
+    "es": "La tinta fina lanza poco. Recorre hasta donde engorda.",
+    "en": "Thin ink throws weakly. Ride to where it thickens."
+   }
+  },
+  {
+   "pos": [
+    4289.0,
+    560.0
+   ],
+   "radius": 53.0,
+   "floor": 1359.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 1,
+    "own": [
+     6
+    ],
+    "ride": true
+   },
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "pos": [
+    4861.0,
+    1000.0
+   ],
+   "radius": 53.0,
+   "floor": 1330.0,
+   "mode": "corriente",
+   "require": {
+    "strokes": 1,
+    "own": [
+     7
+    ]
+   },
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  },
+  {
+   "pos": [
+    4069.0,
+    1396.0
+   ],
+   "radius": 53.0,
+   "floor": 1726.0,
+   "mode": "combinado",
+   "require": {
+    "strokes": 2,
+    "own": [
+     8,
+     9
+    ]
+   },
+   "hint": {
+    "es": "La tinta fina lanza poco. Recorre hasta donde engorda.",
+    "en": "Thin ink throws weakly. Ride to where it thickens."
+   }
+  }
+ ],
+ "strokes": [
+  {
+   "curve": [
+    [
+     711.63,
+     1187.61
+    ],
+    [
+     801.56,
+     1259.46
+    ],
+    [
+     921.47,
+     1256.77
+    ],
+    [
+     1011.4,
+     1180.89
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     1011.17,
+     1062.81
+    ],
+    [
+     1103.28,
+     1130.79
+    ],
+    [
+     1226.1,
+     1130.56
+    ],
+    [
+     1318.21,
+     1062.23
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     1414.14,
+     990.76
+    ],
+    [
+     1556.13,
+     1219.05
+    ],
+    [
+     1745.46,
+     1248.59
+    ],
+    [
+     1887.45,
+     1064.6
+    ]
+   ],
+   "width": [
+    16.5,
+    16.5,
+    16.5
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     2012.61,
+     1228.3
+    ],
+    [
+     2110.04,
+     1301.45
+    ],
+    [
+     2239.95,
+     1299.33
+    ],
+    [
+     2337.38,
+     1223.0
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     2479.7,
+     1100.35
+    ],
+    [
+     2568.44,
+     1181.95
+    ],
+    [
+     2686.76,
+     1179.55
+    ],
+    [
+     2775.5,
+     1094.36
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     2981.25,
+     1080.99
+    ],
+    [
+     3137.36,
+     1223.5
+    ],
+    [
+     3345.51,
+     1277.56
+    ],
+    [
+     3501.61,
+     1216.14
+    ]
+   ],
+   "width": [
+    7.0,
+    11.0,
+    30.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     3596.05,
+     852.36
+    ],
+    [
+     3760.46,
+     989.24
+    ],
+    [
+     3979.68,
+     1055.91
+    ],
+    [
+     4144.09,
+     1019.03
+    ]
+   ],
+   "width": [
+    7.0,
+    11.0,
+    30.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     4226.73,
+     690.01
+    ],
+    [
+     4379.5,
+     895.97
+    ],
+    [
+     4583.2,
+     938.62
+    ],
+    [
+     4735.97,
+     796.64
+    ]
+   ],
+   "width": [
+    17.0,
+    17.0,
+    17.0
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     4677.23,
+     1193.59
+    ],
+    [
+     4770.9,
+     1250.52
+    ],
+    [
+     4895.79,
+     1246.18
+    ],
+    [
+     4989.46,
+     1182.76
+    ]
+   ],
+   "width": [
+    24.0,
+    30.0,
+    24.0
+   ],
+   "motif": "repisa"
+  },
+  {
+   "curve": [
+    [
+     4609.62,
+     1159.15
+    ],
+    [
+     4485.79,
+     1348.56
+    ],
+    [
+     4320.69,
+     1373.9
+    ],
+    [
+     4196.87,
+     1222.5
+    ]
+   ],
+   "width": [
+    16.2,
+    16.2,
+    16.2
+   ],
+   "motif": "rama"
+  },
+  {
+   "curve": [
+    [
+     4030.93,
+     1533.01
+    ],
+    [
+     4189.71,
+     1688.01
+    ],
+    [
+     4401.42,
+     1749.45
+    ],
+    [
+     4560.21,
+     1686.6
+    ]
+   ],
+   "width": [
+    7.0,
+    11.0,
+    30.0
+   ],
+   "motif": "repisa"
+  }
+ ],
+ "hazards": [
+  {
+   "pos": [
+    594.0,
+    1260.0
+   ],
+   "radius": 74.0
+  },
+  {
+   "pos": [
+    2646.0,
+    1038.0
+   ],
+   "radius": 57.0
+  },
+  {
+   "pos": [
+    3337.0,
+    1121.0
+   ],
+   "radius": 61.0
+  },
+  {
+   "pos": [
+    3964.0,
+    914.0
+   ],
+   "radius": 42.0
+  },
+  {
+   "pos": [
+    4957.0,
+    823.0
+   ],
+   "radius": 57.0
+  },
+  {
+   "pos": [
+    4481.0,
+    1440.0
+   ],
+   "radius": 74.0
+  },
+  {
+   "pos": [
+    4385.0,
+    1570.0
+   ],
+   "radius": 72.0
+  }
+ ],
+ "art": [],
+ "scenery": [],
+ "views": [
+  {
+   "preview": [
+    542.0,
+    698.0,
+    793.0,
+    712.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    841.0,
+    698.0,
+    1462.0,
+    656.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    1843.0,
+    742.0,
+    1384.0,
+    710.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    2811.0,
+    566.0,
+    988.0,
+    845.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    3426.0,
+    390.0,
+    1033.0,
+    809.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    4057.0,
+    390.0,
+    974.0,
+    780.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    3899.0,
+    830.0,
+    1260.0,
+    736.0
+   ],
+   "zones": []
+  },
+  {
+   "preview": [
+    3861.0,
+    1138.0,
+    1390.0,
+    743.0
+   ],
+   "zones": []
+  }
+ ],
+ "plates": [
+  {
+   "file": "r4-01/lejos",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 2.380952,
+   "depth": 1.0
+  },
+  {
+   "file": "r4-01/cerca-00",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 1.333333,
+   "depth": 1.0
+  },
+  {
+   "file": "r4-01/cerca-01",
+   "pos": [
+    2800.0,
+    0.0
+   ],
+   "scale": 1.333333,
+   "depth": 1.0
+  }
+ ],
+ "target": {
+  "pos": [
+   5081.0,
+   1308.0
+  ],
+  "radius": 52.0,
+  "floor": 2041.0,
+  "mode": "combinado"
+ },
+ "require": {
+  "strokes": 1,
+  "own": [
+   10
+  ],
+  "ride": true
+ }
+}

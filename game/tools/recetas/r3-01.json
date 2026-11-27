@@ -1,0 +1,164 @@
+{
+ "name": {
+  "es": "La garganta de seda",
+  "en": "The silk gorge"
+ },
+ "theme": "garganta",
+ "composition": "agua",
+ "segments": [
+  {
+   "kind": "tobogan",
+   "dir": 1,
+   "hard": 0.2,
+   "blots": 1,
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "kind": "cadena",
+   "dir": 1,
+   "hard": 0.25,
+   "blots": 1,
+   "hint": {
+    "es": "Suelta, vuelve a mantener y deja que el segundo trazo te lleve.",
+    "en": "Release, hold again and let the next stroke carry you."
+   }
+  },
+  {
+   "kind": "seco",
+   "dir": -1,
+   "hard": 0.3,
+   "blots": 1,
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  },
+  {
+   "kind": "cadena",
+   "dir": -1,
+   "hard": 0.35,
+   "blots": 2,
+   "hint": {
+    "es": "Suelta, vuelve a mantener y deja que el segundo trazo te lleve.",
+    "en": "Release, hold again and let the next stroke carry you."
+   }
+  },
+  {
+   "kind": "vuelta",
+   "dir": 1,
+   "hard": 0.35,
+   "blots": 0,
+   "hint": {
+    "es": "Baja soltando y dispara hacia atrás.",
+    "en": "Glide down, release, then shoot back."
+   }
+  },
+  {
+   "kind": "cascada",
+   "dir": 1,
+   "hard": 0.4,
+   "blots": 1,
+   "hint": {
+    "es": "Tres trazos seguidos: suelta a tiempo en cada uno.",
+    "en": "Three strokes in a row: release in time on each."
+   }
+  },
+  {
+   "kind": "impulso",
+   "dir": 1,
+   "hard": 0.4,
+   "blots": 1,
+   "hint": {
+    "es": "Suelta hacia el segundo trazo y tensa desde él.",
+    "en": "Release toward the second stroke, then draw from it."
+   }
+  },
+  {
+   "kind": "seco",
+   "dir": -1,
+   "hard": 0.45,
+   "blots": 2,
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  }
+ ],
+ "pool": [
+  {
+   "kind": "tobogan",
+   "blots": 1,
+   "hint": {
+    "es": "Mantén para deslizar y suelta cuando apuntes hacia el sello.",
+    "en": "Hold to glide, release when you point at the seal."
+   }
+  },
+  {
+   "kind": "cadena",
+   "blots": 2,
+   "hint": {
+    "es": "Suelta, vuelve a mantener y deja que el segundo trazo te lleve.",
+    "en": "Release, hold again and let the next stroke carry you."
+   }
+  },
+  {
+   "kind": "seco",
+   "blots": 2,
+   "hint": {
+    "es": "El pincel seco apenas frena: toma velocidad y suelta.",
+    "en": "Dry brush barely slows you: build speed and release."
+   }
+  },
+  {
+   "kind": "vuelta",
+   "blots": 0,
+   "hint": {
+    "es": "Baja soltando y dispara hacia atrás.",
+    "en": "Glide down, release, then shoot back."
+   }
+  },
+  {
+   "kind": "cascada",
+   "blots": 1,
+   "hint": {
+    "es": "Tres trazos seguidos: suelta a tiempo en cada uno.",
+    "en": "Three strokes in a row: release in time on each."
+   }
+  },
+  {
+   "kind": "impulso",
+   "blots": 1,
+   "hint": {
+    "es": "Suelta hacia el segundo trazo y tensa desde él.",
+    "en": "Release toward the second stroke, then draw from it."
+   }
+  },
+  {
+   "kind": "salto",
+   "blots": 1,
+   "hint": {
+    "es": "Posa la gota y tensa hacia atrás: el sello está arriba.",
+    "en": "Land and draw back: the seal is above."
+   }
+  },
+  {
+   "kind": "escalera",
+   "blots": 1,
+   "hint": {
+    "es": "De repisa en repisa: cada tiro sube un poco más.",
+    "en": "Ledge to ledge: each shot climbs higher."
+   }
+  },
+  {
+   "kind": "disparo_tobogan",
+   "blots": 1,
+   "hint": {
+    "es": "Dispara hacia la rama y deja que te lleve.",
+    "en": "Shoot to the branch and let it carry you."
+   }
+  }
+ ]
+}

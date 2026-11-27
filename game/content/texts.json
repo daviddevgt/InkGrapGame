@@ -132,8 +132,8 @@
   "en": "Credits"
  },
  "credits.body": {
-  "es": "Ink Grap, en desarrollo.\nDirección y diseño: autor del proyecto.\nCódigo, composición, música y sonido sintetizados: con asistencia de IA (Claude).\nFuentes: Ma Shan Zheng y Shippori Mincho (SIL OFL 1.1).\nHecho con Godot Engine.",
-  "en": "Ink Grap, in development.\nDirection and design: project author.\nCode, composition, synthesised music and sound: AI-assisted (Claude).\nFonts: Ma Shan Zheng and Shippori Mincho (SIL OFL 1.1).\nMade with Godot Engine."
+  "es": "Ink Grap, en desarrollo.\nDirección y diseño: autor del proyecto.\nCódigo, ilustración, composición, música y sonido sintetizados: con asistencia de IA (Claude).\nFuente: Shippori Mincho (SIL OFL 1.1). Sello: glifo de Noto Serif CJK.\nHecho con Godot Engine.",
+  "en": "Ink Grap, in development.\nDirection and design: project author.\nCode, illustration, composition, synthesised music and sound: AI-assisted (Claude).\nFont: Shippori Mincho (SIL OFL 1.1). Seal: Noto Serif CJK glyph.\nMade with Godot Engine."
  },
  "error.page": {
   "es": "No se puede abrir esta página",
@@ -142,6 +142,14 @@
  "pause.page": {
   "es": "Empezar la página de nuevo",
   "en": "Start the page over"
+ },
+ "pause.menu": {
+  "es": "Menú principal",
+  "en": "Main menu"
+ },
+ "hud.zoom": {
+  "es": "Rueda o +/−: zoom",
+  "en": "Wheel or +/−: zoom"
  },
  "hud.segment": {
   "es": "Tramo",

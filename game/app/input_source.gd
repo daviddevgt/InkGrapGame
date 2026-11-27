@@ -8,6 +8,8 @@ const ACTIONS := {
 	"grip": ["m:1", "k:32", "j:0", "a:5"],
 	"restart": ["k:82", "j:3"],
 	"pause": ["k:4194305", "j:6"],
+	"zoom_out": ["m:5", "k:45", "k:4194435", "j:9"],   # rueda abajo, -, - numérico, LB
+	"zoom_in": ["m:4", "k:43", "k:61", "k:4194437", "j:10"],   # rueda arriba, +, =, + numérico, RB
 }
 const REBINDABLE := ["grip", "restart"]
 const PAD_BASE := Vector2(640, 400)   # origen virtual del puntero con mando
