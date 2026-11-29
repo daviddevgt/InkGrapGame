@@ -145,6 +145,8 @@ Tomadas por delegación al construirlo (**revisables**):
 
 | 2026-11-28 | Cómo se resolvió lo anterior (**propuesta del agente, pendiente de que el autor lo apruebe**): la vista se amplía según la pantalla, sin franjas ni deformar, en todas las plataformas; en pantallas alargadas se ve más recorrido a los lados; portada repintada más ancha; letra propia pintada con el pincel del título en toda la interfaz, salvo el texto de licencias; botones, casillas y deslizadores pintados y más grandes; menús de pausa y opciones en columnas | Agente |
 
+| 2026-11-29 | Encargado: indicador de salida al empezar un nivel, para que se vea cuándo ya se puede jugar; y en Android pantalla completa permanente. Sin commit; Android lo prueba el autor. Cómo se resolvió (**pendiente de que el autor lo apruebe**): aro gris que se cierra al acabar la presentación, aro bermellón que late con «Toca y mantén», aviso de soltar si el dedo sigue puesto, «toca para saltar» durante la presentación; en móvil se ignora el ajuste de pantalla completa | Autor y agente |
+
 ## Animación (por delegación, revisables)
 
 Encargo del autor (2026-11-28): revisar y construir todo el lenguaje de animación sin tocar mecánicas, física, niveles ni controles, sin 2.5D y sin commit. Detalle en [animacion.md](animacion.md); resultado en [animacion-informe.md](animacion-informe.md). **El autor aún no lo ha visto.**

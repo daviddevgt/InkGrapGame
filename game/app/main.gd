@@ -36,6 +36,7 @@ var _hud: Label
 var _hint: Label
 var _return_to := "title"     # a dónde vuelven las opciones
 var _rebinding := ""
+var _safe := Vector4.ZERO     # márgenes con los que se compuso la pantalla de juego
 
 ## En un teléfono hay botones en pantalla y sobran las opciones de teclado y ventana.
 var touch := OS.has_feature("mobile")
@@ -359,6 +360,7 @@ func _pages() -> void:
 func _playing() -> void:
 	var view := view_size()
 	var safe := Ui.safe_margins(view)
+	_safe = safe
 	_hud = Ui.label("", 22)
 	var corner := Ui.note(_hud)
 	corner.anchor_top = 1.0
@@ -634,7 +636,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif screen == "result":
 			play(index, false)
 
+## El motor oculta las barras de Android al arrancar y al reanudar. Se vuelve a pedir
+## también al recuperar el foco, porque un diálogo o un panel del sistema puede dejarlas a la vista.
+func _keep_immersive() -> void:
+	if not OS.has_feature("android") or not Engine.has_singleton("AndroidRuntime"):
+		return
+	var runtime = Engine.get_singleton("AndroidRuntime")
+	var activity = runtime.getActivity()
+	if activity:
+		activity.runOnUiThread(runtime.createRunnableFromGodotCallable(
+			func(): activity.getGodot().enableImmersiveMode(true, true)))
+
 func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED]:
+		_keep_immersive()
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready():
 		match screen:
 			"title": quit()
@@ -646,6 +661,9 @@ func _notification(what: int) -> void:
 
 func _process(delta: float) -> void:
 	_sparks.advance(minf(delta, Motion.MAX_DELTA))
+	# Girar el teléfono 180° cambia de lado la cámara frontal sin cambiar el tamaño.
+	if touch and screen == "playing" and Ui.safe_margins(view_size()) != _safe:
+		show_screen("playing")
 	if _hud and game.id != "":
 		var part := ""
 		if not game.level.rests.is_empty():

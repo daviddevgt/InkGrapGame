@@ -140,6 +140,11 @@ func _enter() -> void:
 func combined() -> bool:
 	return launches > 0 and (releases > 0 or positioned > 0)
 
+## Solo consulta: la próxima pulsación empezará el intento. Un botón que sigue
+## pulsado no cuenta hasta soltarlo.
+func can_start() -> bool:
+	return state == State.WAITING and not _was_held
+
 func is_over() -> bool:
 	return state == State.SUCCESS or state == State.FAILED
 

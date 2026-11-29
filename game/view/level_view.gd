@@ -22,6 +22,9 @@ const STAMP_DOWN := 0.53     # y cuándo toca el papel
 const SPRAY_EVERY := 13.0    # px recorridos entre salpicaduras
 const GATHER_EVERY := 0.07
 const STREAK_EVERY := 0.045
+const CUE_LEAD := 0.7        # cuánto antes del final de la presentación se anuncia la salida
+const CUE_POP := 0.28        # golpe de «ya puedes»
+const CUE_RADIUS := 30.0     # en píxeles de pantalla
 
 var sim: Sim
 var pointer := Vector2.ZERO
@@ -82,6 +85,8 @@ var _quad_color := PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE, Colo
 var _quad_uv := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 ## Partida en pausa: la gota y sus efectos se detienen; el paisaje sigue vivo.
 var frozen := false
+var _ready_for := -1.0       # tiempo desde que se puede empezar; negativo si aún no
+var _held_for := 0.0         # tiempo con el botón pulsado sin que cuente
 ## Identificador de la página, para saber qué se mueve en su paisaje.
 var page_id := ""
 var _since_fail := 0.0
@@ -230,6 +235,8 @@ func restart() -> void:
 	_current = sim.pos
 	_seen = 0
 	_stamp = -1.0
+	_ready_for = -1.0
+	_held_for = 0.0
 	_twang = {}
 	_trail_alpha = 0.0
 	_rested_at = -1.0
@@ -564,6 +571,7 @@ func _process(delta: float) -> void:
 		node.set_meta("age", age)
 		node.material.set_shader_parameter("reveal", 1.0 if reduce_effects else
 			clampf((age - node.get_meta("delay")) / (PAINT_TIME * 0.6), 0.0, 1.0))
+	_time_cue(play)
 	var at := drop_position()
 	# Durante la presentación y al mostrar la obra no hay personaje.
 	_hero.visible = not (_stamp >= PAINT_TIME or _intro >= 0.0)
@@ -615,6 +623,73 @@ func _emit_trails(delta: float, at: Vector2) -> void:
 				_gather -= GATHER_EVERY
 				_fx.gather(at, tension)
 
+## Se puede empezar: la siguiente pulsación ya juega.
+func ready_to_start() -> bool:
+	return not manual and not in_intro() and sim.can_start()
+
+## Segundos que faltan de presentación o vista previa; INF si no hay ninguna.
+func _intro_left() -> float:
+	if _intro >= 0.0:
+		return INTRO_SHOW + INTRO_TRAVEL - _intro
+	if _tour >= 0.0:
+		return TOUR_GO + TOUR_HOLD + TOUR_BACK - _tour
+	return INF
+
+func _time_cue(delta: float) -> void:
+	_ready_for = maxf(_ready_for, 0.0) + delta if ready_to_start() else -1.0
+	var stuck := sim.state == Sim.State.WAITING and holding and not in_intro() and not sim.can_start()
+	_held_for = _held_for + delta if stuck else 0.0
+
+## Señal de salida alrededor de la gota. Un aro gris se cierra mientras acaba la
+## presentación; al poder jugar se vuelve bermellón, da un golpe y late con su texto.
+## Si el botón sigue pulsado desde antes, pide soltarlo.
+func _draw_cue(red: Color, px: float) -> void:
+	if manual:
+		return
+	var at := sim.pos
+	var radius := CUE_RADIUS * px
+	var width := (4.5 if high_contrast else 3.0) * px
+	var left := _intro_left()
+	if left < CUE_LEAD:
+		if reduce_effects:
+			return
+		var near := 1.0 - clampf(left / CUE_LEAD, 0.0, 1.0)
+		_top.draw_arc(at, radius * lerpf(3.2, 1.0, near), 0, TAU, 48,
+			Color(Palette.of("grafito"), 0.25 + 0.65 * near), width, true)
+		return
+	# Tras un instante: soltar y volver a pulsar enseguida no hace parpadear el aviso.
+	if _held_for > 0.25:
+		_top.draw_arc(at, radius, 0, TAU, 48, Color(Palette.of("grafito"), 0.8), width, true)
+		_cue_text(at, "cue.release", Palette.of("tinta"), px)
+		return
+	if _ready_for < 0.0:
+		return
+	var grow := 1.0
+	if not reduce_effects:
+		var pop := clampf(_ready_for / CUE_POP, 0.0, 1.0)
+		grow = lerpf(1.8, 1.0, Motion.ease_back(pop, 2.2)) if pop < 1.0 else 1.0 + 0.07 * sin((_ready_for - CUE_POP) * 5.0)
+		# Onda que sale de la gota: llama la atención sin tapar los trazos.
+		var wave := fposmod(_ready_for / 1.1, 1.0)
+		_top.draw_arc(at, radius * (1.0 + 1.3 * wave), 0, TAU, 48, Color(red, 0.6 * (1.0 - wave)), width * 0.7, true)
+	_top.draw_arc(at, radius * grow, 0, TAU, 48, red, width, true)
+	_cue_text(at, "cue.start", red, px)
+
+func _cue_text(at: Vector2, key: String, color: Color, px: float) -> void:
+	var text := Texts.t(key)
+	var font: Font = Ui.HAND   # sus respaldos ya los pone Ui.theme() al arrancar
+	var size := 30
+	var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	# Debajo de la gota, o encima si abajo no cabe; nunca fuera por los lados.
+	var seen := camera.visible_rect()
+	var below := at.y + (CUE_RADIUS + 46.0) * px < seen.end.y
+	var anchor := Vector2(clampf(at.x, seen.position.x + (wide * 0.5 + 16.0) * px,
+		seen.end.x - (wide * 0.5 + 16.0) * px), at.y)
+	_top.draw_set_transform(anchor, 0.0, Vector2.ONE * px)
+	var from := Vector2(-wide * 0.5, CUE_RADIUS + 38.0 if below else -CUE_RADIUS - 22.0)
+	_top.draw_string_outline(font, from, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 10, Color(0.95, 0.91, 0.8, 0.95))
+	_top.draw_string(font, from, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+	_top.draw_set_transform(Vector2.ZERO)
+
 func drop_position() -> Vector2:
 	# Con la partida terminada o detenida ya no hay pasos entre los que interpolar.
 	var fraction := 1.0 if sim.is_over() or frozen else Engine.get_physics_interpolation_fraction()
@@ -645,6 +720,7 @@ func _draw_top() -> void:
 	_draw_rests(red)
 	_draw_seal(red)
 	_draw_trail(ink)
+	_draw_cue(red, px)
 	if _stamp >= PAINT_TIME or _intro >= 0.0:
 		return
 	if sim.state == Sim.State.ANCHORED:

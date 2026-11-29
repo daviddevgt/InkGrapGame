@@ -1,4 +1,20 @@
 {
+ "cue.start": {
+  "es": "Pulsa y mantén",
+  "en": "Press and hold"
+ },
+ "cue.start.touch": {
+  "es": "Toca y mantén",
+  "en": "Touch and hold"
+ },
+ "cue.release": {
+  "es": "Suelta y vuelve a pulsar",
+  "en": "Release and press again"
+ },
+ "cue.release.touch": {
+  "es": "Levanta el dedo y vuelve a tocar",
+  "en": "Lift your finger and touch again"
+ },
  "title.tagline": {
   "es": "El manuscrito está vivo",
   "en": "The manuscript is alive"
@@ -156,8 +172,8 @@
   "en": "Section"
  },
  "hud.skip": {
-  "es": "pulsa para empezar",
-  "en": "press to begin"
+  "es": "pulsa para saltar",
+  "en": "press to skip"
  },
  "options.master": {
   "es": "Volumen general",
@@ -172,8 +188,8 @@
   "en": "Ambience"
  },
  "hud.skip.touch": {
-  "es": "toca para empezar",
-  "en": "tap to begin"
+  "es": "toca para saltar",
+  "en": "tap to skip"
  },
  "options.toggle.touch": {
   "es": "Agarre: tocar para alternar (en vez de mantener)",

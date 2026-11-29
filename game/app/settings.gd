@@ -49,6 +49,8 @@ func apply() -> void:
 		AudioServer.set_bus_mute(bus, values[key] <= 0.0)
 	InputSource.register(values.bindings)
 	if DisplayServer.get_name() != "headless":
-		var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if values.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
+		# En el móvil no hay ventana: pedirla apagaría el modo inmersivo y volverían las barras.
+		var full: bool = values.fullscreen or OS.has_feature("mobile")
+		var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if full else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != mode:
 			DisplayServer.window_set_mode(mode)
