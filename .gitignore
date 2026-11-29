@@ -5,6 +5,9 @@ build/
 # Plantilla de compilación de Android (se instala con game/publicar.sh)
 game/android/
 
+# iOS: generado por game/publicar-ios.sh (proyecto Xcode en build/)
+prototype/export_presets.cfg
+
 # Claves de firma: nunca al repositorio
 *.keystore
 *.jks
