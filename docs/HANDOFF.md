@@ -1,15 +1,14 @@
-# Traspaso: Ink Grap (estado a 2026-11-27, tarde)
+# Traspaso: Ink Grap (estado a 2026-11-29)
 
 Para el agente que continúe el proyecto. Lee esto, luego `CLAUDE.md`.
 
 ## Qué es
 
-Videojuego 2D de plataformas de precisión sobre manuscritos japoneses y chinos, en Godot 4, para publicarse en Steam. El jugador es una gota de tinta. El autor quiere un juego comercial con calidad de producción alta, no más demostraciones.
+Videojuego 2D de plataformas de precisión sobre manuscritos japoneses y chinos, en Godot 4, para publicarse en Steam y Google Play. El jugador es una gota de tinta, dibujada como un pequeño ninja. El autor quiere un juego comercial con calidad de producción alta, no más demostraciones.
 
-- Proyecto: `~/SideProjects/InkGrap`
-- Godot: `~/Downloads/Godot_v4.7.2-stable_linux.x86_64`
-- El terminal del agente no tiene pantalla; usar `xvfb-run` (render por software)
-- `~/SideProjects/GameFactory-3A` es otro repositorio, solo referencia de lectura
+- Godot 4.7.2. Los guiones usan `$GODOT`; si no está definida, buscan el ejecutable en `~/Downloads/`
+- Sin pantalla, usar `xvfb-run` (render por software)
+- `GameFactory-3A` es otro repositorio, referencia opcional de solo lectura
 
 ## Cómo trabaja el autor
 
@@ -33,25 +32,40 @@ Videojuego 2D de plataformas de precisión sobre manuscritos japoneses y chinos,
 |---|---|
 | `game/` | Producción. `probar.sh` sin fallos el 2026-11-27 con los ocho recorridos (267 comprobaciones) |
 | `prototype/`, `prototype-v1/` | Congelados; no modificar |
-| Git | Todo guardado en la rama `produccion` (autorizado el 2026-11-27, por la tarde). Sin remoto; las capturas de `vistas/` van en un commit propio |
+| Git | Remoto `origin` desde el 2026-11-29 (`produccion` y `main`). `vistas/` (capturas y vídeos) queda fuera del repositorio y se retiró de su historial |
 | Contenido | `r1-01`..`r8-01`. Solo `r2-01` se diseñó a mano; los demás los construyó `tools/forge.gd` desde `tools/recetas/`. **No consta que nadie haya jugado los siete generados** |
 | Arte de los recorridos | [Iteración aprobada](design/direccion-artistica-iteracion.md) y ejecutada. **El autor no ha visto aún el resultado** |
-| Arte de menús | Sin cambios. Material para un compañero en `vistas/para-companero/` |
+| Interfaz | 2026-11-28: [letra y botones pintados](../game/arte/README.md) y vista que llena la pantalla. **El autor no lo ha visto aún** |
+| Arte de menús | Portada ensanchada para pantallas alargadas; el centro mantiene la composición. Las capturas locales de `vistas/para-companero/` son anteriores a la interfaz nueva |
+| Protagonista | Ninja de tinta, solo visual ([diseño](design/protagonista.md)). **El autor no lo ha visto aún** |
+| Animación | 2026-11-28: [revisión completa](design/animacion-informe.md) (protagonista, efectos, cámara, paisaje, transiciones) y segunda entrega de [menús y niveles](design/animacion.md) (`vistas/menus-y-niveles/`). Física intacta. **El autor no la ha visto.** Grabaciones en `vistas/animacion/` |
+| Google Play | 2026-11-28: [materiales](../tienda/README.md) y AAB firmado (`com.daviddevgt.inkgrap`). Faltan correo, publicar la privacidad y probar en un teléfono. Nada subido |
 | Audio | Primera entrega integrada. **El autor no la ha escuchado**. [Informe](design/audio-informe.md) |
 | Rendimiento | Solo medido por software; falta `./game/medir.sh` en la GPU real |
 | Mando | Solo probado con eventos simulados |
+| Android | Toque, botones de pausa y zoom, "atrás" e icono; solo probado con eventos simulados. Sin franjas (comprobado en 20 : 9, 21 : 9 y 4 : 3 por software). Pendiente en un teléfono real: tamaño del personaje, botones y letra, y márgenes de cámara frontal y esquinas |
 
 ## Órdenes
 
 ```bash
 ./game/jugar.sh
 ./game/probar.sh                 # todas las pruebas (varios minutos)
+./arte/produccion/efectos.py     # texturas de efectos
+./arte/produccion/ambiente.py    # paisaje animado y máscaras de viento (tras cambiar un nivel)
+./arte/produccion/menu.py        # máscaras de la portada y del título (tras cambiarlos)
 ./game/editor.sh p1-01           # editor
 ./game/medir.sh                  # rendimiento en pantalla real
+./game/publicar.sh               # AAB firmado para Google Play (ver tienda/README.md)
+# Windows (sale en game/build/windows/, ignorado por git):
+# $GODOT --headless --path game --export-release Windows build/windows/InkGrap.exe
+# Android, APK de depuración con controles táctiles (requiere JDK 17 y el SDK; sin probar en aparato):
+# $GODOT --headless --path game --export-debug Android build/android/InkGrap.apk
 ./game/tools/resumen.py          # resumen de partidas
 ./audio/produccion/producir.py   # regenerar el audio (no editar los archivos a mano)
 ./audio/produccion/verificar.py  # medidas de los recursos
 ./arte/produccion/pintar.py      # título, portada e ilustraciones sueltas
+./arte/produccion/alfabeto.py      # letra de la interfaz (unos 30 s)
+./arte/produccion/interfaz.py      # botones, hojas, casillas y deslizadores
 ./arte/produccion/laminas.py     # láminas de los recorridos (todas menos r2-01; unos 2 min y 6 GB cada una)
 ./arte/produccion/laminas.py r4-01
 ./game/tools/forjar.sh r3-01     # construir un recorrido que no exista, en 2 núcleos
@@ -97,7 +111,7 @@ El autor es el único que ha jugado. En `c2-01` (33 registros):
 1. ¿La cámara ayudó a anticipar o estorbó?
 2. ¿El recorrido parece un manuscrito y tiene ritmo?
 3. ¿Se aprueban saltos largos que solo se logren conservando la velocidad de Corriente?
-4. ¿Se lleva `produccion` a `main`? ¿Se configura un remoto de respaldo?
+4. ¿Se lleva `produccion` a `main`?
 5. ¿Quién ilustra? ¿Se graban intérpretes y materiales reales?
 8. Audio: ¿se aprueban la tradición musical y P30–P35 tras escuchar?
 6. ¿Se aprueba la premisa de "la página inacabada"? (`direccion-creativa.md`)
@@ -105,7 +119,7 @@ El autor es el único que ha jugado. En `c2-01` (33 registros):
 
 ## Siguiente paso recomendado (propuesta, no aprobado)
 
-1. Copia fuera del equipo (no hay remoto).
+1. Copia fuera del equipo de la clave de firma (`tienda/README.md`).
 2. Que el autor juegue los ocho y opine del arte.
 3. `tools/check.gd` sobre los recorridos generados (no se ejecutó tras construirlos).
 4. Medir en la GPU real.
@@ -120,6 +134,6 @@ El autor es el único que ha jugado. En `c2-01` (33 registros):
 - La generación de recorridos satura el equipo si se lanzan varios procesos: usar `tools/forjar.sh`.
 - Las cifras de margen temporal de `evaluacion.md` estaban mal (ya anotado allí).
 - El 2026-11-26 a las 17:37 la máquina se reinició y dejó archivos vacíos. Hacer `sync` tras cambios grandes.
+- La animación no debe escribir en la simulación: comprobar con `tools/trace.gd -- --game` y `tests/test_anim.gd`.
 - No tocar `progreso.json` ni los registros del autor; las pruebas usan rutas `prueba_*`.
-- Quedan sin uso `game/levels/` y `game/tests/solutions/0*.json`; un control de seguridad bloqueó borrarlos y el borrado quedó en manos del autor.
 - Nombre: "Ink Grap" puede leerse como errata de *Grab*; pendiente de revisar.

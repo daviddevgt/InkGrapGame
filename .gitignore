@@ -2,7 +2,30 @@
 .godot/
 *.translation
 build/
+# Plantilla de compilación de Android (se instala con game/publicar.sh)
+game/android/
+
+# Claves de firma: nunca al repositorio
+*.keystore
+*.jks
+firma.env
 
 # Sistema y secretos
 .DS_Store
 .env
+
+# Python
+__pycache__/
+*.pyc
+
+# Material de revisión (capturas y vídeos): se regenera y no se versiona
+vistas/
+*.avi
+
+# Paquetes compilados
+*.apk
+*.aab
+*.idsig
+
+# Ajustes locales de herramientas
+.claude/

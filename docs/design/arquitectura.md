@@ -27,6 +27,8 @@ game/
 | `size`, `rests` en la página | Mundo mayor que la pantalla y puntos de descanso |
 | `Sim.segment` | Al llegar a un descanso la gota queda quieta; el tramo empieza desde un estado fijo y repetible |
 | `view/camera_rig.gd` | Encuadre; ver [cámara](camara.md) |
+| `view/hero_view.gd` | Dibujo y animación del protagonista; solo lee la simulación ([diseño](protagonista.md)) |
+| `view/motion.gd`, `ink_fx.gd`, `ambient.gd`, `app/wash.gd` | Muelles, efectos de tinta, vida del paisaje y transiciones ([animación](animacion.md)) |
 | `view/scenery.gd` | Escenario descrito en `scenery` y motivos en cada trazo (`motif`) |
 | `view/baked_canvas.gd` | Papel y escenario pintados una vez en baldosas de 2048 px |
 | `tome` en un trazo | Remate que detiene la gota |
@@ -43,7 +45,7 @@ Guardado: último descanso y lo pintado hasta él.
 | Tema | Decisión | Motivo |
 |---|---|---|
 | Física | Propia, 120 Hz | Repetibilidad |
-| Fluidez | Interpolación en la vista | Cualquier frecuencia de pantalla |
+| Fluidez | Interpolación en la vista; animación con muelles exactos o paso fijo | Cualquier frecuencia de pantalla |
 | Contenido | Un JSON por página, validado | Editable y revisable sin tocar código |
 | Repeticiones | Una solución guardada por página | Detecta cambios de física que rompan contenido |
 | Planificador | Un plan de decisiones medidas desde cada contacto | Busca soluciones y mide márgenes |
@@ -51,7 +53,8 @@ Guardado: último descanso y lo pintado hasta él.
 | Obras | Se guarda la trayectoria; la pintura se reconstruye | Poco espacio; se puede mejorar el arte |
 | Sonido | Archivos generados fuera del juego y descritos en datos ([audio](audio.md)) | Cambiar o añadir sonidos sin tocar las mecánicas |
 | Textos | Interfaz en un archivo; cada página con sus textos | Traducción |
-| Entrada | Acciones reasignables; mando como puntero virtual | La simulación no distingue dispositivos |
+| Entrada | Acciones reasignables; mando como puntero virtual; en táctil, el puntero es el dedo y los botones en pantalla no agarran | La simulación no distingue dispositivos |
+| Pantalla | La vista mide al menos 1280 × 800 y crece por el lado que sobre (`expand`). La cámara y los menús usan el tamaño real; 1280 × 800 es solo la composición de referencia. En móvil se respeta la zona segura | Llenar cualquier pantalla sin deformar ni cambiar la física |
 
 ## Flujo para crear una página
 

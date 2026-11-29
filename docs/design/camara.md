@@ -47,6 +47,10 @@ Una página puede describir en `views`, para cada tramo, zonas de encuadre y una
 
 La regla de precisión no cambia: el tirón se mide en píxeles de pantalla.
 
+## Inercia e impacto (2026-11-28, sin validar)
+
+La anticipación usa la velocidad suavizada y mira algo más abajo al caer; el zoom arranca y frena. En golpes fuertes, salidas potentes, derrota contra mancha, descansos y sello final la imagen se sacude un máximo de 5 px durante 0,34 s y se acerca hasta un 1,6 %. Nunca al apuntar ni con «reducir efectos». No cambia la medida del puntero. Detalle en [animación](animacion.md).
+
 ## Comprobado y no comprobado
 
 Comprobado por programa en el recorrido: la gota siempre en pantalla, sin saltos (máximo ≈1100 px/s), la meta siguiente visible desde cada descanso. **No comprobado:** comodidad, mareo y si permite anticipar. Requiere personas.

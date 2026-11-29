@@ -135,6 +135,33 @@ Tomadas por delegación al construirlo (**revisables**):
 
 | 2026-11-27 | La gota colisiona como un círculo; un personaje con cola, patas o estela vale si el cuerpo es compacto y redondeado y lo que sobresale es decorativo. Criterio para las propuestas de personaje | Autor |
 
+| 2026-11-27 | En `r8-01`, tramo 8, la mancha de (2547, 1178) pasa de radio 73 a 50, sin tocar el resto. Registros del autor: 48 de 116 intentos morían en ella; repetidos con el radio nuevo, ninguno | Autor |
+
+| 2026-11-27 | Encargado el rediseño **solo visual** del protagonista como pequeño ninja de tinta, sin tocar física, controles, cámara ni niveles; sin commit. [Resultado](protagonista.md), implementado y pendiente de que el autor lo apruebe; sus detalles se decidieron por delegación | Autor |
+
+| 2026-11-27 | Encargado el APK de Android con controles táctiles: toque, botones de pausa y zoom, "atrás", textos e icono, sin tocar física ni niveles. Botones en vez de pellizco y franjas laterales sin resolver: propuesta del agente, revisable al probarlo | Autor |
+
+| 2026-11-28 | Encargado que el juego aproveche toda la pantalla de Android, mejorar los botones y sustituir las fuentes por letra dibujada a mano como la del título; sin commit | Autor |
+
+| 2026-11-28 | Cómo se resolvió lo anterior (**propuesta del agente, pendiente de que el autor lo apruebe**): la vista se amplía según la pantalla, sin franjas ni deformar, en todas las plataformas; en pantallas alargadas se ve más recorrido a los lados; portada repintada más ancha; letra propia pintada con el pincel del título en toda la interfaz, salvo el texto de licencias; botones, casillas y deslizadores pintados y más grandes; menús de pausa y opciones en columnas | Agente |
+
+## Animación (por delegación, revisables)
+
+Encargo del autor (2026-11-28): revisar y construir todo el lenguaje de animación sin tocar mecánicas, física, niveles ni controles, sin 2.5D y sin commit. Detalle en [animacion.md](animacion.md); resultado en [animacion-informe.md](animacion-informe.md). **El autor aún no lo ha visto.**
+
+| # | Decisión | Motivo |
+|---|---|---|
+| P53 | La presentación solo lee la simulación; muelles exactos o de paso fijo | Misma física y mismo aspecto a cualquier refresco |
+| P54 | Sin anticipaciones que retrasen: la postura de apuntado es la anticipación | No alterar tiempos ni controles |
+| P55 | El «rebote» es recuperación elástica del cuerpo. Se retiró el trazo que cedía al golpe: el autor lo vio como un redibujado | La física no tiene rebote y no se añade |
+| P56 | Sacudida de cámara de 5 px como máximo, nunca al apuntar | Peso sin perder precisión |
+| P57 | La vida del paisaje se dibuja encima de las láminas, sin repintarlas, y detrás de lo jugable; incluye `r2-01` con grullas, plumas y bruma | Respetar el arte de referencia |
+| P58 | «Reducir efectos» apaga también el ambiente, las transiciones y la sacudida | Un solo ajuste, sin opciones nuevas |
+| P59 | La rotura en gotas sustituye a la postura de dolor congelada; los tiempos de fallo no cambian | Que la derrota se lea |
+| P60 | La estela de línea y las salpicaduras circulares se sustituyen por trazos y gotas pintados | Identidad de tinta |
+| P61 | Segundo encargo (menús y niveles): la pintura se mueve con un sombreador y máscaras generadas por su propio código, en lugar de superponer adornos | Mover lo que existe sin tocar los originales ni inventar elementos |
+| P62 | El título se revela en el orden de sus pinceladas; el dibujo final es idéntico | Entrada de tinta sin rediseñar |
+
 ## Evaluación de salida del prototipo
 
 Resultado: faltan fundamentos ([evaluación](evaluacion.md)). Base técnica creada en `game/`. Compuerta G1 pendiente. **La etapa 1 sigue abierta hasta que el autor decida.**

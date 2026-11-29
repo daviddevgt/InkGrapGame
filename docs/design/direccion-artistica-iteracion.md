@@ -2,7 +2,7 @@
 
 **Estado (2026-11-27): APROBADO por el autor**, para ejecutarse completo. Los apartados 1 y 2 describen el arte **antes** de la iteración.
 
-Material revisado: vista completa y tres encuadres de juego (tramos 1, 4 y 7) de r1-01 a r7-01. **r8-01 aún no está construido.** Capturas y huella de la geometría en `vistas/antes/`.
+Material revisado: vista completa y tres encuadres de juego (tramos 1, 4 y 7) de r1-01 a r7-01. **r8-01 aún no está construido.** Capturas y huella de la geometría en `vistas/antes/` (local; las carpetas de `vistas/` no se versionan).
 
 ## 1. Por qué funciona r2
 

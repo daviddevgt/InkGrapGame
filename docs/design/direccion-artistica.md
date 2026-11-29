@@ -53,7 +53,10 @@ Nombres tradicionales con base documentada; los valores en pantalla son aproxima
 | Uso | Fuente | Razón |
 |---|---|---|
 | Nombre del juego | Letras propias, pintadas | Ninguna fuente revisada tenía presión, cerdas ni blanco volante |
-| Menús, indicaciones y textos | Shippori Mincho Medium | Letra de libro impreso en xilografía; legible a 14 px y con todo el español |
+| Menús, botones, indicaciones y textos | Letra propia «Ink Grap Pincel», pintada con el mismo pincel (2026-11-28) | El autor pidió letra dibujada a mano, como el título |
+| Texto de licencias y signos que falten | Shippori Mincho Medium | Legible en texto largo y pequeño |
+
+Botones, hojas, casillas y deslizadores son piezas pintadas (`arte/produccion/interfaz.py`). El elegido se moja en bermellón; lo que no cambia de fondo lleva un marco bermellón.
 
 Shippori Mincho tiene licencia SIL OFL 1.1 ([detalle](../../game/fuentes/README.md)); es de autoría japonesa y el estilo *mincho* procede de la imprenta china de época Ming.
 
