@@ -16,11 +16,31 @@ import paisaje
 from taller import MALAQUITA, SS, TINTA, Sheet, fbm, noise, rng, smooth, spline
 
 SCREEN = (1280, 800)
-W, H = SCREEN
-GX = (np.arange(W * SS) + 0.5) / SS
+# La portada se pinta con dos alas para llenar pantallas alargadas (hasta 2,4 : 1).
+# La composición original ocupa de x=0 a x=1280; las alas quedan fuera.
+WING = 320
+W, H = SCREEN[0] + WING * 2, SCREEN[1]
+GX = (np.arange(W * SS) + 0.5) / SS - WING
 GY = (np.arange(H * SS) + 0.5)[:, None] / SS
 XX = np.broadcast_to(GX, (H * SS, W * SS))
 YY = np.broadcast_to(GY, (H * SS, W * SS))
+
+
+class Plane(Sheet):
+    """Hoja del ancho de la portada, dibujada en las coordenadas de la composición."""
+
+    def __init__(self):
+        super().__init__(W, H)
+
+    def brush(self, points, *args, **kwargs):
+        super().brush(np.asarray(points, float) + [WING, 0], *args, **kwargs)
+
+    def wash(self, polygon, *args, **kwargs):
+        super().wash(np.asarray(polygon, float) + [WING, 0], *args, **kwargs)
+
+    def put(self, other, x, y, opacity=1.0):
+        # Entre hojas del mismo ancho las coordenadas ya coinciden.
+        super().put(other, x if isinstance(other, Plane) else x + WING, y, opacity)
 
 
 def mix(a, b, t):
@@ -57,10 +77,10 @@ class Form:
         self.top = np.where(inside, np.nan_to_num(self.y, nan=H * 2.0), H * 2.0)
         self.depth = YY - self.top[None, :]
         self.mask = smooth(-0.8, 0.8, self.depth)
-        self.layer = Sheet(W, H)
+        self.layer = Plane()
 
     def at(self, x):
-        i = int(np.clip(x * SS, 0, W * SS - 1))
+        i = int(np.clip((x + WING) * SS, 0, W * SS - 1))
         return float(self.top[i])
 
     def body(self, colors, crest, floor, reach, foot, grain=0.5, light=0.0):
@@ -236,7 +256,13 @@ FAR_INK = (92, 94, 98)
 
 def far_plane(page):
     # La más remota: apenas una aguada sin contorno que cruza el horizonte.
-    f = Form("lejos-a", [(-60, 520), (40, 462), (96, 452), (150, 478), (238, 497), (318, 470), (372, 434),
+    # Ala izquierda: la aguada remota sigue más allá del borde.
+    f = Form("lejos-ala", [(-400, 505), (-318, 452), (-262, 438), (-196, 470), (-122, 424), (-70, 436), (4, 492),
+                           (90, 560)], rough=5.0)
+    f.body([(128, 128, 128), FAR_WARM], crest=0.34, floor=0.04, reach=54, foot=(505, 588), grain=0.42)
+    f.lay(page, (530, 600))
+    mist(page, -240, 546, 300, 46, 0.6, 3)
+    f = Form("lejos-a", [(-170, 596), (-112, 546), (-60, 520), (40, 462), (96, 452), (150, 478), (238, 497), (318, 470), (372, 434),
                          (424, 428), (470, 452), (545, 405), (600, 372), (648, 381), (700, 424), (790, 405),
                          (880, 440), (990, 520)], rough=5.0)
     f.body([FAR_WARM, (128, 128, 128)], crest=0.30, floor=0.04, reach=52, foot=(505, 585), grain=0.42)
@@ -257,9 +283,10 @@ def far_plane(page):
     f.lay(page, (528, 600))
     # Hombro lejano que asoma por el borde derecho.
     f = Form("lejos-c", [(1075, 470), (1120, 352), (1152, 302), (1186, 292), (1214, 316), (1246, 300),
-                         (1290, 332), (1340, 420)], rough=6.0)
+                         (1290, 332), (1348, 372), (1392, 346), (1446, 358), (1512, 430), (1580, 452),
+                         (1660, 540)], rough=6.0)
     f.body([FAR_BLUE, FAR_WARM], crest=0.40, floor=0.06, reach=70, foot=(470, 590), grain=0.42)
-    f.crest(FAR_INK, 2.8, 0.40, [(1130, 1200), (1236, 1281)], dry=(0.3, 0.7))
+    f.crest(FAR_INK, 2.8, 0.40, [(1130, 1200), (1236, 1290), (1368, 1440)], dry=(0.3, 0.7))
     f.lay(page, (520, 600))
 
 
@@ -299,14 +326,15 @@ def mid_plane(page):
     f = Form("medio-espolon", [(580, 612), (634, 548), (668, 522), (700, 482), (738, 466), (762, 478),
                                (792, 450), (822, 408), (848, 396), (872, 413), (902, 460), (944, 478),
                                (990, 440), (1022, 396), (1052, 386), (1076, 406), (1100, 442), (1126, 456), (1150, 450),
-                               (1196, 428), (1238, 414), (1290, 440), (1340, 520)], rough=7.0)
+                               (1196, 428), (1238, 414), (1290, 440), (1346, 478), (1398, 452), (1452, 470), (1520, 534),
+                               (1600, 600)], rough=7.0)
     f.body([SAGE, STONE], crest=0.66, floor=0.12, reach=56, foot=(500, 596), grain=0.5, light=0.22)
     f.shade([(848, 398), (866, 440), (856, 482), (884, 532), (880, 580)], 70, GREEN_GREY, 0.42)
     f.shade([(740, 468), (752, 502), (736, 540), (754, 578)], 48, GREEN_GREY, 0.34)
     f.shade([(1052, 388), (1068, 430), (1058, 470), (1090, 540)], 74, GREEN_GREY, 0.46)
     f.shade([(1238, 416), (1250, 466), (1232, 520)], 60, MID_INK, 0.24)
     f.crest(MID_INK, 5.2, 0.70, [(668, 742), (770, 852), (846, 904), (990, 1058), (1070, 1104), (1176, 1246),
-                                 (1244, 1281)])
+                                 (1244, 1292), (1380, 1446)])
     f.ridge_fold([(848, 397), (836, 430), (848, 456), (824, 494), (828, 528)], MID_INK, 3.8, 0.56)
     f.ridge_fold([(738, 468), (724, 494), (728, 520), (704, 548)], MID_INK, 3.0, 0.48)
     f.ridge_fold([(1050, 388), (1040, 424), (1056, 450), (1036, 494), (1044, 530)], MID_INK, 4.2, 0.58)
@@ -334,13 +362,14 @@ def near_plane(page):
     # Cantiles bajos y cálidos a la orilla, detrás del peñasco del pino.
     f = Form("cerca-cantil", [(952, 622), (972, 584), (990, 558), (1008, 540), (1030, 546), (1046, 530),
                               (1070, 527), (1082, 538), (1106, 544), (1124, 530), (1146, 500), (1170, 478),
-                              (1196, 472), (1214, 488), (1228, 470), (1258, 456), (1300, 466), (1350, 500)],
+                              (1196, 472), (1214, 488), (1228, 470), (1258, 456), (1300, 466), (1350, 500), (1384, 492),
+                              (1420, 522), (1474, 514), (1530, 556), (1620, 630)],
              rough=7.5)
     f.body([OLIVE, UMBER], crest=0.88, floor=0.40, reach=54, foot=(584, 632), grain=0.5, light=0.18)
     f.shade([(1066, 530), (1078, 552), (1066, 574), (1086, 610)], 48, NEAR_INK, 0.42)
     f.shade([(1190, 474), (1208, 520), (1196, 566), (1220, 612)], 66, NEAR_INK, 0.46)
     f.shade([(1006, 540), (1014, 568), (1000, 604)], 30, NEAR_INK, 0.34)
-    f.crest(NEAR_INK, 6.0, 0.74, [(976, 1012), (1022, 1052), (1064, 1084), (1122, 1150), (1160, 1198), (1226, 1281)],
+    f.crest(NEAR_INK, 6.0, 0.74, [(976, 1012), (1022, 1052), (1064, 1084), (1122, 1150), (1160, 1198), (1226, 1290), (1310, 1352), (1396, 1450), (1486, 1528)],
             dry=(0.15, 0.62))
     f.ridge_fold([(1058, 529), (1050, 548), (1060, 564), (1042, 590)], NEAR_INK, 4.6, 0.66)
     f.ridge_fold([(1180, 476), (1168, 502), (1178, 528), (1156, 566), (1160, 592)], NEAR_INK, 5.0, 0.68)
@@ -365,10 +394,11 @@ def crag(page):
     """Peñasco del pino: tres bloques encajados, de atrás adelante."""
     foot = (742, 806)
     f = Form("penasco-fondo", [(1126, 830), (1150, 760), (1166, 668), (1188, 626), (1222, 612), (1246, 574), (1264, 560),
-                               (1290, 566), (1340, 600)], rough=6.0)
+                               (1290, 566), (1340, 600), (1388, 590), (1436, 628), (1500, 622), (1560, 672),
+                               (1660, 760)], rough=6.0)
     f.body([ROCK_GREY, ROCK_WARM], crest=0.94, floor=0.62, reach=60, foot=foot, grain=0.42)
     f.shade([(1262, 562), (1272, 616), (1258, 672), (1280, 760)], 56, NEAR_INK, 0.4)
-    f.crest(NEAR_INK, 7.0, 0.8, [(1168, 1224), (1230, 1281)])
+    f.crest(NEAR_INK, 7.0, 0.8, [(1168, 1224), (1230, 1292), (1306, 1372), (1396, 1452), (1480, 1548)])
     f.hemp([(1262, 580), (1268, 640), (1258, 710)], NEAR_INK, 24, 14, (10, 28), 0.5, 2.8)
     f.dots([(1262, 5), (1226, 6)], NEAR_INK, 12, (2.8, 5.4), 0.72)
     f.scumble([(1262, 574), (1270, 640), (1258, 720)], NEAR_INK, 24, 14, (16, 40), 13.0, 0.55, 0.45)
@@ -376,12 +406,12 @@ def crag(page):
 
     f = Form("penasco-mayor", [(1030, 770), (1044, 712), (1056, 678), (1082, 668), (1098, 638), (1126, 622),
                                (1160, 618), (1196, 628), (1214, 652), (1244, 660), (1262, 694), (1300, 710),
-                               (1340, 760)], rough=5.0)
+                               (1348, 698), (1394, 734), (1450, 744), (1520, 800), (1580, 850)], rough=5.0)
     f.body([ROCK_WARM, (176, 146, 102)], crest=0.93, floor=0.66, reach=46, foot=foot, grain=0.46, light=0.14)
     f.shade([(1162, 620), (1148, 662), (1170, 694), (1152, 740), (1164, 790)], 74, UMBER, 0.55)
     f.shade([(1098, 642), (1108, 676), (1092, 710), (1104, 760)], 38, NEAR_INK, 0.34)
     f.shade([(1214, 654), (1226, 700), (1210, 756)], 52, NEAR_INK, 0.46)
-    f.crest(NEAR_INK, 7.8, 0.80, [(1040, 1078), (1088, 1134), (1146, 1196), (1206, 1240), (1252, 1281)],
+    f.crest(NEAR_INK, 7.8, 0.80, [(1040, 1078), (1088, 1134), (1146, 1196), (1206, 1240), (1252, 1300), (1316, 1380), (1398, 1446)],
             dry=(0.08, 0.58))
     f.ridge_fold([(1160, 621), (1146, 646), (1154, 664), (1134, 690), (1142, 716), (1122, 752)], NEAR_INK, 6.0, 0.72)
     f.ridge_fold([(1098, 641), (1102, 664), (1084, 690), (1086, 722)], NEAR_INK, 4.6, 0.64)
@@ -494,14 +524,14 @@ def _cut(page, polygons, amount=1.0):
     mask = Image.new("L", (W * SS, H * SS), 0)
     draw = ImageDraw.Draw(mask)
     for polygon in polygons:
-        draw.polygon([tuple(p * SS) for p in polygon], fill=255)
+        draw.polygon([tuple((p + [WING, 0]) * SS) for p in polygon], fill=255)
     page.a *= 1 - amount * ndimage.gaussian_filter(np.asarray(mask, float) / 255.0, SS)
 
 
 def pine(page):
-    s = Sheet(W, H)
+    s = Plane()
     # Ramas del fondo, más pálidas.
-    back = Sheet(W, H)
+    back = Plane()
     far_wood, wood = [], []
     _limb(back, [(1188, 372), (1212, 340), (1206, 322), (1236, 300), (1262, 296)], [11, 8, 6, 4, 2], "pino-fondo-a", far_wood)
     _pad(back, 1254, 288, 56, 24, "pino-copa-fa", 0.85)
@@ -550,7 +580,7 @@ def pine(page):
 
 def cover():
     """Título en el cielo, menú sobre la bruma y el paisaje hacia la derecha."""
-    page = Sheet(*SCREEN)
+    page = Plane()
 
     def place(element, x, y, scale=1.0, opacity=1.0, flip=False, knock=0.0):
         sheet, anchor, _ = element
@@ -566,7 +596,7 @@ def cover():
         left, top = x - anchor[0] * scale, y - anchor[1] * scale
         if knock:
             # Despeja lo que quedaría transparentándose a través de la figura.
-            cut = Sheet(*SCREEN)
+            cut = Plane()
             cut.put(layer, left, top)
             solid = np.clip(ndimage.gaussian_filter(cut.a, 2.0 * SS) * 1.25, 0, 1)
             page.a *= 1 - knock * solid
@@ -584,13 +614,21 @@ def cover():
     place(paisaje.birds("portada-aves", 300, 100), 930, 78, 0.72, 0.75)
     # Agua en primer término, desde la bruma.
     place(paisaje.water("portada-agua", 1400, 220), -60, 612, 1.0, 1.0)
+    # El agua continúa por las alas.
+    place(paisaje.water("portada-agua-izquierda", 620, 220), -430, 612)
+    place(paisaje.water("portada-agua-derecha", 520, 220), 1200, 612)
     place(paisaje.pavilion("portada-pabellon"), 862, 614, 0.64, knock=0.92)
     place(paisaje.boat("portada-barca"), 625, 712, 0.62)
     # Primer plano: peñasco y pino que enmarcan.
     crag(page)
     pine(page)
     place(paisaje.bamboo("portada-bambu", 330), 55, 816, 0.82, 0.8)
-    corner = Sheet(*SCREEN)
+    corner = Plane()
     paisaje.rock(corner, 40, 800, 250, 90, "portada-esquina", MALAQUITA)
     page.put(corner, 0, 0)
+    # Ala izquierda: otra orilla con bambú, para que el borde no quede vacío.
+    place(paisaje.bamboo("portada-bambu-ala", 300), -232, 812, 0.86, 0.74, flip=True)
+    shore = Plane()
+    paisaje.rock(shore, -218, 804, 300, 104, "portada-orilla", MALAQUITA)
+    page.put(shore, 0, 0)
     return page

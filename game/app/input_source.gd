@@ -18,12 +18,18 @@ const PAD_DEAD := 0.12
 var toggle := false
 var sensitivity := 1.0
 var using_pad := false
+var shields: Array = []      # botones en pantalla: pulsar sobre ellos no agarra
+var touch := false           # el puntero es el dedo, no el ratón del sistema
 
 var _latch := false
 var _toggled := false
 var _was_held := false
 var _held_before := false
 var _anchor := Vector2.INF
+var _down := false
+var _shielded := false       # la pulsación en curso empezó sobre un botón
+var _pointer := Vector2.ZERO  # último toque o clic, en coordenadas de la vista
+var _press_at := Vector2.INF  # dónde empezó la pulsación; INF si no fue con puntero
 
 func _ready() -> void:
 	Input.use_accumulated_input = false
@@ -53,6 +59,8 @@ static func decode(code: String) -> InputEvent:
 		"m":
 			var e := InputEventMouseButton.new()
 			e.button_index = n
+			# Cualquier ratón, incluido el que Godot emula a partir del toque.
+			e.device = -1
 			return e
 		"k":
 			var e := InputEventKey.new()
@@ -95,12 +103,26 @@ func reset() -> void:
 	_was_held = false
 	_held_before = false
 	_anchor = Vector2.INF
+	_down = false
+	_shielded = false
+
+func _on_shield(at: Vector2) -> bool:
+	for control in shields:
+		if is_instance_valid(control) and control.is_visible_in_tree() and control.get_global_rect().has_point(at):
+			return true
+	return false
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.4):
 		using_pad = true
 	elif event is InputEventMouse or event is InputEventKey:
 		using_pad = false
+	if event is InputEventMouse:
+		_pointer = event.position
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_press_at = event.position
+	elif (event is InputEventKey or event is InputEventJoypadButton) and event.is_pressed():
+		_press_at = Vector2.INF
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("grip") and not event is InputEventJoypadMotion:
@@ -109,12 +131,20 @@ func _unhandled_input(event: InputEvent) -> void:
 ## [agarre, puntero]. El motor entrega la entrada una vez por fotograma.
 func sample(canvas: CanvasItem) -> Array:
 	var pressed := Input.is_action_pressed("grip") or _latch
+	if pressed and not _down:
+		_shielded = _on_shield(_press_at)
+	_down = pressed
+	if _shielded:
+		pressed = false
+		_latch = false
 	var raw: Vector2
 	if using_pad:
 		var stick := Vector2(Input.get_joy_axis(0, JOY_AXIS_LEFT_X), Input.get_joy_axis(0, JOY_AXIS_LEFT_Y))
 		if stick.length() < PAD_DEAD:
 			stick = Vector2.ZERO
 		raw = PAD_BASE + stick.limit_length(1.0) * Sim.MAX_PULL
+	elif touch:
+		raw = canvas.get_canvas_transform().affine_inverse() * _pointer
 	else:
 		raw = canvas.get_global_mouse_position()
 	return process(pressed, raw)

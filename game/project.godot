@@ -3,6 +3,8 @@ config_version=5
 [application]
 
 config/name="Ink Grap"
+config/icon="res://arte/icono/icono.png"
+config/quit_on_go_back=false
 run/main_scene="res://app/main.tscn"
 config/features=PackedStringArray("4.7")
 
@@ -11,7 +13,8 @@ config/features=PackedStringArray("4.7")
 window/size/viewport_width=1280
 window/size/viewport_height=800
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [physics]
 
@@ -21,4 +24,5 @@ common/physics_ticks_per_second=120
 
 renderer/rendering_method="gl_compatibility"
 anti_aliasing/quality/msaa_2d=2
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.11, 0.14, 0.2, 1)

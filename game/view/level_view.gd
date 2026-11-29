@@ -13,8 +13,15 @@ const TOUR_GO := 0.9         # panorámica hasta el reto siguiente
 const TOUR_HOLD := 0.9
 const TOUR_BACK := 0.7
 const PLATES := "res://arte/laminas/"
+const WIND := "res://arte/viento/"
 const BLOT: Texture2D = preload("res://arte/mancha.png")
 const BLOT_BODY := 0.7       # radio del cuerpo respecto a medio lado de la textura
+const TRAIL := 26            # muestras de la estela
+const STAMP_FALL := 0.35     # cuándo empieza a bajar el sello final
+const STAMP_DOWN := 0.53     # y cuándo toca el papel
+const SPRAY_EVERY := 13.0    # px recorridos entre salpicaduras
+const GATHER_EVERY := 0.07
+const STREAK_EVERY := 0.045
 
 var sim: Sim
 var pointer := Vector2.ZERO
@@ -39,10 +46,14 @@ var _goals: Array = []
 var _static := Node2D.new()   # papel y escenario
 var _baked := BakedCanvas.new()
 var _art := Control.new()     # láminas pintadas, recortadas al manuscrito
+var _life := Ambient.new()    # lo que se mueve en el paisaje, detrás de lo jugable
 var _done := Node2D.new()    # pinceladas de los tramos ya logrados
 var _paint := Node2D.new()
 var _ink := Node2D.new()
 var _top := Node2D.new()
+var _fx := InkFx.new()        # salpicaduras y gotas
+var _hero := HeroView.new()    # el personaje, sobre la capa superior
+var _roll := Node2D.new()     # la montura del rollo tapa todo lo demás
 var _views: Array = []
 var _style := "tinta"
 var _previous := Vector2.ZERO
@@ -55,23 +66,40 @@ var _miss: Array = []           # [posición más cercana, meta] del último fal
 var _seen := 0
 var _age := 0.0                 # desde que se abrió la página
 var _stamp := -1.0              # desde el acierto
-var _squash := 0.0
-var _squash_speed := 0.0
 var _twang := {}                # vibración del trazo recién soltado
-var _splats: Array = []         # {"p", "age", "spread", "seed"}
+var _written := false           # la página ya está escrita: no se vuelve a escribir
+var _trail_alpha := 0.0
+var _winds: Array = []          # materiales de las láminas que se mecen
+var _wind_time := 0.0
+var _stir := 0.0                 # cuánto remueve la gota la vegetación a su paso
+var _spray := 0.0               # camino acumulado desde la última salpicadura
+var _gather := 0.0
+var _streak := 0.0
+var _rested_at := -1.0          # desde el último descanso alcanzado
+var _near_goal := 0.0
+var _quad := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+var _quad_color := PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE, Color.WHITE])
+var _quad_uv := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+## Partida en pausa: la gota y sus efectos se detienen; el paisaje sigue vivo.
+var frozen := false
+## Identificador de la página, para saber qué se mueve en su paisaje.
+var page_id := ""
 var _since_fail := 0.0
 var last_work := {}
 var _total := {}
 
 func _ready() -> void:
-	for node in [_static, _baked, _art, _done, _paint, _ink, _top]:
+	for node in [_static, _baked, _art, _life, _done, _paint, _ink, _top, _fx, _hero, _roll]:
 		add_child(node)
 	_top.draw.connect(_draw_top)
+	_roll.draw.connect(_draw_roll)
 
 func setup(simulation: Sim, level: Dictionary) -> void:
 	sim = simulation
+	_hero.sim = simulation
 	_style = level.composition
 	camera.setup(sim.size)
+	_fit_screen()
 	journey = sim.size.x > CameraRig.VIEW.x or sim.size.y > CameraRig.VIEW.y
 	_goals = sim.goals
 	_baked.clear()
@@ -99,6 +127,10 @@ func setup(simulation: Sim, level: Dictionary) -> void:
 	_ghost = PackedVector2Array()
 	_miss = []
 	_age = 0.0
+	_life.setup(Ambient.page(page_id), sim.size)
+	_fx.clear()
+	frozen = false
+	_written = false
 	last_work = {}
 	_total = {}
 	_path = PackedVector2Array()
@@ -118,6 +150,7 @@ var manual := false
 ## Láminas pintadas de la página.
 func _hang_plates(level: Dictionary) -> void:
 	_plates = []
+	_winds = []
 	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_art.clip_contents = true
 	_art.size = sim.size
@@ -133,8 +166,35 @@ func _hang_plates(level: Dictionary) -> void:
 		sprite.scale = Vector2.ONE * p.scale
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		sprite.modulate.a = 0.45 if high_contrast else 1.0
+		_sway(sprite, p)
 		_art.add_child(sprite)
 		_plates.append({"node": sprite, "home": p.pos, "depth": p.depth})
+
+## Las ramas, faroles, aves y aguas pintadas en la lámina se mueven según su máscara.
+func _sway(sprite: Sprite2D, plate: Dictionary) -> void:
+	var layer: String = (plate.file as String).get_file().get_slice("-", 0)
+	var info: Dictionary = Ambient.page(page_id).get("viento", {}).get(layer, {})
+	if info.is_empty():
+		return
+	var path: String = WIND + info.file + ".png"
+	if not ResourceLoader.exists(path):
+		push_error("arte: falta la máscara " + info.file)
+		return
+	var area := Rect2(info.origin[0], info.origin[1], info.size[0], info.size[1])
+	var mat := Wind.material(load(path), area, Rect2(plate.pos, sprite.texture.get_size() * plate.scale))
+	sprite.material = mat
+	_winds.append(mat)
+
+func _blow(delta: float, at: Vector2) -> void:
+	_wind_time += delta
+	var speed := sim.vel.length() if sim.state in [Sim.State.FLYING, Sim.State.RIDING] else 0.0
+	_stir = lerpf(_stir, clampf(speed / 700.0, 0.0, 1.0), Motion.toward(3.0, delta))
+	var strength := 0.0 if reduce_effects or high_contrast else 1.0
+	for mat in _winds:
+		mat.set_shader_parameter("time", _wind_time)
+		mat.set_shader_parameter("strength", strength)
+		mat.set_shader_parameter("passer", at)
+		mat.set_shader_parameter("passer_power", _stir)
 
 ## Lo lejano acompaña a la cámara: en el centro de la obra no hay desplazamiento.
 func _shift_plates() -> void:
@@ -170,9 +230,17 @@ func restart() -> void:
 	_current = sim.pos
 	_seen = 0
 	_stamp = -1.0
-	_squash = 0.0
-	_squash_speed = 0.0
 	_twang = {}
+	_trail_alpha = 0.0
+	_rested_at = -1.0
+	camera.calm()
+	_apply_options()
+	# Al abrir la página solo se coloca; tras un intento, la tinta se recompone.
+	if _age > 0.0:
+		_hero.respawn()
+		_fx.recompose(sim.pos)
+	else:
+		_hero.reset()
 
 ## Llamar después de cada paso de la simulación.
 func advance() -> void:
@@ -212,6 +280,7 @@ func _paint_static(level: Dictionary) -> Array:
 	return [paper, scenery]
 
 func _react(e: Dictionary) -> void:
+	_hero.react(e)
 	match e.tipo:
 		"descanso":
 			# El tramo logrado queda pintado y el rollo se sigue desplegando.
@@ -229,34 +298,71 @@ func _react(e: Dictionary) -> void:
 			_miss = []
 			_previous = sim.pos
 			_current = sim.pos
-			_splat(sim.pos, 1.4)
+			_hero.arrive(Vector2(e.pos[0], e.pos[1]))
+			_rested_at = 0.0
+			_fx.arrive(sim.pos, _goals[sim.segment - 1].radius)
+			_life.gust(sim.pos, 0.8)
+			camera.kick(Vector2(0, 3.0), 0.010)
 		"contacto":
 			_contacts.append(sim.pos)
-			_squash_speed += 3.0 + e.vel * 0.006
-			_splat(sim.pos, 0.4 + 1.6 * (1.0 - e.alineacion))
-		"ancla":
-			_squash_speed += 4.0
+			_contact(e)
 		"disparo":
-			_squash_speed -= 9.0
-			_splat(sim.pos, 1.0)
+			var power := clampf(e.vel / HeroView.TOP_SPEED, 0.0, 1.0)
+			var dir := sim.vel.normalized()
 			var st = sim.strokes[e.trazo]
 			_twang = {"id": e.trazo, "s": e.u * st.total, "age": 0.0,
-				"dir": sim.vel.normalized() * clampf(e.vel / 60.0, 3.0, 16.0)}
+				"dir": dir * clampf(e.vel / 60.0, 3.0, 16.0)}
+			# La tinta salta desde donde estaba el arco tensado.
+			_fx.launch(_hero.drawn_position(), dir, power)
+			_life.gust(sim.pos, power)
+			if power > 0.6:
+				var k := (power - 0.6) / 0.4
+				_kick(-dir * (1.5 + 2.5 * k), 0.006 + 0.008 * k)
 		"suelta", "extremo":
-			_squash_speed -= 5.0
-			_splat(sim.pos, 0.6)
+			_fx.release(sim.pos, sim.vel)
+		"remate":
+			_fx.knot(sim.pos)
 		"peligro", "fuera", "tiempo":
 			_since_fail = 0.0
-			_splat(sim.pos.clamp(Vector2(8, 8), sim.size - Vector2(8, 8)), 1.8)
+			var at := sim.pos.clamp(Vector2(8, 8), sim.size - Vector2(8, 8))
+			var sink := Vector2.INF
+			if e.tipo == "peligro":
+				for h in sim.hazards:
+					if sim.pos.distance_to(h[0]) <= h[1] + Sim.RADIUS + 2.0:
+						sink = h[0]
+				_kick((sim.pos - sink).normalized() * 4.5 if sink != Vector2.INF else Vector2(0, 4), 0.012)
+			_fx.disperse(at, sim.vel.limit_length(500.0), sink)
+			_life.gust(at, 0.6)
 			_miss = [sim.closest_pos, sim.target]
 		"meta":
 			_miss = []
 			_stamp = 0.0
-			_squash_speed += 6.0
 			show_work({"path": _path.duplicate(), "speeds": _speeds.duplicate(), "contacts": _contacts.duplicate()})
 			if journey:
 				_finale = 0.0
 				_from = [camera.center, camera.zoom]
+
+## El trazo recibe el golpe: salpica según la fuerza y, si es fuerte, la cámara lo
+## acusa. El trazo no se mueve: es el suelo del juego.
+func _contact(e: Dictionary) -> void:
+	if sim.stroke_id < 0:
+		return
+	var st = sim.strokes[e.trazo]
+	var at: float = e.u * st.total
+	var normal: Vector2 = st.tangent_at(at).orthogonal() * float(e.lado)
+	var point: Vector2 = st.point_at(at) + normal * st.width_at(at) * 0.5
+	var force := HeroView.impact(e.vel, e.alineacion)
+	var travel := _current - _previous
+	_fx.contact(point, normal, travel / Sim.DT, force)
+	if force > 0.55:
+		var k := (force - 0.55) / 0.45
+		_kick(-normal * (2.0 + 3.0 * k), 0.006 * k)
+		_life.gust(point, 0.5 * force)
+
+func _kick(push: Vector2, punch := 0.0) -> void:
+	# Al apuntar, la vista no se sacude.
+	if not reduce_effects and sim.state != Sim.State.ANCHORED:
+		camera.kick(push, punch)
 
 ## Pinta el recorrido como parte de la composición.
 ## committed: el tramo ya no se borra al reiniciar.
@@ -312,12 +418,15 @@ func _reveal_for(segment: int) -> float:
 ## Encuadre fijo, para fondos.
 func still(center: Vector2, zoom: float) -> void:
 	journey = false
+	_fit_screen()
 	camera.center = center
 	camera.zoom = zoom
 	_apply_camera()
 	set_process(false)
 	queue_redraw()
 	_top.queue_redraw()
+	_hero.queue_redraw()
+	_roll.queue_redraw()
 
 func start_intro() -> void:
 	if not journey or reduce_effects:
@@ -327,6 +436,14 @@ func start_intro() -> void:
 	camera.zoom = camera.overview_zoom()
 	camera.center = sim.size * 0.5
 	_apply_camera()
+
+## Deja todos los trazos escritos de una vez.
+func finish_writing() -> void:
+	if _written:
+		return
+	_written = true
+	for view in _views:
+		(view as StrokeView).set_param("reveal", 1.0)
 
 ## Presentación o vista previa en curso: la entrada solo sirve para saltarla.
 func in_intro() -> bool:
@@ -345,6 +462,14 @@ func skip_intro() -> void:
 	_revealed = _reveal_goal
 	camera.snap(sim.pos, sim.target)
 	_apply_camera()
+	_hero.respawn()
+	_fx.recompose(sim.pos)
+	finish_writing()
+
+## La cámara encuadra la pantalla entera, sea cual sea su proporción.
+func _fit_screen() -> void:
+	if is_inside_tree():
+		camera.view = get_viewport_rect().size
 
 func _apply_camera() -> void:
 	var t := camera.transform()
@@ -353,6 +478,7 @@ func _apply_camera() -> void:
 	_shift_plates()
 
 func _move_camera(delta: float) -> void:
+	_fit_screen()
 	if manual:
 		_revealed = sim.size.x
 	elif _intro >= 0.0:
@@ -390,36 +516,46 @@ func _move_camera(delta: float) -> void:
 		if sim.state != Sim.State.SUCCESS and sim.state != Sim.State.FAILED:
 			camera.update(delta, drop_position(), sim.vel, sim.target, sim.state == Sim.State.ANCHORED, sim.pull)
 	_apply_camera()
-func _splat(p: Vector2, spread: float) -> void:
-	if reduce_effects:
-		return
-	_splats.append({"p": p, "age": 0.0, "spread": spread, "seed": p.x * 0.37 + p.y})
-	if _splats.size() > 24:
-		_splats.pop_front()
+func _apply_options() -> void:
+	_hero.reduce_effects = reduce_effects
+	_hero.high_contrast = high_contrast
+	_fx.enabled = not reduce_effects
+	_life.visible = not (reduce_effects or high_contrast)
 
 func _process(delta: float) -> void:
 	if sim == null:
 		return
+	var play := 0.0 if frozen else delta
 	_age += delta
-	_since_fail += delta
+	_since_fail += play
+	camera.advance_effects(delta)
+	if sim.state == Sim.State.ANCHORED:
+		camera.calm()
 	_move_camera(delta)
+	_apply_options()
 	if _stamp >= 0.0:
-		_stamp += delta
-	for sp in _splats:
-		sp.age += delta
-	# Muelle amortiguado para el aplastamiento de la gota.
-	var step := minf(delta, 1.0 / 30.0)
-	_squash_speed += (-260.0 * _squash - 18.0 * _squash_speed) * step
-	_squash += _squash_speed * step
+		var before := _stamp
+		_stamp += play
+		if before < STAMP_DOWN and _stamp >= STAMP_DOWN:
+			_fx.stamp(sim.target, sim.target_radius)
+			_life.gust(sim.target, 1.0)
+			if not reduce_effects:
+				camera.kick(Vector2(0, 4.0), 0.014)
+	if _rested_at >= 0.0:
+		_rested_at += play
+	if not _twang.is_empty():
+		_twang.age += play
+	# Los trazos solo se escriben antes de jugar.
+	if sim.state != Sim.State.WAITING:
+		finish_writing()
 	for i in _views.size():
 		var view: StrokeView = _views[i]
 		view.set_param("used", 1.0 if sim.last_id == i and _stamp < 0.0 else 0.0)
 		if not reduce_effects:
-			view.set_param("reveal", clampf((_age - i * 0.14) / WRITE_TIME, 0.0, 1.0))
+			view.set_param("reveal", 1.0 if _written else clampf((_age - i * 0.14) / WRITE_TIME, 0.0, 1.0))
 		if sim.state == Sim.State.ANCHORED and sim.stroke_id == i:
 			view.deform(sim.s, sim.pull * 0.45)
 		elif not reduce_effects and _twang.get("id", -1) == i and _twang.age < 0.5:
-			_twang.age += delta
 			view.deform(_twang.s, _twang.dir * sin(_twang.age * 70.0) * exp(-_twang.age * 9.0))
 		else:
 			view.restore()
@@ -428,16 +564,66 @@ func _process(delta: float) -> void:
 		node.set_meta("age", age)
 		node.material.set_shader_parameter("reveal", 1.0 if reduce_effects else
 			clampf((age - node.get_meta("delay")) / (PAINT_TIME * 0.6), 0.0, 1.0))
+	var at := drop_position()
+	# Durante la presentación y al mostrar la obra no hay personaje.
+	_hero.visible = not (_stamp >= PAINT_TIME or _intro >= 0.0)
+	_hero.pointer = to_local(pointer) if pointer != Vector2.ZERO else Vector2.INF
+	_hero.animate(play, at, holding, _stamp)
+	_emit_trails(play, at)
+	_fx.advance(play)
+	var still := sim.state == Sim.State.ANCHORED or sim.state == Sim.State.WAITING or sim.is_over() or sim.is_resting()
+	_trail_alpha = lerpf(_trail_alpha, 0.0 if still else 1.0, Motion.toward(9.0 if still else 22.0, play))
+	var near := clampf(1.0 - (sim.pos.distance_to(sim.target) - sim.target_radius) / 260.0, 0.0, 1.0)
+	_near_goal = lerpf(_near_goal, near if _stamp < 0.0 else 0.0, Motion.toward(6.0, play))
+	_blow(delta, at if _hero.visible else Vector2(-100000, 0))
+	if _life.visible:
+		var speed := sim.vel.length() if sim.state in [Sim.State.FLYING, Sim.State.RIDING] else 0.0
+		_life.advance(delta, camera.visible_rect(), at if _hero.visible else Vector2.INF, speed)
 	queue_redraw()
 	_top.queue_redraw()
+	_roll.queue_redraw()
+
+## Lo que se desprende mientras se mueve. Se reparte por distancia y tiempo, no por
+## fotogramas.
+func _emit_trails(delta: float, at: Vector2) -> void:
+	if reduce_effects or delta <= 0.0 or sim.is_over() or in_intro():
+		return
+	match sim.state:
+		Sim.State.RIDING:
+			var run := absf(sim.speed)
+			if run < 170.0:
+				return
+			var st = sim.strokes[sim.stroke_id]
+			var normal: Vector2 = st.tangent_at(sim.s).orthogonal() * sim.side
+			_spray += run * delta
+			while _spray >= SPRAY_EVERY:
+				_spray -= SPRAY_EVERY
+				_fx.spray(at - normal * Sim.RADIUS * 0.8, normal, sim.vel)
+		Sim.State.FLYING:
+			if sim.vel.length() < 640.0:
+				return
+			_streak += delta
+			while _streak >= STREAK_EVERY:
+				_streak -= STREAK_EVERY
+				_fx.streak(at, sim.vel)
+		Sim.State.ANCHORED:
+			var tension := clampf((sim.pull.length() - Sim.DEAD_ZONE) / (Sim.MAX_PULL - Sim.DEAD_ZONE), 0.0, 1.0)
+			if tension < 0.12:
+				return
+			_gather += delta * (0.5 + tension)
+			while _gather >= GATHER_EVERY:
+				_gather -= GATHER_EVERY
+				_fx.gather(at, tension)
 
 func drop_position() -> Vector2:
-	var p := _previous.lerp(_current, Engine.get_physics_interpolation_fraction())
+	# Con la partida terminada o detenida ya no hay pasos entre los que interpolar.
+	var fraction := 1.0 if sim.is_over() or frozen else Engine.get_physics_interpolation_fraction()
+	var p := _previous.lerp(_current, fraction)
 	if sim.state == Sim.State.ANCHORED:
 		p += sim.pull * 0.45
 	return p
 
-## Capa superior: rastro, peligros, meta, gota y ayudas.
+## Capa superior: rastro, peligros, meta y ayudas. La gota la dibuja HeroView.
 func _draw_top() -> void:
 	if sim == null:
 		return
@@ -458,26 +644,49 @@ func _draw_top() -> void:
 			_draw_knot(st, ink)
 	_draw_rests(red)
 	_draw_seal(red)
-	if _path.size() > 1 and _stamp < 0.0:
-		var tail := _path.slice(maxi(_path.size() - 28, 0))
-		for k in range(1, tail.size()):
-			var f := float(k) / tail.size()
-			_top.draw_line(tail[k - 1], tail[k], Color(ink, 0.55 * f), 1.0 + 4.0 * f, true)
-	for sp in _splats:
-		var fade := clampf(1.0 - sp.age / 1.6, 0.0, 1.0)
-		var grow := 1.0 - exp(-sp.age * 14.0)
-		for k in 9:
-			var h := fposmod(sin(sp.seed + k * 12.9) * 43758.5, 1.0)
-			var d: Vector2 = Vector2.from_angle(TAU * k / 9.0 + h) * (9.0 + 22.0 * h * sp.spread) * grow
-			_top.draw_circle(sp.p + d, (0.8 + 2.6 * h) * sqrt(sp.spread), Color(ink, fade * 0.75))
+	_draw_trail(ink)
 	if _stamp >= PAINT_TIME or _intro >= 0.0:
-		_draw_roll()
 		return
-	var p := drop_position()
 	if sim.state == Sim.State.ANCHORED:
-		_draw_aim(p, red, grey, px)
-	_draw_drop(p, ink, grey)
-	_draw_roll()
+		_draw_aim(drop_position(), red, grey, px)
+
+## Pincelada breve que sigue a la gota: más larga y ancha cuanto más deprisa va.
+func _draw_trail(ink: Color) -> void:
+	var count := _path.size()
+	if count < 3 or _stamp >= 0.0 or _trail_alpha < 0.02:
+		return
+	var speed := _speeds[count - 1] if _speeds.size() == count else 0.0
+	var strong := clampf(speed / 800.0, 0.0, 1.0)
+	var length := mini(count, 10 + int(strong * (TRAIL - 10)))
+	var first := count - length
+	var head := drop_position()
+	var a := _path[first]
+	var side_a := Vector2.ZERO
+	var f_a := 0.0
+	for k in range(1, length):
+		var f := float(k) / (length - 1)
+		var b := head if k == length - 1 else _path[first + k]
+		var dir := b - a
+		if dir.length_squared() < 0.04:
+			continue
+		# Cerdas: el ancho tiembla a lo largo del trazo.
+		var wide := (0.4 + (2.2 + 2.6 * strong) * f) * (1.0 + 0.22 * Motion.spread((first + k) * 1.7))
+		var side_b := dir.normalized().orthogonal() * wide
+		_quad[0] = a + side_a
+		_quad[1] = b + side_b
+		_quad[2] = b - side_b
+		_quad[3] = a - side_a
+		var low := Color(ink, 0.66 * pow(f_a, 1.4) * _trail_alpha)
+		var high := Color(ink, 0.66 * pow(f, 1.4) * _trail_alpha)
+		_quad_color[0] = low
+		_quad_color[1] = high
+		_quad_color[2] = high
+		_quad_color[3] = low
+		if side_a != Vector2.ZERO:
+			_top.draw_primitive(_quad, _quad_color, _quad_uv)
+		a = b
+		side_a = side_b
+		f_a = f
 
 ## Remate: nudo redondo con un aro claro. Se distingue de un extremo normal por la forma.
 func _draw_knot(st: Stroke, ink: Color) -> void:
@@ -495,36 +704,58 @@ func _draw_rests(red: Color) -> void:
 		var c: Vector2 = _goals[i].pos
 		var r: float = _goals[i].radius
 		if i < sim.segment:
-			_top.draw_rect(Rect2(c - Vector2.ONE * r * 0.45, Vector2.ONE * r * 0.9), Color(red, 0.75))
-			_top.draw_arc(c, r * 0.24, 0.6, TAU - 0.2, 20, Color(0.93, 0.87, 0.73), 2.0, true)
+			# El recién alcanzado baja y se estampa.
+			var k := 1.0
+			if i == sim.segment - 1 and _rested_at >= 0.0 and not reduce_effects:
+				k = clampf(_rested_at / 0.26, 0.0, 1.0)
+			var grow := 1.0 + 0.9 * (1.0 - Motion.ease_back(k, 2.4))
+			_top.draw_rect(Rect2(c - Vector2.ONE * r * 0.45 * grow, Vector2.ONE * r * 0.9 * grow), Color(red, 0.75 * minf(k * 3.0, 1.0)))
+			_top.draw_arc(c, r * 0.24 * grow, 0.6, TAU - 0.2, 20, Color(0.93, 0.87, 0.73, k), 2.0, true)
 		else:
 			_top.draw_arc(c, r, 0, TAU, 40, Color(red, 0.3), 1.5, true)
 
 ## Montura del rollo y la parte aún enrollada.
 func _draw_roll() -> void:
-	if not journey:
+	if sim == null or not journey:
 		return
 	var silk := Color("2c3a52")
 	var gold := Color("a98d53")
 	for y in [0.0, sim.size.y - SILK]:
-		_top.draw_rect(Rect2(0, y, sim.size.x, SILK), silk)
+		_roll.draw_rect(Rect2(0, y, sim.size.x, SILK), silk)
 		var inner: float = y + (SILK - 5.0 if y == 0.0 else 5.0)
-		_top.draw_line(Vector2(0, inner), Vector2(sim.size.x, inner), gold, 2.0)
+		_roll.draw_line(Vector2(0, inner), Vector2(sim.size.x, inner), gold, 2.0)
 		var x := 20.0
 		while x < sim.size.x:
-			_top.draw_arc(Vector2(x, y + SILK * 0.5), 5.0, 0, TAU, 12, Color(gold, 0.45), 1.0)
+			_roll.draw_arc(Vector2(x, y + SILK * 0.5), 5.0, 0, TAU, 12, Color(gold, 0.45), 1.0)
 			x += 46.0
+	_draw_mount(silk, gold)
 	if _revealed >= sim.size.x - 1.0:
 		return
 	var edge := _revealed
-	_top.draw_rect(Rect2(edge, 0, sim.size.x - edge + 400.0, sim.size.y), silk.darkened(0.25))
+	_roll.draw_rect(Rect2(edge, 0, sim.size.x - edge, sim.size.y), silk.darkened(0.25))
 	# El cilindro de papel aún enrollado.
 	for i in 9:
 		var f := i / 8.0
 		var shade := Color("8d7650").lerp(Color("efe2bd"), sin(f * PI))
-		_top.draw_rect(Rect2(edge - 8.0 + i * 11.0, -10, 11.5, sim.size.y + 20), shade)
+		_roll.draw_rect(Rect2(edge - 8.0 + i * 11.0, -10, 11.5, sim.size.y + 20), shade)
 	for y in [-34.0, sim.size.y + 10.0]:
-		_top.draw_rect(Rect2(edge + 12.0, y, 52.0, 24.0), Color("5b3a22"))
+		_roll.draw_rect(Rect2(edge + 12.0, y, 52.0, 24.0), Color("5b3a22"))
+
+## Al ver la obra entera sobra pantalla a los lados: es la montura de seda, con su ribete.
+func _draw_mount(silk: Color, gold: Color) -> void:
+	var seen := camera.visible_rect().grow(4.0)
+	var work := Rect2(Vector2.ZERO, sim.size)
+	if work.encloses(seen.grow(-5.0)):
+		return
+	for side in [Rect2(seen.position.x, seen.position.y, -seen.position.x, seen.size.y),
+			Rect2(sim.size.x, seen.position.y, seen.end.x - sim.size.x, seen.size.y),
+			Rect2(0, seen.position.y, sim.size.x, -seen.position.y),
+			Rect2(0, sim.size.y, sim.size.x, seen.end.y - sim.size.y)]:
+		if side.size.x > 0.0 and side.size.y > 0.0:
+			_roll.draw_rect(side, silk)
+	var px := 1.0 / maxf(scale.x, 0.01)
+	_roll.draw_rect(work.grow(9.0 * px), gold, false, 3.0 * px)
+	_roll.draw_rect(work.grow(17.0 * px), Color(gold, 0.45), false, 1.0 * px)
 
 ## Mancha: tinta viva. El cuerpo pintado llega justo al radio de colisión (la gota
 ## muere al tocarlo); lo que salpica fuera es pequeño y pálido.
@@ -547,14 +778,22 @@ func _draw_seal(red: Color) -> void:
 	var r := sim.target_radius
 	_top.draw_arc(t, r, 0, TAU, 56, Color(red, 0.9), 3.0 if high_contrast else 2.0, true)
 	if _stamp < 0.0:
-		var pulse := 0.0 if reduce_effects else sin(_age * 2.2) * 1.2
+		var pulse := 0.0 if reduce_effects else sin(_age * (2.2 + 4.0 * _near_goal)) * 1.2 * (1.0 + _near_goal)
 		_top.draw_rect(Rect2(t - Vector2.ONE * (6.0 + pulse), Vector2.ONE * (12.0 + 2.0 * pulse)), red)
+		if _near_goal > 0.02 and not reduce_effects:
+			# El sello llama cuando la gota se acerca.
+			var wave := fposmod(_age * 0.9, 1.0)
+			_top.draw_arc(t, r * (1.0 + 0.55 * wave), 0, TAU, 48, Color(red, 0.5 * _near_goal * (1.0 - wave)), 1.5, true)
 		return
 	# El sello baja y se estampa.
-	var k := 1.0 if reduce_effects else clampf((_stamp - 0.35) / 0.18, 0.0, 1.0)
+	var k := 1.0 if reduce_effects else clampf((_stamp - STAMP_FALL) / (STAMP_DOWN - STAMP_FALL), 0.0, 1.0)
 	if k <= 0.0:
 		return
-	var side := r * 1.5 * lerpf(1.8, 1.0, k)
+	# Cae acelerando, golpea y se asienta.
+	var side := r * 1.5 * lerpf(1.8, 1.0, k * k)
+	if k >= 1.0 and not reduce_effects:
+		var after := _stamp - STAMP_DOWN
+		side *= 1.0 - 0.10 * sin(after * 30.0) * exp(-after * 11.0)
 	var box := Rect2(t - Vector2.ONE * side * 0.5, Vector2.ONE * side)
 	_top.draw_rect(box, Color(red, k * 0.95))
 	var paper := Color(0.93, 0.87, 0.73, k)
@@ -562,31 +801,6 @@ func _draw_seal(red: Color) -> void:
 	# Motivo abstracto (una gota dentro de un giro) para no sugerir ningún carácter.
 	_top.draw_arc(t, side * 0.23, 0.6, TAU - 0.2, 28, paper, 2.5, true)
 	_top.draw_circle(t + Vector2(side * 0.03, side * 0.02), side * 0.08, paper)
-
-func _draw_drop(p: Vector2, ink: Color, grey: Color) -> void:
-	var stretch := _squash * 0.45
-	var angle := 0.0
-	if sim.state == Sim.State.ANCHORED:
-		stretch += 0.55 * sim.pull.length() / Sim.MAX_PULL
-		angle = sim.pull.angle() + PI * 0.5
-	elif sim.state == Sim.State.RIDING:
-		stretch += 0.25
-		angle = sim.strokes[sim.stroke_id].tangent_at(sim.s).angle()
-	elif sim.state == Sim.State.FLYING and sim.vel.length() > 1.0:
-		angle = sim.vel.angle()
-		stretch += clampf(sim.vel.length() / 2200.0, 0.0, 0.45)
-	stretch = clampf(stretch, -0.45, 0.8)
-	_top.draw_set_transform(p, angle, Vector2(1.0 + stretch, 1.0 / (1.0 + stretch * 0.7)))
-	_top.draw_circle(Vector2.ZERO, Sim.RADIUS + 2.0, Color("efe3c2"))
-	_top.draw_circle(Vector2.ZERO, Sim.RADIUS, ink)
-	if sim.state == Sim.State.FLYING:
-		_top.draw_circle(Vector2(-Sim.RADIUS * 1.15, 0), Sim.RADIUS * 0.4, ink)
-	_top.draw_circle(Vector2(2.5, -3.0), 1.8, Color(1, 1, 1, 0.55))
-	_top.draw_set_transform(Vector2.ZERO)
-	if holding and sim.state in [Sim.State.FLYING, Sim.State.RIDING, Sim.State.ANCHORED]:
-		_top.draw_arc(p, 17.0, 0, TAU, 40, ink, 1.5 if sim.state == Sim.State.FLYING else 3.0, true)
-	if sim.state == Sim.State.WAITING:
-		_top.draw_arc(p, 20.0 + (0.0 if reduce_effects else sin(_age * 3.0) * 2.0), 0, TAU, 32, grey, 1.5, true)
 
 ## k: tamaño de un píxel de pantalla en el mundo. El tirón se dibuja como lo mueve la mano.
 func _draw_aim(p: Vector2, red: Color, grey: Color, k: float) -> void:

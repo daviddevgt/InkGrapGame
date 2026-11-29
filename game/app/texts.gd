@@ -5,6 +5,7 @@ extends RefCounted
 const LANGUAGES := ["es", "en"]
 
 static var language := "es"
+static var touch := false      # pantalla táctil: se prefieren las claves ".touch"
 static var _data := {}
 
 static func all() -> Dictionary:
@@ -15,7 +16,9 @@ static func all() -> Dictionary:
 	return _data
 
 static func t(key: String) -> String:
-	var entry = all().get(key)
+	var entry = all().get(key + ".touch") if touch else null
+	if entry == null:
+		entry = all().get(key)
 	return entry.get(language, key) if entry is Dictionary else key
 
 static func pick(localised: Dictionary) -> String:

@@ -18,4 +18,5 @@ run() {
 }
 run "$GODOT" --headless --path . -s tests/test_core.gd
 run "$GODOT" --headless --path . -s tests/test_audio.gd
+run "$GODOT" --headless --path . -s tests/test_anim.gd
 run xvfb-run -a "$GODOT" --path . --rendering-driver opengl3 -s tests/test_app.gd

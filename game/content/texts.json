@@ -132,8 +132,8 @@
   "en": "Credits"
  },
  "credits.body": {
-  "es": "Ink Grap, en desarrollo.\nDirección y diseño: autor del proyecto.\nCódigo, ilustración, composición, música y sonido sintetizados: con asistencia de IA (Claude).\nFuente: Shippori Mincho (SIL OFL 1.1). Sello: glifo de Noto Serif CJK.\nHecho con Godot Engine.",
-  "en": "Ink Grap, in development.\nDirection and design: project author.\nCode, illustration, composition, synthesised music and sound: AI-assisted (Claude).\nFont: Shippori Mincho (SIL OFL 1.1). Seal: Noto Serif CJK glyph.\nMade with Godot Engine."
+  "es": "Ink Grap, en desarrollo.\nCreado por daviddevgt.\nCon asistencia de IA.\nLetra de imprenta: Shippori Mincho (SIL OFL 1.1). Sello: glifo de Noto Serif CJK.\nHecho con Godot Engine.",
+  "en": "Ink Grap, in development.\nCreated by daviddevgt.\nMade with AI assistance.\nPrint font: Shippori Mincho (SIL OFL 1.1). Seal: Noto Serif CJK glyph.\nMade with Godot Engine."
  },
  "error.page": {
   "es": "No se puede abrir esta página",
@@ -170,5 +170,25 @@
  "options.ambience": {
   "es": "Ambiente",
   "en": "Ambience"
+ },
+ "hud.skip.touch": {
+  "es": "toca para empezar",
+  "en": "tap to begin"
+ },
+ "options.toggle.touch": {
+  "es": "Agarre: tocar para alternar (en vez de mantener)",
+  "en": "Grip: tap to toggle (instead of hold)"
+ },
+ "privacy.title": {
+  "es": "Privacidad",
+  "en": "Privacy"
+ },
+ "privacy.body": {
+  "es": "Ink Grap no recoge ni envía datos personales. No tiene cuentas, anuncios, compras ni analíticas, y no usa internet.\nEn tu dispositivo se guardan el progreso, las opciones y, si está activado, un registro de partidas: páginas jugadas, entradas en pantalla, resultados, tiempos y fecha.\nNada de eso sale del dispositivo. Puedes desactivar el registro en Opciones. Al borrar los datos o desinstalar el juego se elimina todo.\nContacto: el correo de la ficha de la tienda.",
+  "en": "Ink Grap does not collect or send personal data. It has no accounts, ads, purchases or analytics, and it does not use the internet.\nYour device stores your progress, your settings and, if enabled, a play log: pages played, on-screen input, results, timings and date.\nNone of it leaves the device. You can turn the log off in Options. Clearing the data or uninstalling the game removes everything.\nContact: the email on the store listing."
+ },
+ "privacy.web": {
+  "es": "Ver en la web",
+  "en": "View online"
  }
 }

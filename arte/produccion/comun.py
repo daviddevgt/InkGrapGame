@@ -399,8 +399,6 @@ def render(page_id, page, module, folder):
     # Lo cercano tapa a lo lejano: sin masas que se transparenten entre planos.
     cover = np.asarray(sc.cover.resize((sc.far.s.w * SS, sc.far.s.h * SS), Image.BILINEAR), np.float32)
     sc.far.s.a *= 1 - 0.97 * ndimage.gaussian_filter(cover, 2.0)
-    for old in folder.glob("*.png*"):
-        old.unlink()
     plates = []
     for name, pl in (("lejos", sc.far), ("cerca", sc.near)):
         img = pl.s.image()
@@ -414,4 +412,10 @@ def render(page_id, page, module, folder):
                 plates.append({"file": f"{page_id}/{part}", "pos": [round(box[0] / pl.k, 3), round(box[1] / pl.k, 3)],
                                "scale": round(1.0 / pl.k, 6), "depth": 1.0})
         print("pintada:", page_id, name, img.width, "x", img.height, f"({cols * rows} mosaicos)")
+    # Solo sobran los mosaicos que ya no existen; los .import de Godot se conservan.
+    current = {p["file"].split("/")[1] + ".png" for p in plates}
+    for old in folder.glob("*.png"):
+        if old.name not in current:
+            old.unlink()
+            old.with_name(old.name + ".import").unlink(missing_ok=True)
     return plates

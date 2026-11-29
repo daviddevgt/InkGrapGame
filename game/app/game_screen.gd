@@ -45,6 +45,7 @@ func open(page: String, data: Dictionary, resume := true) -> void:
 	var from: int = entry.segment if resume and entry.segment <= level.rests.size() else 0
 	var painted := SaveGame.unpack(entry.partial) if from > 0 else {}
 	sim.start_segment(from)
+	view.page_id = id
 	view.setup(sim, level)
 	if not painted.is_empty():
 		view.restore_work(painted)
@@ -91,6 +92,7 @@ func abandon() -> void:
 
 func set_paused(value: bool) -> void:
 	paused = value
+	view.frozen = value
 	if paused:
 		audio.silence_gameplay()
 

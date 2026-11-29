@@ -153,6 +153,155 @@ func preview_check(game) -> void:
 	mouse_button(false)
 	main.save.checkpoint("r2-01", 0, {})
 
+func slide(at: Vector2) -> void:
+	var e := InputEventScreenDrag.new()
+	e.position = root.get_final_transform() * at
+	send(e)
+	await frames(4)
+
+func finger(at: Vector2, pressed: bool) -> void:
+	var e := InputEventScreenTouch.new()
+	e.position = root.get_final_transform() * at
+	e.pressed = pressed
+	send(e)
+	await frames(4)
+
+func tap(name: String) -> bool:
+	var button := main.find_child(name, true, false) as Button
+	if button == null:
+		return false
+	var at := button.get_global_rect().get_center()
+	await finger(at, true)
+	await finger(at, false)
+	return true
+
+## Pantalla táctil: se juega con el dedo, con botones propios y el "atrás" de Android.
+func touch_check() -> void:
+	clean()
+	main = load("res://app/main.tscn").instantiate()
+	main.touch = true
+	main.save_path = SAVE
+	main.settings_path = OPTIONS
+	main.records_path = RECORDS
+	root.add_child(main)
+	await frames(3)
+	var game: GameScreen = main.game
+	check(await tap("Play") and main.screen == "playing", "táctil: se empieza tocando el botón")
+	game.view.skip_intro()
+	await frames(5)
+	await finger(Vector2(600, 500), true)
+	check(game.sim.state != Sim.State.WAITING and game.view.pointer.distance_to(Vector2(600, 500)) < 2.0,
+		"táctil: un dedo en la página agarra donde toca")
+	await slide(Vector2(520, 580))
+	check(game.view.pointer.distance_to(Vector2(520, 580)) < 2.0, "táctil: el puntero sigue al dedo")
+	await finger(Vector2(520, 580), false)
+	game.restart()
+	await frames(5)
+	await tap("TouchZoomOut")
+	check(game.view.camera.user_zoom < 1.0 and game.sim.state == Sim.State.WAITING, "táctil: el botón − aleja sin agarrar")
+	await tap("TouchZoomIn")
+	check(game.view.camera.user_zoom == 1.0 and game.sim.state == Sim.State.WAITING, "táctil: el botón + acerca sin agarrar")
+	await shot("08-tactil")
+	await tap("TouchPause")
+	check(main.screen == "paused" and game.sim.state == Sim.State.WAITING, "táctil: el botón de pausa pausa sin agarrar")
+	await tap("Resume")
+	check(main.screen == "playing" and game.sim.state == Sim.State.WAITING, "táctil: seguir no agarra")
+	main.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await frames(3)
+	check(main.screen == "paused", "atrás en partida pausa")
+	await tap("Options")
+	check(main.screen == "options" and main.find_child("fullscreen", true, false) == null
+		and main.find_child("Bind_grip", true, false) == null, "táctil: opciones sin teclado ni ventana")
+	await shot("09-tactil-opciones")
+	main.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await frames(3)
+	check(main.screen == "paused", "atrás en opciones vuelve a la pausa")
+	await tap("MainMenu")
+	await tap("Credits")
+	main.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await frames(3)
+	check(main.screen == "title", "atrás en créditos vuelve al título")
+	main.queue_free()
+	await frames(3)
+	Texts.touch = false
+
+## La letra pintada tiene todos los signos que usan los textos del juego.
+func lettering_check() -> void:
+	var missing := {}
+	var files := ["res://content/texts.json"]
+	for f in DirAccess.get_files_at("res://content/pages"):
+		files.append("res://content/pages/" + f)
+	var pending: Array = files.map(func(f): return JSON.parse_string(FileAccess.get_file_as_string(f)))
+	while not pending.is_empty():
+		var item = pending.pop_back()
+		if item is Array:
+			pending.append_array(item)
+		elif item is Dictionary:
+			for key in item:
+				if key in Texts.LANGUAGES and item[key] is String:
+					for c in (item[key] as String).replace("\n", ""):
+						if not Ui.HAND.has_char(c.unicode_at(0)):
+							missing[c] = true
+				else:
+					pending.append(item[key])
+	check(missing.is_empty(), "la letra pintada tiene todos los signos de los textos %s" % [missing.keys()])
+
+## Botones visibles que se salen de la pantalla.
+func outside(view: Vector2) -> Array:
+	var out: Array = []
+	for b in main.find_children("*", "BaseButton", true, false) + main.find_children("*", "HSlider", true, false):
+		if b.is_visible_in_tree() and not Rect2(Vector2.ZERO, view).grow(0.5).encloses(b.get_global_rect()):
+			out.append(String(b.name))
+	return out
+
+## Pantallas de otras proporciones: la vista las llena y todo sigue dentro.
+func screens_check() -> void:
+	var before := root.size
+	for shape in [Vector2i(1600, 720), Vector2i(1024, 768), Vector2i(1680, 720)]:
+		for fingers in [false, true]:
+			clean()
+			main = load("res://app/main.tscn").instantiate()
+			main.touch = fingers
+			main.save_path = SAVE
+			main.settings_path = OPTIONS
+			main.records_path = RECORDS
+			root.add_child(main)
+			await frames(2)
+			root.size = shape
+			await frames(6)
+			var view: Vector2 = main.view_size()
+			var tag := "%d x %d%s" % [shape.x, shape.y, " táctil" if fingers else ""]
+			check(is_equal_approx(view.x / view.y, float(shape.x) / shape.y) or absf(view.x / view.y - float(shape.x) / shape.y) < 0.01,
+				"%s: la vista tiene la proporción de la pantalla" % tag)
+			var cover: Sprite2D = main._cover
+			check(cover.position.x <= 0.0 and cover.position.x + cover.texture.get_width() >= view.x
+				and main._paper.size == view, "%s: la portada llena el ancho" % tag)
+			for name in ["title", "pages", "options", "credits", "privacy"]:
+				main.show_screen(name)
+				await frames(3)
+				check(outside(view).is_empty(), "%s: '%s' cabe %s" % [tag, name, outside(view)])
+			main.play(0, false)
+			await frames(5)
+			main.game.view.skip_intro()
+			await frames(5)
+			check(main.game.view.camera.view == view and outside(view).is_empty(), "%s: el juego usa toda la pantalla" % tag)
+			if fingers:
+				var pause := main.find_child("TouchPause", true, false) as Button
+				check(view.x - pause.get_global_rect().end.x < 40.0, "%s: la pausa queda en la esquina" % tag)
+				await tap("TouchPause")
+			else:
+				main.go_back()
+			await frames(3)
+			check(main.screen == "paused" and outside(view).is_empty(), "%s: la pausa cabe %s" % [tag, outside(view)])
+			main.show_screen("result")
+			await frames(3)
+			check(outside(view).is_empty(), "%s: el resultado cabe %s" % [tag, outside(view)])
+			main.queue_free()
+			await frames(3)
+	root.size = before
+	Texts.touch = false
+	await frames(3)
+
 func _run() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
@@ -320,6 +469,11 @@ func _run() -> void:
 	check(main.settings.values.language == "en" and main.save.completed(main.order[-1]), "opciones y progreso persisten al reiniciar el juego")
 	await press("Credits")
 	await shot("06-creditos")
+	check(await press("Privacy") and main.screen == "privacy", "la política de privacidad se lee dentro del juego")
+	await shot("06-privacidad")
+	main.go_back()
+	await frames(3)
+	check(main.screen == "credits", "desde privacidad se vuelve a los créditos")
 	var files := DirAccess.get_files_at(RECORDS)
 	var logged := 0
 	for f in files:
@@ -330,6 +484,10 @@ func _run() -> void:
 	check(logged == total, "cada página completada queda en el registro (%d)" % logged)
 	main.queue_free()
 	await frames(2)
+
+	await touch_check()
+	lettering_check()
+	await screens_check()
 
 	var editor = load("res://tools/editor.tscn").instantiate()
 	editor.id = "prueba"

@@ -58,7 +58,7 @@ def preview(folder):
     folder.mkdir(parents=True, exist_ok=True)
     paper = Image.new("RGBA", SCREEN, (233, 218, 182, 255))
     shot = paper.copy()
-    shot.alpha_composite(Image.open(OUT / "portada.png"))
+    shot.alpha_composite(Image.open(OUT / "portada.png").crop((portada.WING, 0, portada.WING + SCREEN[0], SCREEN[1])))
     title = Image.open(OUT / "titulo.png")
     shot.alpha_composite(title, (40, 36))
     shot.convert("RGB").save(folder / "portada.png")
