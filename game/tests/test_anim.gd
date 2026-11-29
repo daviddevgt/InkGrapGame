@@ -336,10 +336,21 @@ func menus() -> void:
 	var scene := MenuScene.new()
 	root.add_child(scene)
 	scene._process(1.0 / 60.0)
-	check(scene.life.visible and scene.cover.material != null, "la portada está viva")
+	check(scene.life.visible and not scene.cover.still, "la portada está viva en el título")
+	var cells: int = scene.cover.moving_cells.size() + scene.cover.still_cells.size()
+	var covered := 0.0
+	for cell in scene.cover.moving_cells + scene.cover.still_cells:
+		covered += cell.get_area()
+	var size: Vector2 = scene.cover.texture.get_size()
+	check(scene.cover.moving_cells.size() * 2 < cells and absf(covered - size.x * size.y) < 1.0,
+		"el viento solo recorre parte de la portada, sin huecos (%d de %d casillas)" % [scene.cover.moving_cells.size(), cells])
+	scene.resting = true
+	scene._process(1.0 / 60.0)
+	check(not scene.life.visible and scene.cover.still, "fuera del título la portada descansa")
+	scene.resting = false
 	scene.reduce_effects = true
 	scene._process(1.0 / 60.0)
-	check(not scene.life.visible and scene.cover.material.get_shader_parameter("strength") == 0.0, "reducir efectos aquieta la portada")
+	check(not scene.life.visible and scene.cover.still, "reducir efectos aquieta la portada")
 	scene.free()
 
 func pause() -> void:

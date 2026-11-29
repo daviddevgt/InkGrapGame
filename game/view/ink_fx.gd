@@ -33,6 +33,7 @@ var _color := PackedColorArray()
 var _next := 0
 var _time := 0.0
 var _seed := 1.0
+var _until := 0.0                    # cuándo se apaga la última partícula
 
 var enabled := true:
 	set(value):
@@ -78,8 +79,11 @@ func _velocity_of(i: int) -> Vector2:
 	return _vel[i] * e + Vector2(0, _fall[i] * (1.0 - e) / d)
 
 func advance(delta: float) -> void:
+	var busy := _time < _until
 	_time += delta
-	queue_redraw()
+	# Sin partículas no hay nada que volver a dibujar (basta una vez para borrarlas).
+	if busy:
+		queue_redraw()
 
 func _rand() -> float:
 	_seed += 1.0
@@ -100,6 +104,7 @@ func _emit(kind: Kind, art: int, from: Vector2, vel: Vector2, life: float, size:
 	_vel[i] = vel
 	_born[i] = _time + delay
 	_life[i] = life
+	_until = maxf(_until, _time + delay + life)
 	_size[i] = size
 	_grow[i] = grow
 	_angle[i] = angle

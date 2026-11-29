@@ -273,9 +273,9 @@ func screens_check() -> void:
 			var tag := "%d x %d%s" % [shape.x, shape.y, " táctil" if fingers else ""]
 			check(is_equal_approx(view.x / view.y, float(shape.x) / shape.y) or absf(view.x / view.y - float(shape.x) / shape.y) < 0.01,
 				"%s: la vista tiene la proporción de la pantalla" % tag)
-			var cover: Sprite2D = main._cover
+			var cover: MenuCover = main._cover
 			check(cover.position.x <= 0.0 and cover.position.x + cover.texture.get_width() >= view.x
-				and main._paper.size == view, "%s: la portada llena el ancho" % tag)
+				and main._sheet.picture.size == view, "%s: la portada llena el ancho" % tag)
 			for name in ["title", "pages", "options", "credits", "privacy"]:
 				main.show_screen(name)
 				await frames(3)

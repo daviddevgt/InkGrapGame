@@ -16,18 +16,21 @@ var index := 0
 
 const STAGE := Vector2(1280, 800)   # composición del título; se centra en la pantalla
 const EDGE := 18.0                  # aire entre los botones en pantalla y el borde
+const LEAVE_TIME := 0.18            # lo que tarda en irse la pantalla anterior
 ## Dirección pública de la política de privacidad (tienda/web/privacidad.html). Mientras
 ## esté vacía, el juego muestra su texto sin enlace.
 const PRIVACY_URL := ""
 
 var _backdrop := Node2D.new()
-var _paper := ColorRect.new()
+var _sheet := BakedPaper.new()
+var _paper: ColorRect = _sheet.sheet
 var _scene := MenuScene.new()
-var _cover: Sprite2D = _scene.cover
+var _cover: MenuCover = _scene.cover
 var _sparks := InkFx.new()
 var _title_seen := false
 var _layer := CanvasLayer.new()
 var _root := Control.new()
+var _ghosts := Control.new()        # pantallas que se están yendo
 var _wash := Wash.new()
 var _hud: Label
 var _hint: Label
@@ -61,6 +64,10 @@ func _ready() -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_layer.add_child(_root)
+	_ghosts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ghosts.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_ghosts.theme = _root.theme      # conservan su letra mientras se van
+	_layer.add_child(_ghosts)
 	add_child(_wash)
 	var above := CanvasLayer.new()
 	above.layer = 4
@@ -117,10 +124,9 @@ func show_screen(name: String) -> void:
 	_rebinding = ""
 	Ui.calm = settings.values.reduce_effects
 	_scene.reduce_effects = Ui.calm
-	# La imagen de la pantalla que se va se toma antes de quitarla.
-	var leaving := not Ui.calm and before != name and _leaves_picture(before, name)
-	if leaving:
-		leaving = _wash.leave()
+	_scene.resting = name != "title"
+	if not Ui.calm and before != name and _leaves_slowly(before, name):
+		_see_off()
 	for child in _root.get_children():
 		_root.remove_child(child)
 		child.queue_free()
@@ -152,9 +158,14 @@ func _add(control: Control) -> void:
 	_root.add_child(control)
 	var first := _first_button(control)
 	if first:
-		first.grab_focus.call_deferred()
+		_focus.call_deferred(first)
 	# Después de enfocar: abrir una pantalla no suena a movimiento.
 	_voice_controls.call_deferred(control)
+
+## La pantalla puede haber cambiado otra vez antes de llegar aquí.
+func _focus(button) -> void:
+	if is_instance_valid(button) and button.is_inside_tree() and button.focus_mode != Control.FOCUS_NONE:
+		button.grab_focus()
 
 func _voice_controls(node: Node) -> void:
 	if not is_instance_valid(node):
@@ -178,8 +189,32 @@ func _first_button(node: Node) -> Button:
 			return found
 	return null
 
-## Entre menús, y al salir de la pausa, la pantalla anterior se desvanece sobre la nueva.
-func _leaves_picture(before: String, after: String) -> bool:
+## Lo que había en pantalla se desvanece sobre lo nuevo. Ya no responde ni se puede
+## encontrar por su nombre; no se copia ninguna imagen de la gráfica.
+func _see_off() -> void:
+	var ghost := Control.new()
+	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ghost.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_ghosts.add_child(ghost)
+	for child in _root.get_children():
+		_root.remove_child(child)
+		ghost.add_child(child)
+		_retire(child)
+	var tween := ghost.create_tween()
+	tween.tween_property(ghost, "modulate:a", 0.0, LEAVE_TIME).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(ghost.queue_free)
+
+func _retire(node: Node) -> void:
+	node.name = "_ido%d" % node.get_instance_id()
+	node.set_process(false)
+	if node is Control:
+		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		node.focus_mode = Control.FOCUS_NONE
+	for child in node.get_children():
+		_retire(child)
+
+## Entre menús, y al salir de la pausa, la pantalla anterior se desvanece.
+func _leaves_slowly(before: String, after: String) -> bool:
 	var menus := ["title", "pages", "options", "credits", "privacy", "error"]
 	if before in menus and after in menus:
 		return true
@@ -230,19 +265,15 @@ func _celebrate() -> void:
 
 ## Fondo de los menús: la portada pintada sobre el papel.
 func _build_backdrop() -> void:
-	var material := ShaderMaterial.new()
-	material.shader = preload("res://view/shaders/paper.gdshader")
-	_paper.material = material
-	_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_backdrop.add_child(_paper)
+	_backdrop.add_child(_sheet)
+	_backdrop.add_child(_sheet.picture)
 	_backdrop.add_child(_scene)
 
 ## El papel llena la pantalla; la portada, más ancha que la composición, se centra
 ## y se apoya abajo. En pantallas altas queda más cielo.
 func _fit_backdrop() -> void:
 	var view := view_size()
-	_paper.size = view
-	_paper.material.set_shader_parameter("size", view)
+	_sheet.fit(view, view * get_viewport().get_final_transform().get_scale())
 	_cover.position = Vector2((view.x - _cover.texture.get_width()) * 0.5, view.y - _cover.texture.get_height())
 
 ## El título y el menú ocupan el vacío que la portada les reserva a la izquierda.

@@ -1,36 +1,33 @@
 class_name MenuScene
 extends Node2D
-## La portada viva: el pino, el bambú, el agua, la barca y las aves pintados se mecen;
-## encima pasan bruma y pájaros, y las distancias se desplazan apenas entre sí.
-## No cambia el dibujo: lo mueve view/shaders/wind.gdshader.
+## La portada viva: el pino, el bambú, el agua, la barca y las aves pintados se mecen y
+## encima pasan bruma y pájaros. No cambia el dibujo: lo mueve view/shaders/wind.gdshader.
+##
+## Solo se anima en el título. En los demás menús una hoja la tapa casi entera y se
+## queda quieta, que no cuesta nada.
 
 const COVER: Texture2D = preload("res://arte/portada.png")
 const WIND: Texture2D = preload("res://arte/portada_viento.png")
-const DEPTH: Texture2D = preload("res://arte/portada_fondo.png")
 const DATA := "res://content/menu.json"
-const PARALLAX := 7.0        # px entre lo más lejano y lo más cercano, como mucho
 const PAPER := [244, 236, 214]
 
-var cover := Sprite2D.new()
+var cover: MenuCover
 var life := Ambient.new()
 var reduce_effects := false
+var resting := false         # fuera del título
 
 var _material: ShaderMaterial
 var _time := 0.0
-var _look := 0.0             # hacia qué lado "mira" el jugador, de -1 a 1
 
 static func info() -> Dictionary:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 	return parsed if parsed is Dictionary else {}
 
 func _init() -> void:
-	cover.texture = COVER
-	cover.centered = false
-	cover.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var area := Rect2(Vector2.ZERO, COVER.get_size())
-	_material = Wind.material(WIND, area, area, DEPTH)
+	_material = Wind.material(WIND, area, area)
 	_material.set_shader_parameter("reach", 0.8)
-	cover.material = _material
+	cover = MenuCover.new(COVER, WIND, _material)
 	add_child(cover)
 	cover.add_child(life)
 	life.setup(_description(), COVER.get_size())
@@ -55,18 +52,11 @@ func _description() -> Dictionary:
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
+	cover.still = reduce_effects or resting
+	life.visible = not cover.still
+	if cover.still:
+		return
 	var step := minf(delta, Motion.MAX_DELTA)
 	_time += step
-	var calm := reduce_effects
-	life.visible = not calm
-	_material.set_shader_parameter("strength", 0.0 if calm else 1.0)
 	_material.set_shader_parameter("time", _time)
-	var view := get_viewport_rect().size
-	var wanted := clampf(get_viewport().get_mouse_position().x / maxf(view.x, 1.0) * 2.0 - 1.0, -1.0, 1.0)
-	_look = lerpf(_look, wanted, Motion.toward(1.6, step))
-	# Deriva muy lenta, más un poco hacia donde está el puntero.
-	var shift := Vector2(sin(_time * 0.12) * 0.45 + _look * 0.55, sin(_time * 0.087) * 0.16) * PARALLAX
-	_material.set_shader_parameter("parallax", Vector2.ZERO if calm else shift)
-	if not calm:
-		var seen := Rect2(-cover.position, view)
-		life.advance(step, seen, Vector2.INF, 0.0)
+	life.advance(step, Rect2(-cover.position, get_viewport_rect().size), Vector2.INF, 0.0)

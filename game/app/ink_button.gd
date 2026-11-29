@@ -13,6 +13,8 @@ var _pick := 0.0             # 0 sin elegir, 1 elegido
 var _chosen := false
 var _enter := 1.0
 var _wait := 0.0
+var _tone := -1              # color de letra puesto, en pasos
+const TONES := 4
 
 static var _boxes := {}
 
@@ -78,9 +80,13 @@ func _process(delta: float) -> void:
 	if _enter >= 1.0 and _pick == goal:
 		set_process(false)
 
+## Cambiar el color del tema obliga a recolocar el menú: solo en unos pocos pasos.
 func _colour() -> void:
-	var ink := Palette.of("tinta")
-	var tone := ink.lerp(Palette.of("gofun"), smoothstep(0.2, 0.65, _pick))
+	var step := roundi(smoothstep(0.2, 0.65, _pick) * TONES)
+	if step == _tone:
+		return
+	_tone = step
+	var tone := Palette.of("tinta").lerp(Palette.of("gofun"), float(step) / TONES)
 	for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
 		add_theme_color_override(state, tone)
 

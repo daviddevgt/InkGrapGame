@@ -22,6 +22,7 @@ var _next := 0
 var _sealed := true
 var _info := {}
 var _material := ShaderMaterial.new()
+var _shown := []             # lo último enviado al sombreador
 
 func _init() -> void:
 	texture = preload("res://arte/titulo.png")
@@ -58,6 +59,10 @@ func writing() -> bool:
 	return not _sealed
 
 func _apply(alpha: float, scale_to: float, glow: float) -> void:
+	var now := [progress, alpha, scale_to, glow]
+	if now == _shown:
+		return
+	_shown = now
 	_material.set_shader_parameter("progress", progress)
 	_material.set_shader_parameter("seal_alpha", alpha)
 	_material.set_shader_parameter("seal_scale", scale_to)
