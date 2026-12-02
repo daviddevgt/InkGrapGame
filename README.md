@@ -61,5 +61,3 @@ Videojuego 2D de plataformas y movimiento de precisión sobre manuscritos japone
 - `tienda/`: materiales para Google Play.
 - `audio/produccion/`: genera la música y los sonidos.
 - `arte/produccion/`: pinta el título, la portada, el paisaje y las láminas de los recorridos.
-- `prototype/`: versión 2 del prototipo, congelada.
-- `prototype-v1/`: primera versión jugada, conservada para comparar.

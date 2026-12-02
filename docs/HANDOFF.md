@@ -31,7 +31,6 @@ Videojuego 2D de plataformas de precisión sobre manuscritos japoneses y chinos,
 | Área | Estado |
 |---|---|
 | `game/` | Producción. `probar.sh` sin fallos el 2026-11-27 con los ocho recorridos (267 comprobaciones) |
-| `prototype/`, `prototype-v1/` | Congelados; no modificar |
 | Git | Remoto `origin` desde el 2026-11-29 (`produccion` y `main`). `vistas/` (capturas y vídeos) queda fuera del repositorio y se retiró de su historial |
 | Contenido | `r1-01`..`r8-01`. Solo `r2-01` se diseñó a mano; los demás los construyó `tools/forge.gd` desde `tools/recetas/`. **No consta que nadie haya jugado los siete generados** |
 | Arte de los recorridos | [Iteración aprobada](design/direccion-artistica-iteracion.md) y ejecutada. **El autor no ha visto aún el resultado** |

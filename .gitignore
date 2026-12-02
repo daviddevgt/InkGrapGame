@@ -6,7 +6,6 @@ build/
 game/android/
 
 # iOS: generado por game/publicar-ios.sh (proyecto Xcode en build/)
-prototype/export_presets.cfg
 
 # Claves de firma: nunca al repositorio
 *.keystore
